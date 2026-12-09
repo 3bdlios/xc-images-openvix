@@ -1,0 +1,14 @@
+{
+  "required_paths_verified": [
+    "etc/opkg/aarch64-feed.conf",
+    "etc/opkg/all-feed.conf",
+    "etc/opkg/xcyber-feed.conf",
+    "etc/rcS.d/S99xc-video-bytecode",
+    "usr/lib/enigma2/python/Plugins/SystemPlugins/VideoEnhancement/VideoEnhancement.py",
+    "usr/lib/enigma2/python/Plugins/SystemPlugins/XCVideoSetup/plugin.py",
+    "var/lib/opkg/status"
+  ],
+  "python_syntax": true,
+  "package_database": true,
+  "feed_urls": true
+}

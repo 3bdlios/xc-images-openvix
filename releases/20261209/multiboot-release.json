@@ -1,0 +1,20 @@
+{
+  "filename": "openvix-6.9.008-xcyber-20261209_multiboot.zip",
+  "size": 228019369,
+  "sha256": "0b5acc99c80a5f1fb3989464e106870d36cb44a0c4cb5a87305cc8e88ab6eebb",
+  "distro": "OpenViX",
+  "version": "6.9.008",
+  "format": "XC multiboot ZIP",
+  "base": "clean build 20261205",
+  "video_hotfixes_embedded": [
+    "enigma2-plugin-systemplugins-videoenhancement",
+    "enigma2-plugin-systemplugins-xcvideosetup",
+    "oe-alliance-feeds-configs",
+    "python3-compile"
+  ],
+  "bootloader_recovery_partition_image_absent": true,
+  "receiver_fresh_install_tested": false,
+  "private_files_detected": [],
+  "kernel_sha256": "63a03d46e43462a995cc8007398932097ff1fc9f95c50b3cb15da2f7be0c93d4",
+  "kernel_original_multiboot_payload_unchanged": true
+}

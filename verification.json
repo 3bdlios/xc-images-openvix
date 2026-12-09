@@ -8,5 +8,12 @@
   "mock_tests_passed": true,
   "package_hashes_verified": 755,
   "kernel_boot_recovery_changed": false,
-  "new_core_enigma2_build": false
+  "new_core_enigma2_build": false,
+  "actual_video_brightness_test": {
+    "original": 0,
+    "right": 8,
+    "restored": 0
+  },
+  "published_feed_hashes_verified": true,
+  "multiboot_archive_rootfs_verified": true
 }

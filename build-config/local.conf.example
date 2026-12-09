@@ -6,3 +6,6 @@ PARALLEL_MAKE = "-j 3"
 HOSTTOOLS:remove = "sshpass"
 DISTRO_FEED_URI:openvix = "https://raw.githubusercontent.com/3bdlios/xc-images-openvix/main/feed"
 BB_DISKMON_DIRS = "STOPTASKS,${TMPDIR},2G,100K HALT,${TMPDIR},1G,50K"
+
+# If the inherited local layer contains the OpenBH-only Enigma2 append:
+BBMASK += "meta-local/recipes-local/enigma2/enigma2_.*\.bbappend"

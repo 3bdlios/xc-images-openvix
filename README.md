@@ -36,6 +36,10 @@ Use an OE-Alliance checkout at the recorded revisions, add both XC layers after 
 
 The published hotfix IPKs are repackaged Python sources over the existing tested core; this update does not rebuild or replace the Enigma2 executable. Source integration has been added to the layers for subsequent builds. No new complete image build is claimed here.
 
+## Multiboot image
+
+[Download OpenViX 6.9.008 multiboot ZIP](https://github.com/3bdlios/xc-images/releases/tag/openvix-xcyber-20261209), or select **OpenViX 6.9.008** in XC Image Installer. Install into a non-running slot. The clean 2026-12-05 build has the tested video and feed packages integrated; it is a repackaged root filesystem, not a full new image compilation. The ZIP has the unchanged XC multiboot kernel payload, rootfs and imageversion only, with no recovery or disk partition image. This exact archive still needs a fresh-install receiver test.
+
 ## License
 
 Source files retain their individual upstream licenses. Enigma2 and its derived video UI code are GPL-2.0; firmware and prebuilt runtime packages retain their upstream package licenses. See the recipes, Enigma2 COPYING file and package control records.
