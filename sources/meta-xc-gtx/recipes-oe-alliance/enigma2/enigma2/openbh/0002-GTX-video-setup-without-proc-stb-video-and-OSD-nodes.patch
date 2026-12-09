@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:16:16 +0300
+Subject: [PATCH 02/18] GTX: video setup without /proc/stb video and OSD nodes
+
+The Amlogic SoC has no /proc/stb/video/videomode, /proc/stb/fb or AC3
+downmix choices: read the HDMI modes of the TV from amhdmitx, offer the
+2160p modes, keep CanPcmMultichannel defined and let the OSD positioner
+open with an empty list instead of crashing.
+---
+ lib/python/Components/AVSwitch.py             | 21 +++++++++++++++++++
+ lib/python/Screens/UserInterfacePositioner.py |  3 ++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/lib/python/Components/AVSwitch.py b/lib/python/Components/AVSwitch.py
+index 7f2e5df..ee4265a 100644
+--- a/lib/python/Components/AVSwitch.py
++++ b/lib/python/Components/AVSwitch.py
+@@ -9,6 +9,15 @@ from Tools.Directories import fileCheck, fileReadLine, fileWriteLine, isPluginIn
+ 
+ config.av = ConfigSubsection()
+ 
++AML_DISP_CAP = "/sys/class/amhdmitx/amhdmitx0/disp_cap"  # XC: Amlogic HDMI modes the TV accepts
++AML_MODES = {
++	"480i": "480i60hz", "576i": "576i50hz", "480p": "480p60hz", "576p": "576p50hz",
++	"720p": "720p60hz", "720p50": "720p50hz",
++	"1080i": "1080i60hz", "1080i50": "1080i50hz",
++	"1080p": "1080p60hz", "1080p50": "1080p50hz", "1080p24": "1080p24hz",
++	"2160p": "2160p60hz", "2160p50": "2160p50hz", "2160p30": "2160p30hz", "2160p25": "2160p25hz", "2160p24": "2160p24hz"
++}
++
+ 
+ class AVSwitch:
+ 
+@@ -61,6 +70,9 @@ class AVSwitch:
+ 
+ 	modes["HDMI"] = SystemInfo["VideoModes"][0]
+ 	widescreen_modes = SystemInfo["VideoModes"][1]
++	if path.exists(AML_DISP_CAP):  # XC: the Amlogic SoC has no chipset entry; it is 2160p capable
++		modes["HDMI"] = ["720p", "1080p", "2160p", "2160p30", "1080i", "576p", "576i", "480p", "480i"]
++		widescreen_modes = {"720p", "1080p", "2160p", "2160p30", "1080i"}
+ 
+ 	if SystemInfo["hasYUV"]:
+ 		modes["YPbPr"] = modes["HDMI"]
+@@ -91,6 +103,10 @@ class AVSwitch:
+ 	def readAvailableModes(self):
+ 		SystemInfo["AvailableVideomodes"] = []
+ 		SystemInfo["AvailableVideomodes"] = eAVSwitch.getInstance().readAvailableModes().split(" ")
++		if not any(SystemInfo["AvailableVideomodes"]) and path.exists(AML_DISP_CAP):  # XC: Amlogic has no /proc/stb/video
++			cap = [mode.rstrip("*") for mode in (fileReadLine(AML_DISP_CAP, default="") or "").split()]
++			SystemInfo["AvailableVideomodes"] = [mode for mode, aml in AML_MODES.items() if not cap or aml in cap]
++			print(f"[AVSwitch][readAvailableModes] Amlogic modes {SystemInfo['AvailableVideomodes']}")
+ 		# print(f"[AVSwitch][readAvailableModes] {SystemInfo['AvailableVideomodes']}")
+ 		if isPluginInstalled("AutoResolution"):
+ 			return SystemInfo["AvailableVideomodes"]
+@@ -136,6 +152,10 @@ class AVSwitch:
+ 			mode_24 = mode_60
+ 			if force == 50:
+ 				mode_24 = mode_50
++		if not path.exists("/proc/stb/video") or not fileCheck("/proc/stb/video/videomode", "w"):
++			if path.exists(AML_DISP_CAP):  # XC: the HDMI mode is set by xc-hdmimode for now
++				print("[AVSwitch] setMode skipped: Amlogic display without /proc/stb/video/videomode")
++				return
+ 		try:
+ 			with open("/proc/stb/video/videomode_50hz", "w") as fd:
+ 				fd.write(mode_50)
+@@ -674,6 +694,7 @@ def InitAVSwitch():
+ 	config.av.volume_stepsize = ConfigSelectionNumber(1, 10, 1, default=5)
+ 	config.av.volume_stepsize.addNotifier(setVolumeStepsize)
+ 
++	SystemInfo["CanPcmMultichannel"] = False  # XC: also read when the box has no AC3 downmix choice
+ 	if SystemInfo["CanDownmixAC3"]:
+ 		def setAC3Downmix(configElement):
+ 			open("/proc/stb/audio/ac3", "w").write(configElement.value)
+diff --git a/lib/python/Screens/UserInterfacePositioner.py b/lib/python/Screens/UserInterfacePositioner.py
+index c49e269..27a1f64 100644
+--- a/lib/python/Screens/UserInterfacePositioner.py
++++ b/lib/python/Screens/UserInterfacePositioner.py
+@@ -123,7 +123,8 @@ class UserInterfacePositioner(ConfigListScreen, Screen):
+ 		self.selectionChanged()
+ 
+ 	def selectionChanged(self):
+-		self["status"].setText(self["config"].getCurrent()[2])
++		current = self["config"].getCurrent()  # XC: the list is empty when the OSD can't be moved
++		self["status"].setText(current[2] if current else "")
+ 
+ 	def welcomeWarning(self):
+ 		if self.welcomeWarning in self.onShow:
+-- 
+2.39.5
+

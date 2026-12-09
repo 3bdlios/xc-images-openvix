@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:57:55 +0300
+Subject: [PATCH 09/18] GTX: public file position PTS lookup for the seek
+ fallback
+
+---
+ lib/dvb/dvb.cpp   | 2 +-
+ lib/dvb/tstools.h | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/lib/dvb/dvb.cpp b/lib/dvb/dvb.cpp
+index ce6b07a..f70382d 100644
+--- a/lib/dvb/dvb.cpp
++++ b/lib/dvb/dvb.cpp
+@@ -2088,7 +2088,7 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
+ 			{
+ 				off_t fileOffset = current_offset;
+ 				m_tstools_lock.lock();
+-				int r = m_tstools.getPTS(fileOffset, now, 1);
++				int r = m_tstools.getPTSAt(fileOffset, now);
+ 				m_tstools_lock.unlock();
+ 				if (r)
+ 				{
+diff --git a/lib/dvb/tstools.h b/lib/dvb/tstools.h
+index 42affb3..9436c18 100644
+--- a/lib/dvb/tstools.h
++++ b/lib/dvb/tstools.h
+@@ -43,6 +43,10 @@ public:
+ 
+ 	/* get (approximate) offset corresponding to PTS */
+ 	int getOffset(off_t &offset, pts_t &pts, int marg=0);
++#ifdef GTX_DVB_AV
++		/* the zero-based PTS at a file position */
++	int getPTSAt(off_t &offset, pts_t &pts) { return getPTS(offset, pts, 1); }
++#endif
+ 	int getNextAccessPoint(pts_t &ts, const pts_t &start, int direction);
+ 		/* this fixes up PTS to end up in a [0..len) range.
+ 		   discontinuities etc. are handled here.
+-- 
+2.39.5
+

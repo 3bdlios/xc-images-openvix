@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 21:10:28 +0300
+Subject: [PATCH 11/18] MultiBootSelector: boot Android from a STARTUP_ANDROID
+
+---
+ lib/python/Screens/MultiBootSelector.py | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/lib/python/Screens/MultiBootSelector.py b/lib/python/Screens/MultiBootSelector.py
+index ae81b7a..422ba52 100644
+--- a/lib/python/Screens/MultiBootSelector.py
++++ b/lib/python/Screens/MultiBootSelector.py
+@@ -94,6 +94,8 @@ class MultiBootSelector(Screen, HelpableScreen):
+ 							imageList.append(ChoiceEntryComponent(text=(slotSingle % (x, SystemInfo["canMultiBoot"][x]["slotType"], SystemInfo["canMultiBoot"][x]["slotname"], self.imagedict[x]["imagename"], current if x == currentimageslot else ""), (x, 1))))
+ 			if imageList12:
+ 				imageList += [" "] + imageList12
++			if SystemInfo["AndroidMode"]:  # a STARTUP_ANDROID on the boot device
++				imageList.append(ChoiceEntryComponent(text=(_("Android"), ("android", 1))))
+ 		else:
+ 			imageList.append(ChoiceEntryComponent(text=((_("No images found")), "Waiter")))
+ 		self["config"].setList(imageList)
+@@ -109,7 +111,9 @@ class MultiBootSelector(Screen, HelpableScreen):
+ 		currentSelected = self["config"].getCurrent()
+ 		slot = currentSelected[0][1][0]
+ 		boxmode = currentSelected[0][1][1]
+-		if SystemInfo["canMode12"]:
++		if slot == "android":
++			copyfile(join(self.tmp_dir, "STARTUP_ANDROID"), join(self.tmp_dir, "STARTUP"))
++		elif SystemInfo["canMode12"]:
+ 			if "BOXMODE" in SystemInfo["canMultiBoot"][slot]['startupfile']:
+ 				startupfile = join(self.tmp_dir, "%s_%s" % (SystemInfo["canMultiBoot"][slot]['startupfile'].rsplit('_', 1)[0], boxmode))
+ 				copyfile(startupfile, join(self.tmp_dir, "STARTUP"))
+@@ -266,6 +270,12 @@ class MultiBootSelector(Screen, HelpableScreen):
+ 		if currentSelected[0][1] == "Queued":  # list not loaded yet so abort
+ 			return
+ 		slot = currentSelected[0][1][0]
++		if slot == "android":
++			self["key_green"].text = _("Reboot")
++			self["rebootActions"].setEnabled(True)
++			self["key_yellow"].text = ""
++			self["deleteActions"].setEnabled(False)
++			return
+ 
+ 		# green key
+ 		if self.imagedict[slot]["imagename"] in (_("Deleted image"), _("Empty slot")):
+-- 
+2.39.5
+

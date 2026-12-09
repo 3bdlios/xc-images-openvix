@@ -1,0 +1,148 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 21:37:38 +0300
+Subject: [PATCH 13/18] Timeshift: left/right button setting and pause into the
+ buffer again
+
+Left/right skip 10 s back and 15 s forward (as OpenATV) or rewind and
+fast forward, chosen in the timeshift and playback setup, also in the
+timeshift seek actions. Play/pause after a return to live with the
+buffer still recording pauses into it again.
+---
+ data/keymap.xml                       | 10 ++++++----
+ data/setup.xml                        |  2 ++
+ lib/python/Components/Timeshift.py    |  5 ++++-
+ lib/python/Components/UsageConfig.py  |  4 ++++
+ lib/python/Screens/InfoBarGenerics.py | 16 ++++++++++++++++
+ 5 files changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/data/keymap.xml b/data/keymap.xml
+index a261d46..15ff4c5 100644
+--- a/data/keymap.xml
++++ b/data/keymap.xml
+@@ -724,8 +724,8 @@
+ 		<key id="KEY_FASTFORWARD" mapto="seekFwd" flags="b" />
+ 		<key id="KEY_REWIND" mapto="SeekbarBack" flags="l" />
+ 		<key id="KEY_FASTFORWARD" mapto="SeekbarFwd" flags="l" />
+-		<key id="KEY_LEFT" mapto="seekBack" flags="b" />
+-		<key id="KEY_RIGHT" mapto="seekFwd" flags="b" />
++		<key id="KEY_LEFT" mapto="arrowLeft" flags="b" />
++		<key id="KEY_RIGHT" mapto="arrowRight" flags="b" />
+ 		<key id="KEY_LEFT" mapto="seekBackManual" flags="l" />
+ 		<key id="KEY_RIGHT" mapto="seekFwdManual" flags="l" />
+ 		<key id="KEY_OK" mapto="unPauseService" flags="m" />
+@@ -784,6 +784,8 @@
+ 		<key id="KEY_PLAY" mapto="playpauseService" flags="m" />
+ 		<key id="KEY_REWIND" mapto="seekBack" flags="b" />
+ 		<key id="KEY_FASTFORWARD" mapto="seekFwd" flags="b" />
++		<key id="KEY_LEFT" mapto="arrowLeft" flags="b" />
++		<key id="KEY_RIGHT" mapto="arrowRight" flags="b" />
+ 		<key id="KEY_OK" mapto="unPauseService" flags="m" />
+ 		<key id="KEY_1" mapto="seekdef:1" flags="m" />
+ 		<key id="KEY_3" mapto="seekdef:3" flags="m" />
+@@ -810,8 +812,8 @@
+ 		<key id="KEY_FASTFORWARD" mapto="seekFwd" flags="b" />
+ 		<key id="KEY_REWIND" mapto="SeekbarBack" flags="l" />
+ 		<key id="KEY_FASTFORWARD" mapto="SeekbarFwd" flags="l" />
+-		<key id="KEY_LEFT" mapto="seekBack" flags="b" />
+-		<key id="KEY_RIGHT" mapto="seekFwd" flags="b" />
++		<key id="KEY_LEFT" mapto="arrowLeft" flags="b" />
++		<key id="KEY_RIGHT" mapto="arrowRight" flags="b" />
+ 		<key id="KEY_LEFT" mapto="seekBackManual" flags="l" />
+ 		<key id="KEY_RIGHT" mapto="seekFwdManual" flags="l" />
+ 		<key id="KEY_OK" mapto="unPauseService" flags="m" />
+diff --git a/data/setup.xml b/data/setup.xml
+index f8a3a8b..3d8a662 100644
+--- a/data/setup.xml
++++ b/data/setup.xml
+@@ -267,6 +267,7 @@
+ 		<item level="2" text="Enable VOD skip buttons" description="This option allows you to choose to use the left/right buttons to change channels, or enable them for seeking VOD content.">config.seek.vod_buttons</item>
+ 		<item level="2" text="Seekbar activation" description="Select seekbar to be activated by arrow L/R (long) or &lt;&lt; &gt;&gt; (long).">config.seek.baractivation</item>
+ 		<item level="2" text="Seekbar sensibility" description="Set the jump-size of the seekbar.">config.seek.sensibility</item>
++		<item level="0" text="Left/right buttons" description="What the left and right buttons do in timeshift and playback: skip back 10 s and forward 15 s, or rewind and fast forward.">config.seek.arrows</item>
+ 		<item level="2" text="Fast forward speeds" description="Configure the possible fast forward speeds.">config.seek.speeds_forward</item>
+ 		<item level="2" text="Rewind speeds" description="Configure the possible rewind speeds.">config.seek.speeds_backward</item>
+ 		<item level="2" text="Slow motion speeds" description="Configure the slow motion speeds.">config.seek.speeds_slowmotion</item>
+@@ -399,6 +400,7 @@
+ 		<item level="2" text="Enable core dumps *" description="Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location.">config.crash.coredump</item>
+ 	</setup>
+ 	<setup key="timeshift" title="Timeshift">
++		<item level="0" text="Left/right buttons" description="What the left and right buttons do in timeshift and playback: skip back 10 s and forward 15 s, or rewind and fast forward.">config.seek.arrows</item>
+ 		<item level="0" text="Timeshift location" description="Set the default location for your timeshift files. Press OK to add new locations, LEFT/RIGHT to select any existing locations.">config.usage.timeshift_path</item>
+ 		<if conditional="self.errorItem == -1">
+ 			<item level="1" text="Automatically start timeshift after" description="When enabled, timeshift starts automatically in background after the specified time.">config.timeshift.startdelay</item>
+diff --git a/lib/python/Components/Timeshift.py b/lib/python/Components/Timeshift.py
+index ddfdb2a..750b8e7 100644
+--- a/lib/python/Components/Timeshift.py
++++ b/lib/python/Components/Timeshift.py
+@@ -370,7 +370,10 @@ class InfoBarTimeshift:
+ 			return self.playpauseService2()
+ 
+ 		if ts.isTimeshiftEnabled():
+-			print("[Timeshift]hu, timeshift already enabled?")
++			if not self.isSeekable():  # back live, the buffer still records: pause into it again
++				self.activateTimeshiftEndAndPause()
++			else:
++				print("[Timeshift]hu, timeshift already enabled?")
+ 		else:
+ 			self.pts_eventcount = 0
+ 			self.activatePermanentTimeshift()
+diff --git a/lib/python/Components/UsageConfig.py b/lib/python/Components/UsageConfig.py
+index b743e6d..76fe417 100644
+--- a/lib/python/Components/UsageConfig.py
++++ b/lib/python/Components/UsageConfig.py
+@@ -941,6 +941,10 @@ def InitUsageConfig():
+ 	config.seek.sensibility = ConfigSelectionNumber(min=1, max=10, stepwidth=1, default=10, wraparound=True)
+ 	config.seek.selfdefined_13 = ConfigSelectionNumber(min=1, max=120, stepwidth=1, default=15, wraparound=True)
+ 	config.seek.selfdefined_46 = ConfigSelectionNumber(min=1, max=240, stepwidth=1, default=60, wraparound=True)
++	config.seek.arrows = ConfigSelection(default="skip", choices=[
++		("skip", _("Skip 10 s back / 15 s forward")),
++		("speed", _("Rewind / fast forward"))
++	])
+ 	config.seek.selfdefined_79 = ConfigSelectionNumber(min=1, max=480, stepwidth=1, default=300, wraparound=True)
+ 
+ 	config.seek.vod_buttons = ConfigYesNo(default=False)
+diff --git a/lib/python/Screens/InfoBarGenerics.py b/lib/python/Screens/InfoBarGenerics.py
+index d8fc490..9087cd4 100644
+--- a/lib/python/Screens/InfoBarGenerics.py
++++ b/lib/python/Screens/InfoBarGenerics.py
+@@ -2305,6 +2305,8 @@ class InfoBarSeek:
+ 				"seekFwdManual": (self.seekFwdManual, _("Seek forward (enter time)")),
+ 				"seekBack": (self.seekBack, _("Seek backward")),
+ 				"seekBackManual": (self.seekBackManual, _("Seek backward (enter time)")),
++				"arrowLeft": (self.arrowSeekBack, _("Skip back or rewind (left/right button setting)")),
++				"arrowRight": (self.arrowSeekFwd, _("Skip forward or fast forward (left/right button setting)")),
+ 
+ 				"SeekbarFwd": self.seekFwdSeekbar,
+ 				"SeekbarBack": self.seekBackSeekbar
+@@ -2318,6 +2320,8 @@ class InfoBarSeek:
+ 				"unPauseService": (self.unPauseService, _("Continue playback")),
+ 				"seekFwd": (self.seekFwd, _("Seek forward")),
+ 				"seekBack": (self.seekBack, _("Seek backward")),
++				"arrowLeft": (self.arrowSeekBack, _("Skip back or rewind (left/right button setting)")),
++				"arrowRight": (self.arrowSeekFwd, _("Skip forward or fast forward (left/right button setting)")),
+ 			}, prio=-1, description=_("Skip, pause, rewind and fast forward timeshift"))  # give them a little more priority to win over color buttons
+ 		self["SeekActionsPTS"].setEnabled(False)
+ 
+@@ -2580,6 +2584,18 @@ class InfoBarSeek:
+ 			speed = self.getLower(self.seekstate[2], config.seek.speeds_slowmotion.value) or config.seek.speeds_slowmotion.value[0]
+ 			self.setSeekState(self.makeStateSlowMotion(speed))
+ 
++	def arrowSeekBack(self):
++		if config.seek.arrows.value == "speed":
++			self.seekBack()
++		else:
++			self.doSeekRelative(-10 * 90000)
++
++	def arrowSeekFwd(self):
++		if config.seek.arrows.value == "speed":
++			self.seekFwd()
++		else:
++			self.doSeekRelative(15 * 90000)
++
+ 	def seekBack(self):
+ 		seek = self.getSeek()
+ 		if seek and not (seek.isCurrentlySeekable() & 2):
+-- 
+2.39.5
+

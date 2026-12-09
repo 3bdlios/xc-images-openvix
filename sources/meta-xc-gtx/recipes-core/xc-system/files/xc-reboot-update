@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+# XC: restart with a reboot reason for the factory U-Boot: "update" (as "adb reboot
+# update") returns to the boot drive; "cold_boot" starts Android once (xc-boot-default).
+import ctypes, os, sys
+reason = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("update", "cold_boot") else "update"
+os.sync()
+libc = ctypes.CDLL(None, use_errno=True)
+# reboot(LINUX_REBOOT_MAGIC1, LINUX_REBOOT_MAGIC2, LINUX_REBOOT_CMD_RESTART2, reason), aarch64 syscall 142
+libc.syscall(142, 0xfee1dead, 672274793, 0xA1B2C3D4, reason.encode())
+raise SystemExit("reboot failed: %s" % os.strerror(ctypes.get_errno()))

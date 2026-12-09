@@ -1,0 +1,78 @@
+#!/bin/sh
+# XC: copy the boot menu and the recovery from this package to the boot drive's
+# XCBOOT (xc/bootmenu.*) and XCORM (xc/recovery.img, xc.dtb, menu-assets) partitions.
+# Each file is written next to the old one, checked, then renamed over it; the old
+# files are kept in /home/root/xc-boot-backup/<time>/.
+set -u
+SRC=/usr/share/xc-boot-files
+LOG=/home/root/xc-boot-files.log
+log() { echo "$(date '+%F %T') $*" >> $LOG; echo "xc-boot-files: $*"; }
+
+root=$(awk '$2 == "/" {print $1}' /proc/mounts | tail -1)
+case "$root" in /dev/sd?2) disk=${root%2} ;; /dev/mmcblk[1-9]p2) disk=${root%2} ;; *) log "root $root is not an XC USB or SD slot drive, nothing to do"; exit 0 ;; esac
+[ "$(blkid -s LABEL -o value ${disk}1)" = XCBOOT ] || { log "${disk}1 is not XCBOOT, nothing to do"; exit 0; }
+[ "$(blkid -s LABEL -o value ${disk}3)" = XCORM ] || { log "${disk}3 is not XCORM, nothing to do"; exit 0; }
+
+backup=/home/root/xc-boot-backup/$(date +%Y%m%d-%H%M%S)
+work=/run/xc-boot-files.$$
+mkdir -p "$backup/boot" "$backup/orm" "$work/boot" "$work/orm" || exit 1
+fail=0
+
+mounted() { awk -v d="$1" '$1 == d {print $2; exit}' /proc/mounts; }
+part() { # device label workdir -> mount point
+	m=$(mounted "$1")
+	if [ -z "$m" ]; then mount -t vfat -o rw "$1" "$3" || return 1; m=$3; fi
+	echo "$m"
+}
+
+free_kb() { df -k "$1" | awk 'NR == 2 {print $4}'; }
+
+put() { # source target_dir name backup_dir
+	# Unchanged files are left alone (the first start of a new image finds them all equal).
+	cmp -s "$1" "$2/$3" && return 0
+	[ -f "$2/$3" ] && cp -p "$2/$3" "$4/$3"
+	rm -f "$2/$3.new"
+	need=$(( ($(stat -c %s "$1") + 1023) / 1024 + 64 ))
+	if [ "$(free_kb "$2")" -ge "$need" ]; then
+		cp "$1" "$2/$3.new" && sync && cmp -s "$1" "$2/$3.new" && mv -f "$2/$3.new" "$2/$3" && sync && cmp -s "$1" "$2/$3"
+	else
+		# The 36 MiB XCORM has no room for a second recovery.img: overwrite in place
+		# (the previous file is in the backup folder).
+		cp "$1" "$2/$3" && sync && cmp -s "$1" "$2/$3"
+	fi
+}
+
+cleanup() { # partition mount point: leftovers of an interrupted update, empty env backups
+	rm -f "$1"/xc/*.new "$1"/xc/menu-assets/*.new
+	find "$1" -maxdepth 1 -name 'xc-env-*.bin' -size 0 -exec rm -f {} + 2>/dev/null
+}
+
+boot=$(part ${disk}1 XCBOOT "$work/boot") || { log "cannot mount XCBOOT"; exit 1; }
+orm=$(part ${disk}3 XCORM "$work/orm") || { log "cannot mount XCORM"; exit 1; }
+mkdir -p "$boot/xc" "$orm/xc/menu-assets" "$backup/orm/menu-assets"
+cleanup "$boot"
+cleanup "$orm"
+
+for f in bootmenu.bin bootmenu.scr; do
+	put "$SRC/$f" "$boot/xc" "$f" "$backup/boot" || { log "XCBOOT xc/$f failed"; fail=1; }
+done
+for f in bootmenu.bin bootmenu.scr; do
+	put "$SRC/$f" "$orm/xc/menu-assets" "$f" "$backup/orm/menu-assets" || { log "XCORM menu-assets/$f failed"; fail=1; }
+done
+for f in xc.dtb recovery.img; do
+	put "$SRC/$f" "$orm/xc" "$f" "$backup/orm" || { log "XCORM xc/$f failed"; fail=1; }
+done
+
+if [ $fail = 1 ]; then
+	log "restoring the previous files from $backup"
+	for f in bootmenu.bin bootmenu.scr; do [ -f "$backup/boot/$f" ] && cp -p "$backup/boot/$f" "$boot/xc/$f"; done
+	for f in bootmenu.bin bootmenu.scr; do [ -f "$backup/orm/menu-assets/$f" ] && cp -p "$backup/orm/menu-assets/$f" "$orm/xc/menu-assets/$f"; done
+	for f in xc.dtb recovery.img; do [ -f "$backup/orm/$f" ] && cp -p "$backup/orm/$f" "$orm/xc/$f"; done
+else
+	(cd "$orm/xc" && sha256sum recovery.img xc.dtb menu-assets/* install/* > SHA256SUMS.new 2>/dev/null && mv -f SHA256SUMS.new SHA256SUMS)
+	log "boot menu and recovery updated to $(cat $SRC/version)"
+fi
+sync
+for m in "$work/boot" "$work/orm"; do grep -q " $m " /proc/mounts && umount "$m"; done
+rmdir "$work/boot" "$work/orm" "$work" 2>/dev/null
+exit $fail

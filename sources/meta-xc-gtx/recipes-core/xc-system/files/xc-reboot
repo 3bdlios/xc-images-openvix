@@ -1,0 +1,14 @@
+#!/bin/sh
+# XC: rc6 hooks around the standard reboot (rc runs runlevel 0/6 S scripts with
+# "stop"). S30 (before umountfs) reads the boot drive and picks the restart reason;
+# S89 (before S90reboot) restarts with it: "update" back to the boot drive,
+# "cold_boot" for Android once (xc-boot-default).
+case "$1" in
+start|stop)
+	case "$0" in
+	*S30*|*prepare*) [ -x /usr/sbin/xc-boot-default ] && /usr/sbin/xc-boot-default prepare ;;
+	*) [ -x /usr/sbin/xc-boot-default ] && /usr/sbin/xc-boot-default reboot ;;
+	esac
+	;;
+esac
+exit 0

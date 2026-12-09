@@ -1,0 +1,22 @@
+{
+  ".": {
+    "revision": "a1d9d7796dcbca56aab32f1f9bf3ea3b68ebed43"
+  },
+  "meta-oe-alliance": {
+    "revision": "0f92c5164c97df1b08a4f09b9c15d8003ebb38ff"
+  },
+  "openembedded-core": {
+    "revision": "ae5cafacec8e99c5a27fa5b3b378eefc595910ef"
+  },
+  "meta-openembedded": {
+    "revision": "533d0a63ac2a38e77746e32458e09461f12737b6"
+  },
+  "meta-qt5.15": {
+    "revision": "1da7e2dd0b88ad95e4e3bab84d765d4f7efdb6e9"
+  },
+  "enigma2": {
+    "url": "https://github.com/OpenViX/enigma2.git",
+    "revision": "755a1d378fecbf31625cf0d658b5ab1a64552211",
+    "upstream_release": "6.9.008"
+  }
+}

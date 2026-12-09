@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:54:00 +0300
+Subject: [PATCH 07/18] GTX: AC3, AC3+ and DTS-HD output modes for dreamaudiod
+
+The SoC has no /proc/stb/audio choices: dreamaudiod reads the modes from
+/var/run. Downmix by default, so the receiver's volume applies; the TV
+decodes a pass-through stream.
+---
+ lib/python/Components/AVSwitch.py | 33 +++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/lib/python/Components/AVSwitch.py b/lib/python/Components/AVSwitch.py
+index 942e483..fe2e151 100644
+--- a/lib/python/Components/AVSwitch.py
++++ b/lib/python/Components/AVSwitch.py
+@@ -801,6 +801,39 @@ def InitAVSwitch():
+ 		config.av.downmix_aacplus = ConfigSelection(choices=choices, default=default)
+ 		config.av.downmix_aacplus.addNotifier(setAACDownmixPlus)
+ 
++	if path.exists(AML_DISP_CAP) and path.exists("/usr/bin/dreamaudiod"):  # XC: dreamaudiod decodes; it reads the modes from /var/run
++		def setXCAudioMode(mode):
++			def setMode(configElement):
++				value = configElement.value
++				if mode == "ac3":
++					value = "downmix" if value == "downmix" else "passthrough"
++				fileWriteLine(f"/var/run/xc-audio-{mode}", value)
++			return setMode
++
++		# Downmix decodes to PCM: the volume of the receiver applies. The TV decodes a pass-through stream.
++		config.av.downmix_ac3 = ConfigSelection(default="downmix", choices=[
++			("downmix", _("Downmix")),
++			("passthrough", _("Passthrough"))
++		])
++		config.av.downmix_ac3.addNotifier(setXCAudioMode("ac3"))
++		config.av.downmix_ac3plus = ConfigSelection(default="downmix", choices=[
++			("downmix", _("Downmix")),
++			("force_ac3", _("Convert to AC3")),
++			("passthrough", _("Passthrough")),
++			("hdmi_best", _("Use Best / Controlled by HDMI"))
++		])
++		config.av.downmix_ac3plus.addNotifier(setXCAudioMode("ac3plus"))
++		config.av.dtshd = ConfigSelection(default="downmix", choices=[
++			("downmix", _("Downmix")),
++			("dts_core", _("DTS Digital Surround (DTS Core)")),
++			("passthrough", _("Passthrough")),
++			("hdmi_best", _("Use Best / Controlled by HDMI"))
++		])
++		config.av.dtshd.addNotifier(setXCAudioMode("dtshd"))
++		SystemInfo["CanDownmixAC3"] = True
++		SystemInfo["CanDownmixAC3Plus"] = True
++		SystemInfo["CanDTSHD"] = True
++
+ 	if SystemInfo["CanWMAPRO"]:
+ 		def setWMAPRO(configElement):
+ 			open("/proc/stb/audio/wmapro", "w").write(configElement.value)
+-- 
+2.39.5
+

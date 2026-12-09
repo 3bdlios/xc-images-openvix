@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 21:45:37 +0300
+Subject: [PATCH 14/18] GTX: timeshift position across decoder restarts,
+ framebuffer address
+
+Keep the last valid frame input position while the decoder clock reads 0
+(timeshift switch, pause, seek) and report none before any frame. The
+framebuffer physical address of a 4 GB box needs an unsigned long.
+---
+ lib/dvb/decoder.cpp      |  4 ++--
+ lib/dvb/videoswdemux.cpp | 22 +++++++++++++++++-----
+ lib/dvb/videoswdemux.h   |  2 ++
+ lib/gdi/fb.h             |  2 +-
+ 4 files changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/lib/dvb/decoder.cpp b/lib/dvb/decoder.cpp
+index 2d040bb..7c1e3d4 100644
+--- a/lib/dvb/decoder.cpp
++++ b/lib/dvb/decoder.cpp
+@@ -660,8 +660,8 @@ int eDVBVideo::setFastForward(int skip)
+ int eDVBVideo::getPTS(pts_t &now)
+ {
+ #ifdef GTX_DVB_AV
+-	if (m_sw_demux && m_dev == 0 && m_fd < 0)
+-		return m_sw_demux->getFrameInputPTS(now);
++	if (m_dev == 0 && m_fd < 0)
++		return m_sw_demux ? m_sw_demux->getFrameInputPTS(now) : -1;
+ #endif
+ 	if (m_fd >= 0)
+ 	{
+diff --git a/lib/dvb/videoswdemux.cpp b/lib/dvb/videoswdemux.cpp
+index 6435030..dc39cc2 100644
+--- a/lib/dvb/videoswdemux.cpp
++++ b/lib/dvb/videoswdemux.cpp
+@@ -81,6 +81,10 @@ static bool setFrameCommand(int fd, uint32_t command, uint32_t value)
+ 
+ int eDVBVideoSwDemux::start(int pid, Codec codec, int pcr_pid)
+ {
++#ifdef GTX_DVB_AV
++	if (pid != m_pid)
++		m_last_input_pts = -1;
++#endif
+ 	stop();
+ #ifdef GTX_DVB_AV
+ 	if (m_native_frame)
+@@ -218,14 +222,22 @@ void eDVBVideoSwDemux::flushFrameInput()
+ int eDVBVideoSwDemux::getFrameInputPTS(pts_t &now) const
+ {
+ 	const int64_t submitted = m_submitted_pts.load();
+-	if (submitted < 0)
+-		return -1;
+-	const int64_t shown = eAVSyncCore::getInstance()->readPtsVideo();
+-	if (shown < 0)
+-		return -1;
++	const int64_t shown = submitted < 0 ? -1 : eAVSyncCore::getInstance()->readPtsVideo();
++	if (submitted < 0 || shown <= 0)
++	{
++		/* The decoder clock reads 0 while the decoder restarts (timeshift switch,
++		 * pause, seek). Report the last position instead of 0, which the timeshift
++		 * position, seek bar and skips cannot resolve. */
++		const int64_t last = m_last_input_pts.load();
++		if (last < 0)
++			return -1;
++		now = last;
++		return 0;
++	}
+ 	// Restore bit 32 of the displayed MPEG PTS from the same stream's PES.
+ 	const int32_t delta = static_cast<uint32_t>(shown) - static_cast<uint32_t>(submitted);
+ 	now = (submitted + delta) & ((1LL << 33) - 1);
++	m_last_input_pts = now;
+ 	return 0;
+ }
+ #endif
+diff --git a/lib/dvb/videoswdemux.h b/lib/dvb/videoswdemux.h
+index a64742f..2f821a4 100644
+--- a/lib/dvb/videoswdemux.h
++++ b/lib/dvb/videoswdemux.h
+@@ -75,6 +75,8 @@ private:
+ 	bool m_trickmode = false;
+ 	void applyTrickmode();
+ 	std::atomic<int64_t> m_submitted_pts{-1};
++	/* last position handed out: the decoder clock reads 0 while it restarts */
++	mutable std::atomic<int64_t> m_last_input_pts{-1};
+ #endif
+ 	std::vector<uint8_t> m_partial;
+ 	std::vector<uint8_t> m_pes;
+diff --git a/lib/gdi/fb.h b/lib/gdi/fb.h
+index 75dc80b..4686f4d 100644
+--- a/lib/gdi/fb.h
++++ b/lib/gdi/fb.h
+@@ -21,7 +21,7 @@ class fbClass
+ 
+ 	int m_manual_blit;
+ 	int m_number_of_pages;
+-	int m_phys_mem;
++	unsigned long m_phys_mem;  /* above 2 GB (4 GB RAM) an int turns negative */
+ #ifdef SWIG
+ 	fbClass(const char *fb=FB_DEV);
+ 	~fbClass();
+-- 
+2.39.5
+

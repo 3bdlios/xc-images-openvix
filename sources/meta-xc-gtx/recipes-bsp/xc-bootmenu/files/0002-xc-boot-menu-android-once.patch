@@ -1,0 +1,42 @@
+From: XC <3bdlios@gmail.com>
+Subject: [PATCH] boot menu: Android once and factory load address
+
+---
+ recovery-stick.cmd | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/recovery-stick.cmd b/recovery-stick.cmd
+index f10daf5..c071edf 100644
+--- a/recovery-stick.cmd
++++ b/recovery-stick.cmd
+@@ -21,6 +21,13 @@ if fatload ${gtxif} ${gtxdevpart} 03000000 ${gtxmenubin}; then
+     if fatsize ${gtxif} ${gtxdevpart} ${gtxprefix}STARTUP && itest.l ${filesize} -le 1000 && fatload ${gtxif} ${gtxdevpart} 03200000 ${gtxprefix}STARTUP; then
+         if itest.l ${filesize} -le 1000; then setenv gtxactsize ${filesize}; fi
+     fi
++    # Android starts once, right after Enigma2 asked for it (restart reason "cold_boot").
++    # A restart from Android ("normal") or an Enigma2 restart ("update") uses slot 1.
++    if test "x${reboot_mode}" != xcold_boot && itest.l ${gtxactsize} -gt 0; then
++        if fatsize ${gtxif} ${gtxdevpart} ${gtxprefix}STARTUP_ANDROID && itest.l ${filesize} -eq ${gtxactsize} && fatload ${gtxif} ${gtxdevpart} 03206000 ${gtxprefix}STARTUP_ANDROID && cmp.b 03200000 03206000 ${gtxactsize}; then
++            if fatsize ${gtxif} ${gtxdevpart} ${gtxprefix}STARTUP_1 && itest.l ${filesize} -le 1000 && fatload ${gtxif} ${gtxdevpart} 03200000 ${gtxprefix}STARTUP_1; then setenv gtxactsize ${filesize}; fi
++        fi
++    fi
+     go 03000000 --init ${gtxactsize}
+     setenv gtxraw
+     setenv gtxrawdev
+@@ -114,6 +121,10 @@ if fatload ${gtxif} ${gtxdevpart} 03000000 ${gtxmenubin}; then
+                 fi
+             elif test "x${gtxselected}" = xA; then
+                 echo GTX_BOOT_ANDROID
++                # The factory storeboot reads the Android kernel at ${loadaddr}.
++                setenv loadaddr 3080000
++                # The boot drive entry (cfgload) cleared bootargs: rebuild the factory ones.
++                run storeargs
+                 run storeboot
+             else
+                 setenv gtximage
+@@ -160,3 +171,5 @@ if fatload ${gtxif} ${gtxdevpart} 03000000 ${gtxmenubin}; then
+         fi
+     fi
+ fi
++# Back to the factory load address for the stock boot that follows (gtx_stock).
++setenv loadaddr 3080000

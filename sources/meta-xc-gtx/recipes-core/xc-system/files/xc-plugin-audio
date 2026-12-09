@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""XC: point audio plugins that pick "the first ALSA card" at the HDMI output.
+
+On the X-CYBER (GTMedia SoC audio) ALSA device 0 is SPDIF-B, which reaches HDMI
+only for 8-channel passthrough; stereo HDMI is device 2 (hw:0,2, as dreamaudiod
+uses). Plugins that use ALSA "default" already play on HDMI (asound.conf). Run
+before every Enigma2 start (enigma2_pre_start.sh), so a newly installed plugin is
+set right at its first start.
+"""
+import json
+import os
+
+# UltraAudio: "auto" tries plughw:N,0 first; "default" is migrated back to "auto".
+# Its player calls libasound itself (python), past the xc-alsa-hdmi preload: name
+# the HDMI path with the Master softvol (asound.conf dreamhdmi), so the receiver
+# volume applies; plughw:0,2 (earlier XC setting) skipped it.
+ULTRAAUDIO = "/etc/enigma2/ultraaudio/settings.json"
+ULTRAAUDIO_DEVICE = "plug:dreamhdmi"
+# A new install has no settings file until the plugin first runs, so its first
+# commentary went to SPDIF: write one with the HDMI device (the plugin takes its
+# defaults for every other setting).
+if not os.path.exists(ULTRAAUDIO) and os.path.isdir("/usr/lib/enigma2/python/Plugins/Extensions/UltraAudio"):
+    try:
+        os.makedirs(os.path.dirname(ULTRAAUDIO), exist_ok=True)
+        with open(ULTRAAUDIO, "w") as f:
+            json.dump({"alsa_device": ULTRAAUDIO_DEVICE}, f, indent=1)
+        print("xc-plugin-audio: UltraAudio -> %s (new settings)" % ULTRAAUDIO_DEVICE)
+    except OSError as e:
+        print("xc-plugin-audio: UltraAudio settings: %s" % e)
+if os.path.isfile(ULTRAAUDIO):
+    try:
+        with open(ULTRAAUDIO) as f:
+            s = json.load(f)
+        if s.get("alsa_device", "auto") in ("auto", "", "default", "plughw:0,0", "hw:0,0", "plughw:0,2"):
+            s["alsa_device"] = ULTRAAUDIO_DEVICE
+            tmp = ULTRAAUDIO + ".xc"
+            with open(tmp, "w") as f:
+                json.dump(s, f, indent=1)
+            os.replace(tmp, ULTRAAUDIO)
+            print("xc-plugin-audio: UltraAudio -> %s" % ULTRAAUDIO_DEVICE)
+    except (OSError, ValueError) as e:
+        print("xc-plugin-audio: UltraAudio settings: %s" % e)
+
+# IPAudioPlus: its ipa_core (static, it opens /dev/snd itself) plays on ALSA hw:0,0
+# (SPDIF-B) unless it gets --device. Put a wrapper in front of the core that adds
+# the HDMI device. An update of the plugin brings a new core: it is wrapped again
+# at the next start.
+IPA_CORE = "/usr/lib/enigma2/python/Plugins/Extensions/IPAudioPlus/bin/ipa_core"
+WRAPPER = """#!/bin/sh
+# XC: the HDMI output is ALSA device 0,2 (xc-plugin-audio)
+case " $* " in
+*" --uri "*|*" --uri="*)
+	case " $* " in *" --device "*) ;; *) exec "$0.xc" --device 0,2 "$@" ;; esac ;;
+esac
+exec "$0.xc" "$@"
+"""
+try:
+    with open(IPA_CORE, "rb") as f:
+        head = f.read()
+    if head[:4] == b"\x7fELF":
+        os.replace(IPA_CORE, IPA_CORE + ".xc")
+    if head[:4] == b"\x7fELF" or (head.startswith(b"#!") and head != WRAPPER.encode()):
+        with open(IPA_CORE, "w") as f:
+            f.write(WRAPPER)
+        os.chmod(IPA_CORE, 0o755)
+        print("xc-plugin-audio: IPAudioPlus core -> ALSA 0,2 (HDMI)")
+except FileNotFoundError:
+    pass
+except OSError as e:
+    print("xc-plugin-audio: IPAudioPlus core: %s" % e)
+
+# AudioShift: IPTV servers send the commentary in ~4 s bursts, sometimes 8-9 s
+# apart, and AudioShift plays 40 ms after the first data, so a late burst is a
+# gap in the sound. Its ffmpeg reading the stream goes through xc-jitterbuf
+# (6 s of PCM held, then passed on in real time). Wrapped again after an update.
+AS_FFMPEG = "/usr/lib/enigma2/python/Plugins/Extensions/AudioShift/bin/ffmpeg-audioshift"
+AS_WRAPPER = """#!/bin/sh
+# XC: the stream input (... -i http... pipe:1) goes through a jitter buffer (xc-plugin-audio)
+case " $* " in
+*" -i http"*" pipe:1 "|*" -i http"*" pipe:1")
+	[ -x /usr/bin/xc-jitterbuf ] && exec /usr/bin/xc-jitterbuf "$0.xc" "$@" ;;
+esac
+exec "$0.xc" "$@"
+"""
+try:
+    with open(AS_FFMPEG, "rb") as f:
+        head = f.read()
+    if head[:4] == b"\x7fELF":
+        os.replace(AS_FFMPEG, AS_FFMPEG + ".xc")
+    if head[:4] == b"\x7fELF" or (head.startswith(b"#!") and head != AS_WRAPPER.encode()):
+        with open(AS_FFMPEG, "w") as f:
+            f.write(AS_WRAPPER)
+        os.chmod(AS_FFMPEG, 0o755)
+        print("xc-plugin-audio: AudioShift stream input -> xc-jitterbuf")
+except FileNotFoundError:
+    pass
+except OSError as e:
+    print("xc-plugin-audio: AudioShift ffmpeg: %s" % e)

@@ -1,0 +1,69 @@
+#!/usr/bin/python3
+# XC: jitter buffer for the AudioShift stream input (xc-plugin-audio wraps
+# its ffmpeg: xc-jitterbuf <ffmpeg> <args>).
+# IPTV servers send the audio in ~4 s bursts, sometimes 8-9 s apart; AudioShift
+# plays 40 ms after the first data, so a late burst becomes silence. This runs
+# the real ffmpeg, holds XC_JITTER_SEC (default 6) seconds of PCM before the
+# first byte and then passes it on at the real-time rate.
+import os, signal, subprocess, sys, threading, time
+
+RATE = 48000 * 2 * 2
+PRE = int(float(os.environ.get("XC_JITTER_SEC", "6")) * RATE)
+CHUNK = RATE // 50  # 20 ms
+
+child = subprocess.Popen(sys.argv[1:], stdout=subprocess.PIPE, bufsize=0)
+
+def stop(*_):
+	try:
+		child.terminate()
+	except Exception:
+		pass
+	os._exit(0)
+
+for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+	signal.signal(s, stop)
+
+buf = bytearray()
+lock = threading.Condition()
+eof = False
+
+def reader():
+	global eof
+	while True:
+		d = child.stdout.read(65536)
+		with lock:
+			if not d:
+				eof = True
+				lock.notify_all()
+				return
+			buf.extend(d)
+			lock.notify_all()
+
+threading.Thread(target=reader, daemon=True).start()
+out = sys.stdout.buffer
+with lock:
+	while len(buf) < PRE and not eof:
+		lock.wait()
+start = time.monotonic()
+sent = 0
+try:
+	while True:
+		with lock:
+			while not buf and not eof:
+				lock.wait()
+			if not buf and eof:
+				break
+			d = bytes(buf[:CHUNK])
+			del buf[:CHUNK]
+		out.write(d)
+		out.flush()
+		sent += len(d)
+		ahead = sent / RATE - (time.monotonic() - start)
+		if ahead > 0.1:
+			time.sleep(ahead - 0.1)
+		elif ahead < -0.5:
+			# an underrun happened: restart the clock from now
+			start = time.monotonic() - sent / RATE
+except BrokenPipeError:
+	pass
+stop()

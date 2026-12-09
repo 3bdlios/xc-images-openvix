@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 21:02:38 +0300
+Subject: [PATCH 10/18] Multiboot: rootsubdir slots on a USB drive
+
+A USB drive that holds the slots in rootsubdirs (XC) is no SD card
+slot: keep the rootsubdir, so the slots, their images and the running
+slot are found.
+---
+ lib/python/Tools/Multiboot.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/python/Tools/Multiboot.py b/lib/python/Tools/Multiboot.py
+index e9687a2..930b65a 100644
+--- a/lib/python/Tools/Multiboot.py
++++ b/lib/python/Tools/Multiboot.py
+@@ -130,7 +130,7 @@ def getMultibootslots():
+ 					if not UBIMB:
+ 						SystemInfo["HasMultibootMTD"] = slot.get("mtd")
+ 						SystemInfo["HasMultibootFlags"] = path.exists("/dev/block/by-name/flag")
+-					if not SystemInfo["HasKexecMultiboot"] and not UBIMB and "sda" in slot["root"]:		# Not Kexec Vu+ receiver -- sf8008 type receiver with sd card, reset value as SD card slot has no rootsubdir
++					if not SystemInfo["HasKexecMultiboot"] and not UBIMB and "sda" in slot["root"] and not slot.get("rootsubdir"):		# Not Kexec Vu+ receiver -- sf8008 type receiver with sd card, reset value as SD card slot has no rootsubdir; a USB drive with rootsubdir slots (XC) keeps them
+ 						slot["rootsubdir"] = None
+ 						slot["slotType"] = "SDCARD"
+ 					elif "STARTUP_RECOVERY" not in file:
+-- 
+2.39.5
+

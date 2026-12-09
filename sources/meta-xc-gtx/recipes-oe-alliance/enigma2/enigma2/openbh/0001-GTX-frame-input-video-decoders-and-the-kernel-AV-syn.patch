@@ -1,0 +1,1495 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:15:56 +0300
+Subject: [PATCH 01/18] GTX: frame input video decoders and the kernel AV sync
+
+The GTX primary and PiP decoders take the video PES from a TS tap of
+the demux (eDVBVideoSwDemux), the kernel tsync runs the clock from the
+PCR of the service. Ported from the OpenATV GTX support.
+---
+ configure.ac               |  12 +
+ lib/dvb/Makefile.inc       |  12 +
+ lib/dvb/avsync_core.cpp    | 231 ++++++++++++++++++++
+ lib/dvb/avsync_core.h      |  66 ++++++
+ lib/dvb/decoder.cpp        | 305 +++++++++++++++++++++++++-
+ lib/dvb/decoder.h          |  34 ++-
+ lib/dvb/idvb.h             |   3 +
+ lib/dvb/videoswdemux.cpp   | 436 +++++++++++++++++++++++++++++++++++++
+ lib/dvb/videoswdemux.h     |  79 +++++++
+ lib/service/servicedvb.cpp |   6 +
+ 10 files changed, 1181 insertions(+), 3 deletions(-)
+ create mode 100644 lib/dvb/avsync_core.cpp
+ create mode 100644 lib/dvb/avsync_core.h
+ create mode 100644 lib/dvb/videoswdemux.cpp
+ create mode 100644 lib/dvb/videoswdemux.h
+
+diff --git a/configure.ac b/configure.ac
+index fa7dc6e..6663716 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -645,6 +645,18 @@ if test x"$with_lcddev" != xno ; then
+ 	AC_DEFINE_UNQUOTED(LCD_DEV, "$withval", [Defines which device to use for lcd (e.g. /dev/fb1)])
+ fi
+ 
++AC_ARG_WITH(amlogic,
++	AS_HELP_STRING([--with-amlogic], [use amlogic MPEG decoder]),
++	[[with_amlogic=$withval]],
++	[[with_amlogic=no]]
++)
++if test x"$with_amlogic" = xyes && test "$BOXTYPE" = gtxcombo; then
++	AC_DEFINE(HAVE_AMLOGIC_HDMI, 1, [Use the Amlogic HDMI mode and EDID interfaces])
++	AC_DEFINE(HAVE_AMLOGIC_FBDEV, 1, [Synchronize the fbdev draw and display pages])
++fi
++dnl GTMedia GTX Combo: frame input video decoders and the AMLogic kernel AV sync
++AM_CONDITIONAL(AML_DVB_AV, test "$BOXTYPE" = gtxcombo)
++
+ AC_ARG_WITH(fcc,
+ 	AS_HELP_STRING([--with-fcc], [add FCC system plugin]),
+ 	[[with_fcc=$withval]],
+diff --git a/lib/dvb/Makefile.inc b/lib/dvb/Makefile.inc
+index 6a1f618..baa7345 100644
+--- a/lib/dvb/Makefile.inc
++++ b/lib/dvb/Makefile.inc
+@@ -42,6 +42,12 @@ dvb_libenigma_dvb_a_SOURCES = \
+ 	dvb/fcc.cpp \
+ 	dvb/fccdecoder.cpp
+ 
++if AML_DVB_AV
++dvb_libenigma_dvb_a_SOURCES += \
++	dvb/avsync_core.cpp \
++	dvb/videoswdemux.cpp
++endif
++
+ dvbincludedir = $(pkgincludedir)/lib/dvb
+ dvbinclude_HEADERS = \
+ 	dvb/absdiff.h \
+@@ -90,3 +96,9 @@ dvbinclude_HEADERS = \
+ 	dvb/atsc.h \
+ 	dvb/fcc.h \
+ 	dvb/fccdecoder.h
++
++if AML_DVB_AV
++dvbinclude_HEADERS += \
++	dvb/avsync_core.h \
++	dvb/videoswdemux.h
++endif
+diff --git a/lib/dvb/avsync_core.cpp b/lib/dvb/avsync_core.cpp
+new file mode 100644
+index 0000000..e97e084
+--- /dev/null
++++ b/lib/dvb/avsync_core.cpp
+@@ -0,0 +1,231 @@
++/* eAVSyncCore — /dev/tsync + pcr_offset coordinator for AMLogic tsync. */
++
++#include <lib/dvb/avsync_core.h>
++#include <lib/base/eerror.h>
++
++#include <fcntl.h>
++#include <unistd.h>
++#include <sys/ioctl.h>
++#include <sys/types.h>
++#include <sys/stat.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <errno.h>
++#include <stdint.h>
++
++/* ioctl encodings — must match kernel tsync.h; local copies avoid pulling
++ * kernel headers into userspace. */
++#ifndef TSYNC_IOC_MAGIC
++#define TSYNC_IOC_MAGIC 'T'
++
++struct dmx_info {
++	int demux_device_id;
++	int index;
++	int vpid;
++	int apid;
++	int pcrpid;
++};
++
++#define TSYNC_IOC_SET_DEMUX_INFO   _IOW(TSYNC_IOC_MAGIC, 0x06, struct dmx_info)
++#define TSYNC_IOC_STOP_TSYNC_PCR   _IO ( TSYNC_IOC_MAGIC, 0x08)
++#endif
++
++eAVSyncCore *eAVSyncCore::s_instance = NULL;
++pthread_mutex_t eAVSyncCore::s_instance_mutex = PTHREAD_MUTEX_INITIALIZER;
++
++eAVSyncCore *eAVSyncCore::getInstance()
++{
++	pthread_mutex_lock(&s_instance_mutex);
++	if (!s_instance)
++		s_instance = new eAVSyncCore();
++	pthread_mutex_unlock(&s_instance_mutex);
++	return s_instance;
++}
++
++eAVSyncCore::eAVSyncCore()
++	: m_tsync_fd(-1),
++	  m_kernel_sync_active(false),
++	  m_pcrpid_absent(false)
++{
++	pthread_mutex_init(&m_tsync_mutex, NULL);
++	eDebug("[eAVSyncCore] init");
++}
++
++eAVSyncCore::~eAVSyncCore()
++{
++	if (m_tsync_fd >= 0) {
++		close(m_tsync_fd);
++		m_tsync_fd = -1;
++	}
++	pthread_mutex_destroy(&m_tsync_mutex);
++}
++
++int eAVSyncCore::openTsync()
++{
++	/* Caller holds m_tsync_mutex. */
++	if (m_tsync_fd >= 0)
++		return m_tsync_fd;
++
++	m_tsync_fd = open("/dev/tsync", O_RDWR | O_CLOEXEC);
++	if (m_tsync_fd < 0) {
++		eDebug("[eAVSyncCore] open /dev/tsync failed (%m) — kernel patch missing?");
++		return -1;
++	}
++	return m_tsync_fd;
++}
++
++int eAVSyncCore::writeNode(const char *path, const char *value)
++{
++	int fd = open(path, O_WRONLY | O_CLOEXEC);
++	if (fd < 0) {
++		eDebug("[eAVSyncCore] open %s for write failed (%m)", path);
++		return -1;
++	}
++	ssize_t n = write(fd, value, strlen(value));
++	int saved_errno = errno;
++	close(fd);
++	if (n < 0) {
++		errno = saved_errno;
++		eDebug("[eAVSyncCore] write %s failed (%m)", path);
++		return -1;
++	}
++	return 0;
++}
++
++int eAVSyncCore::writeHex(const char *path, unsigned int value)
++{
++	char buf[16];
++	int n = snprintf(buf, sizeof(buf), "%x", value);
++	if (n < 0 || n >= (int)sizeof(buf))
++		return -1;
++	return writeNode(path, buf);
++}
++
++int64_t eAVSyncCore::readHex(const char *path)
++{
++	FILE *fp = fopen(path, "r");
++	if (!fp)
++		return -1;
++	char buf[32] = {0};
++	size_t n = fread(buf, 1, sizeof(buf) - 1, fp);
++	fclose(fp);
++	if (n == 0)
++		return -1;
++	char *end = NULL;
++	int64_t v = strtoll(buf, &end, 0);
++	if (end == buf)
++		return -1;
++	return v;
++}
++
++int eAVSyncCore::enableKernelSync()
++{
++	/* Only mode=pcrmaster + enable=1; pts_audio/pts_video/discontinue are
++	 * kernel-managed via SET_DEMUX_INFO and must not be written from here. */
++	int r1 = writeNode("/sys/class/tsync/mode", "2");
++	int r2 = writeNode("/sys/class/tsync/enable", "1");
++	if (r1 == 0 && r2 == 0) {
++		m_kernel_sync_active = true;
++		eDebug("[eAVSyncCore] kernel tsync enabled (mode=pcrmaster)");
++		return 0;
++	}
++	eDebug("[eAVSyncCore] enableKernelSync: mode=%d enable=%d", r1, r2);
++	return -1;
++}
++
++/* Ephemeral /dev/tsync open+ioctl+close — no fd held across streams. */
++int eAVSyncCore::setDemuxInfo(int demux_device_id, int index,
++							  int vpid, int apid, int pcrpid)
++{
++	struct dmx_info info;
++	memset(&info, 0, sizeof(info));
++	info.demux_device_id = demux_device_id;
++	info.index           = index;
++	info.vpid            = vpid;
++	info.apid            = apid;
++	info.pcrpid          = pcrpid;
++
++	int fd = open("/dev/tsync", O_RDWR | O_CLOEXEC);
++	if (fd < 0) {
++		eDebug("[eAVSyncCore] open /dev/tsync failed (%m) — kernel patch missing?");
++		return -1;
++	}
++	int r = ioctl(fd, TSYNC_IOC_SET_DEMUX_INFO, &info);
++	int saved_errno = errno;
++	close(fd);
++	if (r < 0) {
++		errno = saved_errno;
++		eDebug("[eAVSyncCore] TSYNC_IOC_SET_DEMUX_INFO failed (%m) "
++			   "dmx=%d idx=%d v=0x%x a=0x%x p=0x%x",
++			   demux_device_id, index, vpid, apid, pcrpid);
++	} else {
++		m_pcrpid_absent = (pcrpid == 0x1FFF);
++		eDebug("[eAVSyncCore] setDemuxInfo dmx=%d v=0x%x a=0x%x p=0x%x %s",
++			   demux_device_id, vpid, apid, pcrpid,
++			   m_pcrpid_absent ? "(sw-descramble)" : "(fta)");
++	}
++	return r;
++}
++
++int eAVSyncCore::stopPCRSync()
++{
++	int fd = open("/dev/tsync", O_RDWR | O_CLOEXEC);
++	if (fd < 0) {
++		eDebug("[eAVSyncCore] open /dev/tsync failed (%m)");
++		return -1;
++	}
++	int r = ioctl(fd, TSYNC_IOC_STOP_TSYNC_PCR);
++	int saved_errno = errno;
++	close(fd);
++	if (r < 0) {
++		errno = saved_errno;
++		/* EBUSY = nothing to stop (no active pts_start) — silent. */
++		if (saved_errno != EBUSY)
++			eDebug("[eAVSyncCore] TSYNC_IOC_STOP_TSYNC_PCR failed (%m)");
++	} else {
++		eDebug("[eAVSyncCore] stopPCRSync");
++	}
++	return r;
++}
++
++int eAVSyncCore::setPCROffset(int offset_90khz)
++{
++	int r = writeHex("/proc/stb/pcr_offset", (unsigned int)offset_90khz);
++	if (r == 0)
++		eDebug("[eAVSyncCore] pcr_offset = 0x%x (%dms)",
++			   offset_90khz, offset_90khz / 90);
++	return r;
++}
++
++int eAVSyncCore::setAutoPCROffset(int offset_90khz)
++{
++	int r = writeHex("/proc/stb/auto_pcr_offset", (unsigned int)offset_90khz);
++	if (r == 0)
++		eDebug("[eAVSyncCore] auto_pcr_offset = 0x%x", offset_90khz);
++	return r;
++}
++
++int64_t eAVSyncCore::readPtsPcrscr()
++{
++	return readHex("/sys/class/tsync/pts_pcrscr");
++}
++
++int64_t eAVSyncCore::readPtsVideo()
++{
++	return readHex("/sys/class/tsync/pts_video");
++}
++
++int64_t eAVSyncCore::readDemuxPcr()
++{
++	return readHex("/sys/class/tsync/demux_pcr");
++}
++
++int eAVSyncCore::readPcrscrLagMs()
++{
++	int64_t demux  = readDemuxPcr();
++	int64_t pcrscr = readPtsPcrscr();
++	if (demux < 0 || pcrscr < 0) return -1;
++	int32_t delta = (int32_t)((uint32_t)demux - (uint32_t)pcrscr) / 90;
++	return delta;
++}
+diff --git a/lib/dvb/avsync_core.h b/lib/dvb/avsync_core.h
+new file mode 100644
+index 0000000..c39da55
+--- /dev/null
++++ b/lib/dvb/avsync_core.h
+@@ -0,0 +1,66 @@
++#ifndef __LIB_DVB_AVSYNC_CORE_H_
++#define __LIB_DVB_AVSYNC_CORE_H_
++
++#include <pthread.h>
++#include <stdint.h>
++
++/* /dev/tsync ioctl + /sys/class/tsync sysfs wrapper for AMLogic
++ * kernel PCR-master sync. Singleton, thread-safe via mutex. */
++class eAVSyncCore
++{
++public:
++	static eAVSyncCore *getInstance();
++
++	/* Write /sys/class/tsync/{enable,mode}. Idempotent. */
++	int enableKernelSync();
++
++	/* Trigger tsync_pcr_start via TSYNC_IOC_SET_DEMUX_INFO.
++	 * Use 0x1FFF for any PID that is absent. */
++	int setDemuxInfo(int demux_device_id, int index,
++					 int vpid, int apid, int pcrpid);
++
++	/* Trigger tsync_pcr_stop via TSYNC_IOC_STOP_TSYNC_PCR. */
++	int stopPCRSync();
++
++	/* /proc/stb/pcr_offset in 90 kHz units (HW pipeline latency). */
++	int setPCROffset(int offset_90khz);
++
++	/* /proc/stb/auto_pcr_offset — usually 0 (disabled). */
++	int setAutoPCROffset(int offset_90khz);
++
++	/* Current kernel-tracked PCR / video PTS via sysfs. */
++	int64_t readPtsPcrscr();
++	int64_t readPtsVideo();
++	int64_t readDemuxPcr();
++	/* (demux_pcr - pts_pcrscr) in ms — kernel pacer lag. */
++	int     readPcrscrLagMs();
++
++	bool kernelSyncActive() const { return m_kernel_sync_active; }
++
++	/* True when last setDemuxInfo got pcrpid=0x1FFF. Set by both SW-descramble
++	 * paths (eDVBSoftDecoder = in-process CSA, m_is_stream = oscam SR relay)
++	 * because both call setSyncPCR(-1). Kernel-pacer has no real stream PCR,
++	 * demux_pcr is synthesized from first PES. */
++	bool isPCRPidAbsent() const { return m_pcrpid_absent; }
++
++private:
++	eAVSyncCore();
++	~eAVSyncCore();
++
++	/* Lazy /dev/tsync open, protected by m_tsync_mutex. */
++	int openTsync();
++
++	static int writeNode(const char *path, const char *value);
++	static int writeHex(const char *path, unsigned int value);
++	static int64_t readHex(const char *path);
++
++	int m_tsync_fd;             /* /dev/tsync, lazy-opened */
++	bool m_kernel_sync_active;
++	bool m_pcrpid_absent;       /* pcrpid==0x1FFF in last setDemuxInfo */
++	pthread_mutex_t m_tsync_mutex;
++
++	static eAVSyncCore *s_instance;
++	static pthread_mutex_t s_instance_mutex;
++};
++
++#endif /* __LIB_DVB_AVSYNC_CORE_H_ */
+diff --git a/lib/dvb/decoder.cpp b/lib/dvb/decoder.cpp
+index 0b1ce45..7fb060d 100644
+--- a/lib/dvb/decoder.cpp
++++ b/lib/dvb/decoder.cpp
+@@ -15,11 +15,18 @@
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/ioctl.h>
++#ifdef GTX_DVB_AV
++#include <amvideo.h>
++#endif
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <errno.h>
+ 
+ #include <lib/dvb/fccdecoder.h>
++#ifdef GTX_DVB_AV
++#include <lib/dvb/avsync_core.h>
++#include <lib/dvb/videoswdemux.h>
++#endif
+ 
+ #ifndef VIDEO_SOURCE_HDMI
+ #define VIDEO_SOURCE_HDMI 2
+@@ -301,9 +308,18 @@ eDVBVideo::eDVBVideo(eDVBDemux *demux, int dev, bool fcc_enable)
+ {
+ 	char filename[128] = {};
+ 	sprintf(filename, "/dev/dvb/adapter%d/video%d", demux ? demux->adapter : 0, dev);
+-	m_fd = openDecoderDeviceWithRetry(filename);
++#ifdef GTX_DVB_AV
++	// The GTX primary video node accepts file frames. DVB and PVR feed amstream via the demux.
++	const bool useGtxDemux = demux && dev == 0;
++#else
++	const bool useGtxDemux = false;
++#endif
++	m_fd = useGtxDemux ? -1 : openDecoderDeviceWithRetry(filename);
+ 	if (m_fd < 0)
+-		eWarning("[eDVBVideo] %s: %m", filename);
++	{
++		if (!useGtxDemux)
++			eWarning("[eDVBVideo] %s: %m", filename);
++	}
+ 	else
+ 	{
+ 		eDebug("[eDVBVideo] Video Device: %s", filename);
+@@ -324,10 +340,20 @@ eDVBVideo::eDVBVideo(eDVBDemux *demux, int dev, bool fcc_enable)
+ 		m_fd_demux = -1;
+ 	}
+ 
++#ifdef GTX_DVB_AV
++	if (demux && m_dev >= 2 && m_dev <= 5 && m_fd >= 0)
++	{
++		if (m_fd_demux >= 0)
++			::close(m_fd_demux);
++		m_fd_demux = -1;
++		m_sw_demux = new eDVBVideoSwDemux(demux, m_fd, DMX_PES_OTHER, true);
++	}
++#else
+ 	if (m_fd >= 0)
+ 	{
+ 		::ioctl(m_fd, VIDEO_SELECT_SOURCE, demux ? VIDEO_SOURCE_DEMUX : VIDEO_SOURCE_HDMI);
+ 	}
++#endif
+ 
+ 	if (m_close_invalidates_attributes < 0)
+ 	{
+@@ -348,6 +374,15 @@ eDVBVideo::eDVBVideo(eDVBDemux *demux, int dev, bool fcc_enable)
+ 		readApiSize(m_fd, m_width, m_height, m_aspect);
+ 		m_close_invalidates_attributes = (m_width == -1) ? 1 : 0;
+ 	}
++
++#ifdef GTX_DVB_AV
++	// AMLogic doesn't reliably send VIDEO_EVENTs. Poll until all initial
++	// video attributes have settled, then leave the main loop alone.
++	m_sysfs_poll_timer = eTimer::create(eApp);
++	CONNECT(m_sysfs_poll_timer->timeout, eDVBVideo::sysfs_poll_timeout);
++	if (m_dev == 0)
++		m_sysfs_poll_timer->start(500, true);
++#endif
+ }
+ 
+ // not finally values i think.. !!
+@@ -363,6 +398,20 @@ eDVBVideo::eDVBVideo(eDVBDemux *demux, int dev, bool fcc_enable)
+ 
+ int eDVBVideo::startPid(int pid, int type)
+ {
++#ifdef GTX_DVB_AV
++	if (m_demux && (m_dev == 0 || m_dev == 1) && m_fd < 0)
++	{
++		auto codec = type == MPEG4_H264 ? eDVBVideoSwDemux::H264 :
++			type == H265_HEVC ? eDVBVideoSwDemux::HEVC :
++			(type == MPEG2 || type == MPEG1) ? eDVBVideoSwDemux::MPEG2 : eDVBVideoSwDemux::OTHER;
++		if (codec == eDVBVideoSwDemux::OTHER)
++			return -ENOTSUP;
++		if (!m_sw_demux)
++			m_sw_demux = new eDVBVideoSwDemux(m_demux, m_dev == 1);
++		m_gamma = -1;
++		return m_sw_demux->start(pid, codec);
++	}
++#endif
+ 	if (m_fcc_enable)
+ 		return 0;
+ 
+@@ -456,14 +505,36 @@ int eDVBVideo::startPid(int pid, int type)
+ 		else
+ 			eDebugNoNewLine("ok\n");
+ 	}
++#ifdef GTX_DVB_AV
++	if (m_sw_demux)
++	{
++		eDVBVideoSwDemux::Codec codec = eDVBVideoSwDemux::OTHER;
++		if (type == MPEG2 || type == MPEG1)
++			codec = eDVBVideoSwDemux::MPEG2;
++		else if (type == MPEG4_H264)
++			codec = eDVBVideoSwDemux::H264;
++		else if (type == H265_HEVC)
++			codec = eDVBVideoSwDemux::HEVC;
++		if (m_sw_demux->start(pid, codec, m_pcrpid) < 0)
++			return -1;
++	}
++#endif
+ 	return 0;
+ }
+ 
+ void eDVBVideo::stop()
+ {
++#ifdef GTX_DVB_AV
++	setFramePaused(false);
++#endif
+ 	if (m_fcc_enable)
+ 		return;
+ 
++#ifdef GTX_DVB_AV
++	if (m_sw_demux)
++		m_sw_demux->stop();
++#endif
++
+ 	if (m_fd_demux >= 0)
+ 	{
+ 		eDebugNoNewLineStart("[eDVBVideo%d] DEMUX_STOP  ", m_dev);
+@@ -485,6 +556,10 @@ void eDVBVideo::stop()
+ 
+ void eDVBVideo::flush()
+ {
++#ifdef GTX_DVB_AV
++	if (m_fd < 0 && m_dev == 0 && m_sw_demux)
++		m_sw_demux->flushFrameInput();
++#endif
+ 	if (m_fd >= 0)
+ 	{
+ 		eDebugNoNewLineStart("[eDVBVideo%d] VIDEO_CLEAR_BUFFER ", m_dev);
+@@ -495,8 +570,30 @@ void eDVBVideo::flush()
+ 	}
+ }
+ 
++#ifdef GTX_DVB_AV
++void eDVBVideo::setFramePaused(bool paused)
++{
++	if (m_dev != 0 || !m_sw_demux || m_is_freezed == paused)
++		return;
++	int fd = ::open("/dev/amvideo", O_RDWR | O_CLOEXEC);
++	if (fd < 0)
++	{
++		eWarning("[eDVBVideo] open amvideo: %m");
++		return;
++	}
++	if (::ioctl(fd, AMSTREAM_IOC_VPAUSE, paused ? 1UL : 0UL) == 0)
++		m_is_freezed = paused;
++	else
++		eWarning("[eDVBVideo] AMSTREAM_IOC_VPAUSE: %m");
++	::close(fd);
++}
++#endif
++
+ void eDVBVideo::freeze()
+ {
++#ifdef GTX_DVB_AV
++	setFramePaused(true);
++#endif
+ 	if (m_fd >= 0)
+ 	{
+ 		eDebugNoNewLineStart("[eDVBVideo%d] VIDEO_FREEZE ", m_dev);
+@@ -509,6 +606,9 @@ void eDVBVideo::freeze()
+ 
+ void eDVBVideo::unfreeze()
+ {
++#ifdef GTX_DVB_AV
++	setFramePaused(false);
++#endif
+ 	if (m_fd >= 0)
+ 	{
+ 		eDebugNoNewLineStart("[eDVBVideo%d] VIDEO_CONTINUE ", m_dev);
+@@ -551,6 +651,10 @@ int eDVBVideo::setFastForward(int skip)
+ 
+ int eDVBVideo::getPTS(pts_t &now)
+ {
++#ifdef GTX_DVB_AV
++	if (m_sw_demux && m_dev == 0 && m_fd < 0)
++		return m_sw_demux->getFrameInputPTS(now);
++#endif
+ 	if (m_fd >= 0)
+ 	{
+ 		int ret = ::ioctl(m_fd, VIDEO_GET_PTS, &now);
+@@ -563,6 +667,12 @@ int eDVBVideo::getPTS(pts_t &now)
+ 
+ eDVBVideo::~eDVBVideo()
+ {
++#ifdef GTX_DVB_AV
++	if (m_sysfs_poll_timer)
++		m_sysfs_poll_timer->stop();
++	delete m_sw_demux;
++	m_sw_demux = nullptr;
++#endif
+ 	if (m_fd >= 0)
+ 		::close(m_fd);
+ 	if (m_fd_demux >= 0)
+@@ -738,6 +848,87 @@ int eDVBVideo::getGamma()
+ 	return m_gamma;
+ }
+ 
++#ifdef GTX_DVB_AV
++void eDVBVideo::sysfs_poll_timeout()
++{
++	int new_width = -1, new_height = -1, new_framerate = -1, new_progressive = -1;
++	if (m_sysfs_poll_attempts < 10)
++		++m_sysfs_poll_attempts;
++
++	// The frame-input decoder has no DVB VIDEO_EVENT for HDR changes.
++	int gamma = -1;
++	if (!CFile::parseIntHex(&gamma, "/proc/stb/vmpeg/0/gamma") && gamma >= 0 && gamma <= 3 && gamma != m_gamma)
++	{
++		m_gamma = gamma;
++		struct iTSMPEGDecoder::videoEvent event;
++		event.type = iTSMPEGDecoder::videoEvent::eventGammaChanged;
++		event.gamma = m_gamma;
++		/* emit */ m_event(event);
++	}
++	int ratio = 0;
++	CFile::parseIntHex(&ratio, "/sys/class/video/frame_aspect_ratio");
++	// The SM1 amstream ABI uses these two encodings for each broadcast ratio.
++	int aspect = -1;
++	if (ratio == 0x8c || ratio == 0x90)
++		aspect = 3;  // ETSI 16:9
++	else if (ratio == 0xbb || ratio == 0xc0)
++		aspect = 2;  // ETSI 4:3
++	CFile::parseIntHex(&new_width, "/proc/stb/vmpeg/0/xres");
++	CFile::parseIntHex(&new_height, "/proc/stb/vmpeg/0/yres");
++	CFile::parseInt(&new_framerate, "/proc/stb/vmpeg/0/framerate");
++	CFile::parseInt(&new_progressive, "/proc/stb/vmpeg/0/progressive");
++
++	bool changed = false;
++
++	// Always publish the first valid size: readApiSize() can populate the same
++	// values before listeners are connected.
++	if (new_width > 0 && new_height > 0 &&
++		(!m_sysfs_size_event_sent || new_width != m_width || new_height != m_height || aspect != m_aspect))
++	{
++		m_width = new_width;
++		m_height = new_height;
++		m_aspect = aspect;
++
++		struct iTSMPEGDecoder::videoEvent event;
++		event.type = iTSMPEGDecoder::videoEvent::eventSizeChanged;
++		event.width = m_width;
++		event.height = m_height;
++		event.aspect = m_aspect;
++		/* emit */ m_event(event);
++		m_sysfs_size_event_sent = true;
++		changed = true;
++	}
++
++	if (new_framerate > 0 && new_framerate != m_framerate)
++	{
++		m_framerate = new_framerate;
++		struct iTSMPEGDecoder::videoEvent event;
++		event.type = iTSMPEGDecoder::videoEvent::eventFrameRateChanged;
++		event.framerate = m_framerate;
++		/* emit */ m_event(event);
++		changed = true;
++	}
++
++	if ((new_progressive == 0 || new_progressive == 1) && new_progressive != m_progressive)
++	{
++		m_progressive = new_progressive;
++		struct iTSMPEGDecoder::videoEvent event;
++		event.type = iTSMPEGDecoder::videoEvent::eventProgressiveChanged;
++		event.progressive = m_progressive;
++		/* emit */ m_event(event);
++		changed = true;
++	}
++
++	const bool attributes_ready = new_width > 0 && new_height > 0 && new_framerate > 0 &&
++		(new_progressive == 0 || new_progressive == 1);
++	// The primary frame-input decoder also has no mid-program VIDEO_EVENT.
++	if (m_sysfs_size_event_sent && attributes_ready && !changed)
++		m_sysfs_poll_timer->start(2000, true);
++	else
++		m_sysfs_poll_timer->start(m_sysfs_poll_attempts < 10 ? 500 : 2000, true);
++}
++#endif
++
+ DEFINE_REF(eDVBPCR);
+ 
+ eDVBPCR::eDVBPCR(eDVBDemux *demux, int dev): m_demux(demux), m_dev(dev)
+@@ -792,6 +983,17 @@ int eDVBPCR::startPid(int pid)
+ 	return 0;
+ }
+ 
++#ifdef GTX_DVB_AV
++int eDVBPCR::start()
++{
++	if (m_fd_demux < 0)
++		return -1;
++	if (::ioctl(m_fd_demux, DMX_START) < 0)
++		return -errno;
++	return 0;
++}
++#endif
++
+ void eDVBPCR::stop()
+ {
+ 	eDebugNoNewLineStart("[eDVBPCR%d] DEMUX_STOP ", m_dev);
+@@ -942,13 +1144,79 @@ int eTSMPEGDecoder::setState()
+ 		}
+ 		m_text = 0;
+ 	}
++
++#ifdef GTX_DVB_AV
++	/* a mosaic window ran the system clock since the main sync was set up */
++	static bool s_mosaic_clock = false;
++
++	/* Kernel-tsync PCRMASTER bootstrap: STOP_TSYNC_PCR (clear previous
++	 * pts_start) then SET_DEMUX_INFO, before eDVBVideo::startPid.
++	 * The sync belongs to the main decoder; PiP has none. */
++	if (m_decoder == 0 && (changed & (changeState|changeVideo|changePCR)))
++	{
++		eAVSyncCore *avsync = eAVSyncCore::getInstance();
++		bool stopping = (m_state != statePlay && m_state != statePause);
++		static int s_last_vpid    = -1;
++		static int s_last_pcrpid  = -1;
++		static int s_last_demux   = -1;
++
++		int new_vpid = (m_vpid > 0 && m_vpid < 0x1FFF) ? m_vpid : 0x1FFF;
++		int new_apid = (m_apid > 0 && m_apid < 0x1FFF) ? m_apid : 0x1FFF;
++		int new_pcr  = (m_pcrpid > 0 && m_pcrpid < 0x1FFF) ? m_pcrpid : 0x1FFF;
++		int new_demux = -1;
++		if (m_demux) {
++			uint8_t did = 0;
++			m_demux->getCADemuxID(did);
++			new_demux = did;
++		}
++
++		bool video_unchanged = !stopping && !s_mosaic_clock
++			&& s_last_vpid   == new_vpid
++			&& s_last_pcrpid == new_pcr
++			&& s_last_demux  == new_demux
++			&& new_vpid != 0x1FFF;
++
++		if (video_unchanged) {
++			/* Audio-only re-init on same video stream. Leave kernel-tsync
++			 * running undisturbed. */
++		} else if (stopping) {
++			avsync->stopPCRSync();
++			s_last_vpid = s_last_pcrpid = s_last_demux = -1;
++		} else if ((m_vpid > 0 && m_vpid < 0x1FFF) ||
++		           (m_apid > 0 && m_apid < 0x1FFF) ||
++		           (m_pcrpid > 0 && m_pcrpid < 0x1FFF))
++		{
++			avsync->stopPCRSync();
++			avsync->enableKernelSync();
++			/* the video lags the PCR by 75ms */
++			avsync->setPCROffset(0x1a5e);
++			avsync->setAutoPCROffset(0);
++			if (new_demux >= 0)
++				avsync->setDemuxInfo(new_demux, 0, new_vpid, new_apid, new_pcr);
++			s_last_vpid   = new_vpid;
++			s_last_pcrpid = new_pcr;
++			s_last_demux  = new_demux;
++			s_mosaic_clock = false;
++		}
++	}
++#endif
++
+ 	if (m_changed & changePCR)
+ 	{
++#ifdef GTX_DVB_AV
++		/* no PCR decoder for PiP, the PiP layer paces itself */
++		if ((m_pcrpid >= 0) && (m_pcrpid < 0x1FFF) && m_decoder == 0)
++#else
+ 		if ((m_pcrpid >= 0) && (m_pcrpid < 0x1FFF))
++#endif
+ 		{
+ 			m_pcr = new eDVBPCR(m_demux, m_decoder);
+ 			if (m_pcr->startPid(m_pcrpid))
+ 				res = -1;
++#ifdef GTX_DVB_AV
++			else if (m_user_pause_active)
++				m_pcr->stop();
++#endif
+ 		}
+ 		m_changed &= ~changePCR;
+ 	}
+@@ -956,10 +1224,24 @@ int eTSMPEGDecoder::setState()
+ 	{
+ 		if ((m_apid >= 0) && (m_apid < 0x1FFF) && !noaudio)
+ 		{
++#ifdef GTX_DVB_AV
++			m_audio = new eDVBAudio(m_demux, m_mosaic_audio ? 0 : m_decoder);
++#else
+ 			m_audio = new eDVBAudio(m_demux, m_decoder);
++#endif
+ 			if (m_audio->startPid(m_apid, m_atype))
+ 				res = -1;
+ 		}
++#ifdef GTX_DVB_AV
++		/* the mosaic window playing the audio runs the system clock */
++		if (m_mosaic_audio)
++		{
++			CFile::writeInt(("/proc/stb/vmpeg/" + std::to_string(m_decoder) + "/clock").c_str(), m_audio ? 1 : 0);
++			/* the main decoder sets its sync up again afterwards */
++			if (m_audio)
++				s_mosaic_clock = true;
++		}
++#endif
+ 		m_changed &= ~changeAudio;
+ 	}
+ 	if (m_changed & changeVideo)
+@@ -968,6 +1250,9 @@ int eTSMPEGDecoder::setState()
+ 		{
+ 			m_video = new eDVBVideo(m_demux, m_decoder, m_fcc_enable);
+ 			m_video->connectEvent(sigc::mem_fun(*this, &eTSMPEGDecoder::video_event), m_video_event_conn);
++#ifdef GTX_DVB_AV
++			m_video->setPcrPid(m_pcrpid);
++#endif
+ 			if (m_video->startPid(m_vpid, m_vtype))
+ 				res = -1;
+ 		}
+@@ -1230,6 +1515,22 @@ RESULT eTSMPEGDecoder::play()
+ 	return setState();
+ }
+ 
++#ifdef GTX_DVB_AV
++void eTSMPEGDecoder::setUserPauseActive(bool paused)
++{
++	if (m_decoder || m_user_pause_active == paused)
++		return;
++	m_user_pause_active = paused;
++	if (m_pcr)
++	{
++		if (paused)
++			m_pcr->stop();
++		else if (m_pcr->start() < 0)
++			eWarning("[eTSMPEGDecoder] failed to resume recording PCR");
++	}
++}
++#endif
++
+ RESULT eTSMPEGDecoder::pause()
+ {
+ 	if (m_state == statePause)
+diff --git a/lib/dvb/decoder.h b/lib/dvb/decoder.h
+index 098e9cb..4524fdc 100644
+--- a/lib/dvb/decoder.h
++++ b/lib/dvb/decoder.h
+@@ -3,8 +3,14 @@
+ 
+ #include <lib/base/object.h>
+ #include <lib/dvb/demux.h>
++#ifdef GTX_DVB_AV
++#include <lib/base/ebase.h>
++#endif
+ 
+ class eSocketNotifier;
++#ifdef GTX_DVB_AV
++class eDVBVideoSwDemux;
++#endif
+ 
+ class eDVBAudio: public iObject
+ {
+@@ -34,12 +40,24 @@ private:
+ 	int m_fd, m_fd_demux, m_dev;
+ 	bool m_fcc_enable;
+ 	static int m_close_invalidates_attributes;
+-	int m_is_slow_motion, m_is_fast_forward, m_is_freezed;
++	int m_is_slow_motion, m_is_fast_forward, m_is_freezed = 0;
+ 	ePtr<eSocketNotifier> m_sn;
+ 	void video_event(int what);
+ 	sigc::signal<void(struct iTSMPEGDecoder::videoEvent)> m_event;
+ 	int m_width, m_height, m_framerate, m_aspect, m_progressive, m_gamma;
+ 	static int readApiSize(int fd, int &xres, int &yres, int &aspect);
++#ifdef GTX_DVB_AV
++	/* GTX: the main and PiP decoders take frames from a TS tap of the demux */
++	eDVBVideoSwDemux *m_sw_demux = nullptr;
++	/* the PCR of the service for the clock of a mosaic decoder */
++	int m_pcrpid = -1;
++	void setFramePaused(bool paused);
++	/* the frame input decoder sends no VIDEO_EVENTs: poll its attributes */
++	ePtr<eTimer> m_sysfs_poll_timer;
++	bool m_sysfs_size_event_sent = false;
++	unsigned int m_sysfs_poll_attempts = 0;
++	void sysfs_poll_timeout();
++#endif
+ public:
+ 	enum { UNKNOWN = -1, MPEG2, MPEG4_H264, VC1 = 3, MPEG4_Part2, VC1_SM, MPEG1, H265_HEVC, AVS = 16, AVS2 = 40 };
+ 	eDVBVideo(eDVBDemux *demux, int dev, bool fcc_enable=false);
+@@ -51,6 +69,9 @@ public:
+ 	int setFastForward(int skip);
+ 	void unfreeze();
+ 	int getPTS(pts_t &now);
++#ifdef GTX_DVB_AV
++	void setPcrPid(int pid) { m_pcrpid = pid; }
++#endif
+ 	virtual ~eDVBVideo();
+ 	RESULT connectEvent(const sigc::slot<void(struct iTSMPEGDecoder::videoEvent)> &event, ePtr<eConnection> &conn);
+ 	int getWidth();
+@@ -70,6 +91,9 @@ private:
+ public:
+ 	eDVBPCR(eDVBDemux *demux, int dev);
+ 	int startPid(int pid);
++#ifdef GTX_DVB_AV
++	int start();
++#endif
+ 	void stop();
+ 	virtual ~eDVBPCR();
+ };
+@@ -114,6 +138,11 @@ private:
+ 	int m_state;
+ 	int m_ff_sm_ratio;
+ 	bool m_has_audio;
++#ifdef GTX_DVB_AV
++	/* audio without a PCR of its own: the mosaic decoders */
++	bool m_mosaic_audio = false;
++	bool m_user_pause_active = false;
++#endif
+ 	int setState();
+ 	ePtr<eConnection> m_demux_event_conn;
+ 	ePtr<eConnection> m_video_event_conn;
+@@ -170,6 +199,9 @@ public:
+ 	RESULT flush();
+ 	RESULT play(); /* -> play */
+ 	RESULT pause(); /* -> pause */
++#ifdef GTX_DVB_AV
++	void setUserPauseActive(bool paused) override;
++#endif
+ 	RESULT setFastForward(int frames_to_skip); /* -> decoder fast forward */
+ 	RESULT setSlowMotion(int repeat); /* -> slow motion **/
+ 	RESULT setTrickmode(); /* -> highspeed fast forward */
+diff --git a/lib/dvb/idvb.h b/lib/dvb/idvb.h
+index 71cbe0a..fc39951 100644
+--- a/lib/dvb/idvb.h
++++ b/lib/dvb/idvb.h
+@@ -825,6 +825,9 @@ public:
+ 	virtual int getVideoFrameRate() = 0;
+ 	virtual int getVideoAspect() = 0;
+ 	virtual int getVideoGamma() = 0;
++#ifdef GTX_DVB_AV
++	virtual void setUserPauseActive(bool /*paused*/) {}
++#endif
+ };
+ 
+ #endif //SWIG
+diff --git a/lib/dvb/videoswdemux.cpp b/lib/dvb/videoswdemux.cpp
+new file mode 100644
+index 0000000..5276b95
+--- /dev/null
++++ b/lib/dvb/videoswdemux.cpp
+@@ -0,0 +1,436 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#include <cerrno>
++#include <ctime>
++#include <fcntl.h>
++#include <poll.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++#include <linux/dvb/dmx.h>
++#include <linux/dvb/video.h>
++#ifdef GTX_DVB_AV
++#include <amvdec_ioc.h>
++#include <lib/dvb/avsync_core.h>
++#endif
++
++#include <lib/base/cfile.h>
++#include <lib/base/eerror.h>
++#include <lib/dvb/videoswdemux.h>
++
++/* frame input of the DreamOne/DreamTwo video decoders */
++struct video_frame
++{
++	int64_t pts;
++	int64_t size[8];
++	const uint8_t *data[8];
++	int64_t reserved[4];
++};
++
++static_assert(sizeof(video_frame) == 168, "video_frame must match the driver");
++
++/* reserved[0] of a mosaic decoder frame: the PCR of the service (90 kHz) */
++#define VIDEO_FRAME_PCR (1ULL << 63)
++
++static int64_t monotonicUs()
++{
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (int64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
++}
++
++#define VIDEO_SET_FRAME _IOWR('o', 64, struct video_frame)
++
++/* the decoder starts the PiP PTS at 0 with the first frame it outputs, which
++ * is the first random access point; the PiP pacing needs the stream PTS */
++#define PIP_PTS_STREAM_BASE "/sys/module/amvideo/parameters/pip_pts_stream_base"
++
++eDVBVideoSwDemux::eDVBVideoSwDemux(eDVBDemux *demux, int fd_video, int pes_type, bool with_pcr)
++	: m_demux(demux), m_fd_video(fd_video), m_pes_type(pes_type), m_with_pcr(with_pcr)
++{
++}
++
++eDVBVideoSwDemux::~eDVBVideoSwDemux()
++{
++	stop();
++}
++
++#ifdef GTX_DVB_AV
++eDVBVideoSwDemux::eDVBVideoSwDemux(eDVBDemux *demux, bool pip)
++	: eDVBVideoSwDemux(demux, -1, DMX_PES_OTHER)
++{
++	m_pip = pip;
++	m_native_frame = true;
++}
++
++static bool setFrameCommand(int fd, uint32_t command, uint32_t value)
++{
++	am_ioctl_parm arg = {};
++	arg.cmd = command;
++	arg.data_32 = value;
++	return ioctl(fd, AMSTREAM_IOC_SET, &arg) == 0;
++}
++#endif
++
++int eDVBVideoSwDemux::start(int pid, Codec codec, int pcr_pid)
++{
++	stop();
++#ifdef GTX_DVB_AV
++	if (m_native_frame)
++	{
++		if (!m_demux || pid <= 0 || pid >= 0x1fff)
++			return -1;
++		m_fd_video = ::open(codec == HEVC ? "/dev/amstream_hevc_frame" : "/dev/amstream_vframe",
++				    O_WRONLY | O_NONBLOCK | O_CLOEXEC);
++		if (m_fd_video < 0)
++			return -1;
++		dec_sysinfo info = {};
++		info.format = codec == HEVC ? 15 : codec == H264 ? 4 : 0;
++		if (!setFrameCommand(m_fd_video, 0x105, codec == HEVC ? VFORMAT_HEVC :
++				     codec == H264 ? VFORMAT_H264 : VFORMAT_MPEG12) ||
++		    ::ioctl(m_fd_video, AMSTREAM_IOC_SYSINFO, &info) < 0 ||
++		    !setFrameCommand(m_fd_video, 0x174, m_pip ?
++				     FRAME_BASE_PATH_PIP_TUNNEL_MODE : FRAME_BASE_PATH_TUNNEL_MODE) ||
++		    !setFrameCommand(m_fd_video, 0x111, 0))
++		{
++			stop();
++			return -1;
++		}
++	}
++#endif
++	if (!m_demux || m_fd_video < 0 || pid <= 0 || pid >= 0x1FFF)
++		return -1;
++
++	m_fd_demux = m_demux->openDemux();
++	if (m_fd_demux < 0)
++	{
++		eWarning("[eDVBVideoSwDemux] unable to open demux");
++		stop();
++		return -1;
++	}
++	::fcntl(m_fd_demux, F_SETFL, O_NONBLOCK);
++	if (::ioctl(m_fd_demux, DMX_SET_BUFFER_SIZE, TapBufferSize) < 0)
++		eDebug("[eDVBVideoSwDemux] DMX_SET_BUFFER_SIZE %d failed: %m", TapBufferSize);
++	dmx_pes_filter_params flt = {};
++	flt.pid = pid;
++	flt.input = DMX_IN_FRONTEND;
++	flt.output = DMX_OUT_TSDEMUX_TAP;
++	/* typed tap: the descrambler of this decoder applies (as DreamOS) */
++	flt.pes_type = (dmx_pes_type_t)m_pes_type;
++	flt.flags = DMX_IMMEDIATE_START;
++	if (::ioctl(m_fd_demux, DMX_SET_PES_FILTER, &flt) < 0)
++	{
++		eWarning("[eDVBVideoSwDemux] unable to tap video PID %04x: %m", pid);
++		stop();
++		return -1;
++	}
++
++	m_pid = pid;
++	m_codec = codec;
++	m_cc = -1;
++	/* the mosaic decoders run the clock of the service from its PCR */
++	m_pcr = -1;
++	m_pcr_pid = -1;
++	if (m_with_pcr)
++	{
++		m_pcr_pid = (pcr_pid > 0 && pcr_pid < 0x1FFF) ? pcr_pid : pid;
++		uint16_t add = m_pcr_pid;
++		if (m_pcr_pid != pid && ::ioctl(m_fd_demux, DMX_ADD_PID, &add) < 0)
++		{
++			eDebug("[eDVBVideoSwDemux] unable to tap PCR PID %04x: %m", m_pcr_pid);
++			m_pcr_pid = -1;
++		}
++	}
++	/* the data up to the first PES start belongs to no PES */
++	m_pes_broken = true;
++	m_synced = codec == OTHER;
++	m_base_reported = false;
++	m_random_access = false;
++	m_partial.clear();
++	m_pes.clear();
++#ifdef GTX_DVB_AV
++	if (m_pip)
++	{
++		CFile::writeStr("/sys/class/video/pip_global_output", "1");
++		CFile::writeStr("/sys/class/video/disable_videopip", "0");
++	}
++	if (!m_native_frame)
++#endif
++	/* memory input after VIDEO_PLAY (as DreamOS) */
++	if (::ioctl(m_fd_video, VIDEO_SELECT_SOURCE, VIDEO_SOURCE_MEMORY) < 0)
++		eDebug("[eDVBVideoSwDemux] VIDEO_SELECT_SOURCE failed: %m");
++	m_stop = false;
++	run();
++	eDebug("[eDVBVideoSwDemux] video PID %04x started", pid);
++	return 0;
++}
++
++#ifdef GTX_DVB_AV
++void eDVBVideoSwDemux::flushFrameInput()
++{
++	if (m_pid > 0 && start(m_pid, m_codec, m_pcr_pid) < 0)
++		eWarning("[eDVBVideoSwDemux] failed to reopen frame input on seek");
++}
++
++int eDVBVideoSwDemux::getFrameInputPTS(pts_t &now) const
++{
++	const int64_t submitted = m_submitted_pts.load();
++	if (submitted < 0)
++		return -1;
++	const int64_t shown = eAVSyncCore::getInstance()->readPtsVideo();
++	if (shown < 0)
++		return -1;
++	// Restore bit 32 of the displayed MPEG PTS from the same stream's PES.
++	const int32_t delta = static_cast<uint32_t>(shown) - static_cast<uint32_t>(submitted);
++	now = (submitted + delta) & ((1LL << 33) - 1);
++	return 0;
++}
++#endif
++
++void eDVBVideoSwDemux::stop()
++{
++	m_stop = true;
++	kill();
++#ifdef GTX_DVB_AV
++	m_submitted_pts = -1;
++#endif
++	if (m_base_reported)
++		CFile::writeStr(PIP_PTS_STREAM_BASE, "0");
++	m_base_reported = false;
++	if (m_fd_demux >= 0)
++	{
++		::ioctl(m_fd_demux, DMX_STOP);
++		::close(m_fd_demux);
++		m_fd_demux = -1;
++	}
++#ifdef GTX_DVB_AV
++	if (m_native_frame && m_fd_video >= 0)
++	{
++		if (m_pip)
++		{
++			CFile::writeStr("/sys/class/video/disable_videopip", "1");
++			CFile::writeStr("/sys/class/video/pip_global_output", "0");
++		}
++		::close(m_fd_video);
++		m_fd_video = -1;
++	}
++#endif
++	m_pid = -1;
++}
++
++void eDVBVideoSwDemux::thread()
++{
++	hasStarted();
++	std::vector<uint8_t> buffer(TSPacketSize * 512);
++	struct pollfd pfd = {m_fd_demux, POLLIN, 0};
++
++	while (!m_stop)
++	{
++		if (::poll(&pfd, 1, 100) <= 0)
++			continue;
++		ssize_t length = ::read(m_fd_demux, buffer.data(), buffer.size());
++		if (length < 0)
++		{
++			if (errno == EOVERFLOW)
++			{
++				m_partial.clear();
++				m_pes.clear();
++				continue;
++			}
++			if (errno != EAGAIN && errno != EINTR)
++			{
++				eWarning("[eDVBVideoSwDemux] read error on PID %04x: %m", m_pid);
++				break;
++			}
++			continue;
++		}
++		feed(buffer.data(), length);
++	}
++}
++
++void eDVBVideoSwDemux::feed(const uint8_t *data, size_t length)
++{
++	m_partial.insert(m_partial.end(), data, data + length);
++	size_t pos = 0;
++	while (m_partial.size() - pos >= TSPacketSize && !m_stop)
++	{
++		const uint8_t *packet = &m_partial[pos];
++		if (packet[0] != 0x47)
++		{
++			pos++;
++			continue;
++		}
++		pos += TSPacketSize;
++		/* skip transport errors; the hardware descrambler keeps the scrambling bits */
++		if (packet[1] & 0x80)
++			continue;
++		int pid = ((packet[1] & 0x1f) << 8) | packet[2];
++		int afc = (packet[3] >> 4) & 3;
++		if (pid == m_pcr_pid && (afc & 2) && packet[4] >= 7 && (packet[5] & 0x10))
++		{
++			m_pcr = ((int64_t)packet[6] << 25) | (packet[7] << 17) | (packet[8] << 9) | (packet[9] << 1) | (packet[10] >> 7);
++			m_pcr_time = monotonicUs();
++		}
++		if (pid != m_pid)
++			continue;
++		if (!(afc & 1))
++			continue;
++		/* a missing packet breaks its PES (null packets of the soft
++		 * descrambler without a key, overflows): it is left out */
++		int cc = packet[3] & 0x0f;
++		bool discontinuity = (afc & 2) && packet[4] && (packet[5] & 0x80);
++		if (m_cc >= 0 && !discontinuity)
++		{
++			if (cc == m_cc)
++				continue;
++			if (cc != ((m_cc + 1) & 0x0f))
++			{
++				m_pes.clear();
++				m_pes_broken = true;
++			}
++		}
++		m_cc = cc;
++		int offset = 4;
++		if (afc & 2)
++			offset += 1 + packet[4];
++		if (offset >= TSPacketSize)
++			continue;
++		/* a payload unit start ends the previous PES packet */
++		if (packet[1] & 0x40)
++		{
++			if (!m_pes_broken)
++				writeFrame();
++			m_pes.clear();
++			m_pes_broken = false;
++			m_random_access = (afc & 2) && packet[4] && (packet[5] & 0x40);
++		}
++		else if (m_pes_broken)
++			continue;
++		m_pes.insert(m_pes.end(), packet + offset, packet + TSPacketSize);
++	}
++	m_partial.erase(m_partial.begin(), m_partial.begin() + pos);
++}
++
++void eDVBVideoSwDemux::writeFrame()
++{
++	if (m_pes.size() < 9 || m_pes[0] || m_pes[1] || m_pes[2] != 1)
++		return;
++	size_t header = 9 + m_pes[8];
++	if (header >= m_pes.size())
++		return;
++
++	video_frame frame = {};
++	frame.pts = -1;
++	if ((m_pes[7] & 0x80) && m_pes.size() >= 14)
++		frame.pts = ((int64_t)(m_pes[9] & 0x0e) << 29) | (m_pes[10] << 22) | ((m_pes[11] & 0xfe) << 14) | (m_pes[12] << 7) | (m_pes[13] >> 1);
++
++	if (m_pes_type != DMX_PES_OTHER && !m_base_reported && m_random_access && frame.pts >= 0)
++		reportStreamBase(frame.pts);
++
++	/* the clock of the service now: the last PCR and the time since */
++	if (m_pcr >= 0)
++		frame.reserved[0] = (int64_t)(VIDEO_FRAME_PCR | ((uint64_t)(m_pcr + (monotonicUs() - m_pcr_time) * 9 / 100) & ((1ULL << 33) - 1)));
++
++	const uint8_t *es = &m_pes[header];
++	size_t left = m_pes.size() - header;
++	/* the decoder starts with an entry point, not in the middle of a GOP;
++	 * the mosaic driver waits for it itself and takes the clock of the
++	 * service from the frames before, ahead of the audio */
++	if (!m_synced)
++	{
++		if (entryPoint(es, left))
++		{
++			m_synced = true;
++			eDebug("[eDVBVideoSwDemux] video PID %04x entry point", m_pid);
++		}
++		else if (!m_with_pcr)
++			return;
++	}
++#ifdef GTX_DVB_AV
++	if (m_native_frame)
++	{
++		if (frame.pts >= 0 && !setFrameCommand(m_fd_video, 0x10e, static_cast<uint32_t>(frame.pts)))
++			return;
++		while (!m_stop)
++		{
++			ssize_t bytes = ::write(m_fd_video, es, left);
++			if (bytes == static_cast<ssize_t>(left))
++			{
++				if (frame.pts >= 0)
++					m_submitted_pts = frame.pts;
++				break;
++			}
++			if (bytes >= 0 || (errno != EAGAIN && errno != EINTR))
++			{
++				eWarning("[eDVBVideoSwDemux] AMstream frame write failed on PID %04x", m_pid);
++				break;
++			}
++			usleep(5000);
++		}
++		return;
++	}
++#endif
++	/* the driver takes what fits into its buffer; wait for the rest */
++	while (left && !m_stop)
++	{
++		frame.data[0] = es;
++		frame.size[0] = left;
++		int done = ::ioctl(m_fd_video, VIDEO_SET_FRAME, &frame);
++		if (done > 0)
++		{
++			es += done;
++			left -= done;
++			frame.pts = -1;
++		}
++		else if (done < 0 && errno != EAGAIN && errno != EINTR)
++		{
++			eWarning("[eDVBVideoSwDemux] VIDEO_SET_FRAME failed: %m");
++			return;
++		}
++		else
++			usleep(5000);
++	}
++}
++
++/* parameter sets or a picture to start the decoding with */
++bool eDVBVideoSwDemux::entryPoint(const uint8_t *es, size_t length) const
++{
++	for (size_t i = 0; i + 3 < length; ++i)
++	{
++		if (es[i] || es[i + 1] || es[i + 2] != 1)
++			continue;
++		uint8_t code = es[i + 3];
++		switch (m_codec)
++		{
++		case MPEG2:
++			/* sequence header */
++			if (code == 0xb3)
++				return true;
++			break;
++		case H264:
++			/* SPS or IDR picture */
++			if (!(code & 0x80) && ((code & 0x1f) == 7 || (code & 0x1f) == 5))
++				return true;
++			break;
++		case HEVC:
++		{
++			/* IRAP picture, VPS or SPS */
++			int type = (code >> 1) & 0x3f;
++			if (!(code & 0x80) && ((type >= 16 && type <= 21) || type == 32 || type == 33))
++				return true;
++			break;
++		}
++		default:
++			return true;
++		}
++	}
++	return false;
++}
++
++void eDVBVideoSwDemux::reportStreamBase(int64_t pts)
++{
++	char value[16];
++	snprintf(value, sizeof(value), "%u", (unsigned int)pts);
++	CFile::writeStr(PIP_PTS_STREAM_BASE, value);
++	m_base_reported = true;
++	eDebug("[eDVBVideoSwDemux] stream PTS base %s", value);
++}
+diff --git a/lib/dvb/videoswdemux.h b/lib/dvb/videoswdemux.h
+new file mode 100644
+index 0000000..3a4f500
+--- /dev/null
++++ b/lib/dvb/videoswdemux.h
+@@ -0,0 +1,79 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#ifndef __lib_dvb_videoswdemux_h
++#define __lib_dvb_videoswdemux_h
++
++#include <atomic>
++#include <cstdint>
++#include <vector>
++
++#include <lib/base/thread.h>
++#include <lib/dvb/demux.h>
++
++/*
++ * DreamOne/DreamTwo: the hardware demux only feeds the first video decoder.
++ * Further decoders take memory input (as DreamOS): the video PID is tapped
++ * as TS from the service demux and every PES payload is handed to the
++ * decoder with its PTS. Soft descrambled services work as well.
++ */
++class eDVBVideoSwDemux: public eThread
++{
++public:
++	/* codecs with an entry point the input waits for */
++	enum Codec { OTHER, MPEG2, H264, HEVC };
++
++	/* with_pcr: the frames carry the PCR of the service (mosaic decoders) */
++	eDVBVideoSwDemux(eDVBDemux *demux, int fd_video, int pes_type, bool with_pcr = false);
++	~eDVBVideoSwDemux();
++
++	int start(int pid, Codec codec, int pcr_pid = -1);
++	void stop();
++#ifdef GTX_DVB_AV
++	eDVBVideoSwDemux(eDVBDemux *demux, bool pip);
++	void flushFrameInput();
++	int getFrameInputPTS(pts_t &now) const;
++#endif
++
++private:
++	enum
++	{
++		TSPacketSize = 188,
++		TapBufferSize = 2 * 1024 * 1024
++	};
++
++	void thread() override;
++	void feed(const uint8_t *data, size_t length);
++	void writeFrame();
++	bool entryPoint(const uint8_t *es, size_t length) const;
++	void reportStreamBase(int64_t pts);
++
++	ePtr<eDVBDemux> m_demux;
++	int m_fd_video;
++	int m_pes_type;
++	bool m_with_pcr;
++	int m_fd_demux = -1;
++	int m_pid = -1;
++	/* the PCR of the service (90 kHz) and when it was read, us */
++	int m_pcr_pid = -1;
++	int64_t m_pcr = -1;
++	int64_t m_pcr_time = 0;
++	Codec m_codec = OTHER;
++	/* continuity counter of the last packet, -1 = none */
++	int m_cc = -1;
++	/* a packet of the current PES is missing */
++	bool m_pes_broken = false;
++	/* an entry point was handed to the decoder */
++	bool m_synced = false;
++	bool m_base_reported = false;
++	bool m_random_access = false;
++	std::atomic<bool> m_stop{false};
++#ifdef GTX_DVB_AV
++	bool m_pip = false;
++	bool m_native_frame = false;
++	std::atomic<int64_t> m_submitted_pts{-1};
++#endif
++	std::vector<uint8_t> m_partial;
++	std::vector<uint8_t> m_pes;
++};
++
++#endif
+diff --git a/lib/service/servicedvb.cpp b/lib/service/servicedvb.cpp
+index d0f3ace..67f3ad4 100644
+--- a/lib/service/servicedvb.cpp
++++ b/lib/service/servicedvb.cpp
+@@ -3763,10 +3763,16 @@ void eDVBServicePlay::updateDecoder(bool sendSeekableStateChanged)
+ 			selectAudioStream();
+ 		}
+ 
++#ifdef GTX_DVB_AV
++		/* Kernel AV-sync needs the real PCR-PID for DMX_GET_STC. 0x1FFF
++		 * works in steady state but breaks anchor convergence after seek. */
++		m_decoder->setSyncPCR(pcrpid);
++#else
+ 		if (!(m_is_pvr || m_is_stream || m_timeshift_active))
+ 			m_decoder->setSyncPCR(pcrpid);
+ 		else
+ 			m_decoder->setSyncPCR(-1);
++#endif
+ 
+ 		if (m_decoder_index == 0)
+ 		{
+-- 
+2.39.5
+

@@ -1,0 +1,928 @@
+Package: alsa-ucm-conf
+Version: 1.2.16.1-r0
+Description: ALSA Use Case Manager configuration
+ This package contains ALSA Use Case Manager configuration of audio
+ input/output names and routing for specific audio hardware. They can be
+ used with the alsaucm tool.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause
+Architecture: all
+OE: alsa-ucm-conf
+Homepage: https://alsa-project.org
+Source: alsa-ucm-conf_1.2.16.1.bb
+Filename: alsa-ucm-conf_1.2.16.1-r0_all.ipk
+Size: 123194
+MD5Sum: db41c92c194318774b250573adffc4da
+SHA256sum: 0929d1e098d23c4a41e5ad2f50641415f1b34ecca97e58e62328be10975e6587
+
+Package: ca-certificates
+Version: 20260816-r0
+Description: Common CA certificates
+ This package includes PEM files of CA certificates to allow SSL-based
+ applications to check for the authenticity of SSL connections. This
+ derived from Debian's CA Certificates.
+Section: libs/network
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND MPL-2.0
+Architecture: all
+OE: ca-certificates
+Homepage: http://packages.debian.org/sid/ca-certificates
+Depends: openssl, openssl-bin
+Source: ca-certificates_20260816.bb
+Filename: ca-certificates_20260816-r0_all.ipk
+Size: 112360
+MD5Sum: 851a9ecc8dd35d97d5b449a14aa7beca
+SHA256sum: 3abec44dee83e01086b1da0930f4f2294aaaa051c6ddc4a75de5a6231f7a276d
+
+Package: enigma2-plugin-drivers-network-usb-ath9k-htc
+Version: 1.0-r0
+Description: WiFi devices for for Atheros AR9001 and AR9002 devices.
+ WiFi devices for for Atheros AR9001 and AR9002 devices..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-ath9k-htc
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-htc7010, firmware-htc9271, kernel-module-ath9k-htc
+Source: enigma2-plugin-drivers-network-usb-ath9k-htc.bb
+Filename: enigma2-plugin-drivers-network-usb-ath9k-htc_1.0-r0_all.ipk
+Size: 598
+MD5Sum: 07e26d0fa5826c0fe0f1628fd806a3ce
+SHA256sum: 78cc83676d394c8b4cc116332a71e9c3f90a3807e5e3dbfe87c142ddd67b0b5b
+
+Package: enigma2-plugin-drivers-network-usb-carl9170
+Version: 1.0-r0
+Description: WiFi devices for Atheros AR9170 devices.
+ WiFi devices for Atheros AR9170 devices..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-carl9170
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-carl9170, kernel-module-carl9170
+Source: enigma2-plugin-drivers-network-usb-carl9170.bb
+Filename: enigma2-plugin-drivers-network-usb-carl9170_1.0-r0_all.ipk
+Size: 580
+MD5Sum: d1673434ec832216c7465860b77dd11d
+SHA256sum: b3437e1d2934757e6c003f300940142a33f81d1531a2f7cc94961553be96ef52
+
+Package: enigma2-plugin-drivers-network-usb-r8188eu
+Version: 1.0-r0
+Description: Single-Chip IEEE 802.11b/g/n 2T2R WLAN Controller with USB 2.0 Interface
+ Single-Chip IEEE 802.11b/g/n 2T2R WLAN Controller with USB 2.0 Interface.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-r8188eu
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-rtl8188eu, kernel-module-r8188eu
+Source: enigma2-plugin-drivers-network-usb-r8188eu.bb
+Filename: enigma2-plugin-drivers-network-usb-r8188eu_1.0-r0_all.ipk
+Size: 612
+MD5Sum: 5b65611e6a11524923b5a383c26623d5
+SHA256sum: c9d1ef92d335c33fd5ca0743a92f3376c030dbf8f2b0c5833f611f95529f8ccf
+
+Package: enigma2-plugin-drivers-network-usb-rt2500
+Version: 1.0-r0
+Description: WiFi devices for Ralink RT2500USB/RT2571 devices.
+ WiFi devices for Ralink RT2500USB/RT2571 devices..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-rt2500
+Homepage: https://www.world-of-satellite.com
+Recommends: kernel-module-rt2500usb
+Source: enigma2-plugin-drivers-network-usb-rt2500.bb
+Filename: enigma2-plugin-drivers-network-usb-rt2500_1.0-r0_all.ipk
+Size: 574
+MD5Sum: 581a831cbf667bcd572690914e5db775
+SHA256sum: 3a5a4e8b1a7af7e1b54c0b455227f400a344acd97f52d9b0460a8a7f5ef144f8
+
+Package: enigma2-plugin-drivers-network-usb-rt2800
+Version: 1.0-r0
+Description: WiFi devices based on Ralink 802.11n USB chipsets.
+ WiFi devices based on Ralink 802.11n USB chipsets..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-rt2800
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-rt2870, kernel-module-rt2800usb
+Source: enigma2-plugin-drivers-network-usb-rt2800.bb
+Filename: enigma2-plugin-drivers-network-usb-rt2800_1.0-r0_all.ipk
+Size: 592
+MD5Sum: 0abe1d8bdbba74991e35049c2d54338c
+SHA256sum: 3fed955616eb6324b08a9365c73a338d04797dfcaa4d6a3bbf7e4c8c986b0df4
+
+Package: enigma2-plugin-drivers-network-usb-rtl8187
+Version: 1.0-r0
+Description: WiFi devices for Realtek 802.11a/bg chipsets.
+ WiFi devices for Realtek 802.11a/bg chipsets..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-rtl8187
+Homepage: https://www.world-of-satellite.com
+Recommends: kernel-module-rtl8187
+Source: enigma2-plugin-drivers-network-usb-rtl8187.bb
+Filename: enigma2-plugin-drivers-network-usb-rtl8187_1.0-r0_all.ipk
+Size: 572
+MD5Sum: b1f72c1c3d350123cc48405f06158d4b
+SHA256sum: 0009e63d998fd6ac1bcf49f5083c2dd95409d34fa6c0024ba794303c162db031
+
+Package: enigma2-plugin-drivers-network-usb-rtl8812au
+Version: 1.0-r1
+Description: WiFi devices for Realtek 8812AU/8821AU chipsets.
+ WiFi devices for Realtek 8812AU/8821AU chipsets..
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-rtl8812au
+Homepage: https://www.world-of-satellite.com
+Recommends: rtl8821au, rtl88xxau
+Source: enigma2-plugin-drivers-network-usb-rtl8812au.bb
+Filename: enigma2-plugin-drivers-network-usb-rtl8812au_1.0-r1_all.ipk
+Size: 580
+MD5Sum: 6482d9b3a5734cb69456bce681174ccc
+SHA256sum: a5d66720c61666e912c6cbdf2f5eb20c10685606f0d50e7e0dd4c4751e240924
+
+Package: enigma2-plugin-drivers-network-usb-zd1211rw
+Version: 1.0-r0
+Description: Driver for ZyDAS ZD1211, ZyDAS ZD1211B, Atheros AR5007UG
+ Driver for ZyDAS ZD1211, ZyDAS ZD1211B, Atheros AR5007UG.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-drivers-network-usb-zd1211rw
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-zd1211, kernel-module-zd1211rw
+Source: enigma2-plugin-drivers-network-usb-zd1211rw.bb
+Filename: enigma2-plugin-drivers-network-usb-zd1211rw_1.0-r0_all.ipk
+Size: 592
+MD5Sum: f62993a5921ee3eecb5b00b63bb7a5a7
+SHA256sum: b59cd330b664385162cb6b68d90d7a03475893f473b2ac13be032f7544a7a55a
+
+Package: enigma2-plugin-settings-defaultsat
+Version: 6.9+git137+6b809e40+6b809e4e4d-r0
+Description: openATV default SAT Settings Archiv
+ openATV default SAT Settings Archiv.
+Section: base
+Priority: optional
+Maintainer: openATV Team
+License: GPL-2.0-or-later
+Architecture: all
+OE: enigma2-plugin-settings-defaultsat
+Homepage: https://www.world-of-satellite.com
+Source: enigma2-plugin-settings-defaultsat.bb
+Filename: enigma2-plugin-settings-defaultsat_6.9+git137+6b809e40+6b809e4e4d-r0_all.ipk
+Size: 47888
+MD5Sum: 8684520f1572b701c89ce396b8ed8985
+SHA256sum: da563480008b8ee94cad52bb49e196da6a4f09f0d2e6b06ab201fb8725d9026d
+
+Package: enigma2-plugin-skins-openvix-simple-ten-eighty
+Version: 6.9+git4286+dd902630+dd9026348e-r8
+Description: Enigma2 Skin Pack: simple-ten-eighty
+ 1080 skin for OpenViX
+Section: base
+Priority: optional
+Maintainer: openvix
+License: LicenseRef-Proprietary
+Architecture: all
+OE: enigma2-skins-openvix
+Homepage: https://www.world-of-satellite.com
+Source: enigma2-skins-openvix.bb
+Filename: enigma2-plugin-skins-openvix-simple-ten-eighty_6.9+git4286+dd902630+dd9026348e-r8_all.ipk
+Size: 1073174
+MD5Sum: ead73f77aef3abae7db36fb5cf41bd3a
+SHA256sum: 66497316474d023f20c8ad39c1edbf124e658e18b289c0e2466cfc1bd83af08a
+
+Package: enigma2-skindefault
+Version: 1.0+git317+58b4e9a0+58b4e9a167-r3
+Description: A default skin for Enigma2.
+ A default skin for Enigma2..
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: all
+OE: enigma2-skindefault-master
+Homepage: https://www.world-of-satellite.com
+Depends: font-roboto-enigma
+Source: enigma2-skindefault-master.bb
+Filename: enigma2-skindefault_1.0+git317+58b4e9a0+58b4e9a167-r3_all.ipk
+Size: 749418
+MD5Sum: d458041792c7a251cff98c40e0b02887
+SHA256sum: c1045bcf7993da956d799ac15f8d7089c679acc5bf3ce7294ed6d3afdf7647fc
+
+Package: epgimport-sources
+Version: 20260415-git12+4eaaa700+4eaaa70fca-r0
+Description: enigma2 sources and channels for the EPG importer
+ enigma2 sources and channels for the EPG importer.
+Section: base
+Priority: optional
+Maintainer: oe-alliance
+License: GPL-2.0-or-later
+Architecture: all
+OE: epgimport-sources
+Homepage: https://www.world-of-satellite.com
+Provides: epgimport-rytec
+Replaces: epgimport-rytec
+Conflicts: epgimport-rytec
+Source: epgimport-sources.bb
+Filename: epgimport-sources_20260415-git12+4eaaa700+4eaaa70fca-r0_all.ipk
+Size: 4234
+MD5Sum: 3672519e0a167005113e3b94fca2a602
+SHA256sum: f4afdbda0eb4132750a7cc305186d60605e33aeb770a2814043d895859138f6e
+
+Package: firmware-carl9170
+Version: 1.9.5-r0
+Description: Firmware for CARL9170
+ Firmware for CARL9170.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-carl9170
+Homepage: https://www.world-of-satellite.com
+Source: firmware-carl9170_1.9.5.bb
+Filename: firmware-carl9170_1.9.5-r0_all.ipk
+Size: 10494
+MD5Sum: c24390b09aaf089ca91a6dd989e21ed4
+SHA256sum: 187b1815b4b4bce34beaae738e1794566a82c1d928461fb63f511d3174d29e6f
+
+Package: firmware-htc7010
+Version: 1.0-r0
+Description: Firmware for HTC7010
+ Firmware for HTC7010.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-htc7010
+Homepage: https://www.world-of-satellite.com
+Source: firmware-htc7010.bb
+Filename: firmware-htc7010_1.0-r0_all.ipk
+Size: 35088
+MD5Sum: 9bbd725f4aa387e9f9371b55bd64f92f
+SHA256sum: 4f8988729a5445edbc8a1560fd099d3827ad36b005e9ca70bdfab019ea99fbe3
+
+Package: firmware-htc9271
+Version: 1.0-r0
+Description: Firmware for HTC9271
+ Firmware for HTC9271.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-htc9271
+Homepage: https://www.world-of-satellite.com
+Source: firmware-htc9271.bb
+Filename: firmware-htc9271_1.0-r0_all.ipk
+Size: 30730
+MD5Sum: b77bf22d57f0274b8f13841181473702
+SHA256sum: 97d34199c4fb83235362301232db09a1bec875bf626eb119a4e5aebf8afc7b9c
+
+Package: firmware-rt2870
+Version: 1.0-r0
+Description: Firmware for Ralink RT2870
+ Firmware for Ralink RT2870.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rt2870
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rt2870.bb
+Filename: firmware-rt2870_1.0-r0_all.ipk
+Size: 3332
+MD5Sum: 2dc18495e329ac542ec1bb47c12471b3
+SHA256sum: c65849ee971b225bf53533303c6617509efaf878742953a085b83b93041b83c3
+
+Package: firmware-rt73
+Version: 1.0-r0
+Description: Firmware for RT73
+ Firmware for RT73.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rt73
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rt73.bb
+Filename: firmware-rt73_1.0-r0_all.ipk
+Size: 1838
+MD5Sum: 8e45c151350a027a03d38494963cf98b
+SHA256sum: e01b352a863c577afc9456c82b0beb5529e7fb3cbc6d61ff8c6369ac472b9d61
+
+Package: firmware-rtl8188eu
+Version: 1.0-r0
+Description: Firmware for RTL8188EU
+ Firmware for RTL8188EU.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rtl8188eu
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rtl8188eu.bb
+Filename: firmware-rtl8188eu_1.0-r0_all.ipk
+Size: 9280
+MD5Sum: 3206fabfd281f99802e1ced5c9e2b260
+SHA256sum: 30871f0de36257a2f217963bf5536da3f1c17aa533ee9bd420e2f0119a1ef8d0
+
+Package: firmware-rtl8192cu
+Version: 1.0-r0
+Description: Firmware for RTL8192CU
+ Firmware for RTL8192CU.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rtl8192cu
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rtl8192cu.bb
+Filename: firmware-rtl8192cu_1.0-r0_all.ipk
+Size: 8982
+MD5Sum: a08ef260bc7bf25d5736f1a853f28ed0
+SHA256sum: 724a08bc537fa8464386173776cafb12abb017fdbf6504ba6ec9fff5c96fbda7
+
+Package: firmware-rtl8192cufw
+Version: 1.0-r0
+Description: Firmware for rtl8192cufw_TMSC
+ Firmware for rtl8192cufw_TMSC.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rtl8192cufw
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rtl8192cufw.bb
+Filename: firmware-rtl8192cufw_1.0-r0_all.ipk
+Size: 10014
+MD5Sum: b27380f53c0b8d37e344f588a930fa5f
+SHA256sum: a5eba0b159f4675c2e0c981ab0805d4ef02e8e8aa6383ef417d59b459262404e
+
+Package: firmware-rtl8712u
+Version: 1.0-r0
+Description: Firmware for RTL8712U
+ Firmware for RTL8712U.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-rtl8712u
+Homepage: https://www.world-of-satellite.com
+Source: firmware-rtl8712u.bb
+Filename: firmware-rtl8712u_1.0-r0_all.ipk
+Size: 66228
+MD5Sum: e1f4abda4806a7da767585409ffd1033
+SHA256sum: 1cefa158f59500d8b5e97e82d20d2a7a1425a15ac02ed1fcc8704a13d09cb2c2
+
+Package: firmware-zd1211
+Version: 1.0-r0
+Description: Firmware for ZD1211
+ Firmware for ZD1211.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: all
+OE: firmware-zd1211
+Homepage: https://www.world-of-satellite.com
+Source: firmware-zd1211.bb
+Filename: firmware-zd1211_1.0-r0_all.ipk
+Size: 11254
+MD5Sum: 7e6d46b55896177c114f596c54eed450
+SHA256sum: ea594dc2190ee71fdc3034541f70613b879caf384949b0285555376111f20dc4
+
+Package: font-roboto-enigma
+Version: 1.0+git317+58b4e9a0+58b4e9a167-r3
+Description: A default skin for Enigma2.
+ Roboto enigma font
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: all
+OE: enigma2-skindefault-master
+Homepage: https://www.world-of-satellite.com
+Source: enigma2-skindefault-master.bb
+Filename: font-roboto-enigma_1.0+git317+58b4e9a0+58b4e9a167-r3_all.ipk
+Size: 191180
+MD5Sum: ee98e8b3c5fd2bb7b3b81f0476ff2cb7
+SHA256sum: 249ed8579d76a9349cb206ed4896a7a0e56b9960b10fa6ebc9b1eca499000ea8
+
+Package: font-valis-enigma
+Version: 2009.11.12-r0
+Description: font-valis-enigma
+ font-valis-enigma.
+Section: base
+Priority: optional
+Maintainer: valis
+License: GPL-2.0-or-later
+Architecture: all
+OE: font-valis-enigma
+Homepage: https://www.world-of-satellite.com
+Source: font-valis-enigma.bb
+Filename: font-valis-enigma_2009.11.12-r0_all.ipk
+Size: 37378
+MD5Sum: 4cb8cb87fdddec238fc46ba5541924fe
+SHA256sum: 4a20148b68baf4e7750e040b877c3ac8352eab7a1bbd597f9c88511c4d9707ed
+
+Package: fstrim-cron-vix
+Version: 1.0-r0
+Description: fstrim cron job
+ fstrim cron job.
+Section: base
+Priority: optional
+Maintainer: OpenViX Team
+License: GPL-2.0-or-later
+Architecture: all
+OE: fstrim-cron-vix
+Homepage: https://www.world-of-satellite.com
+Source: fstrim-cron-vix.bb
+Filename: fstrim-cron-vix_1.0-r0_all.ipk
+Size: 1518
+MD5Sum: 4d23046e1a190d1d3f13910ef59abfb5
+SHA256sum: 64dd2850bd8ef45620dce7baaf9b187ce2cb399fdbfd034cb2e3d652b05b0eda
+
+Package: ntpd-sync
+Version: 6.9-r3
+Description: Sync with NTP on network up
+ Sync with NTP on network up.
+Section: base
+Priority: required
+Maintainer: openvix team
+License: GPL-2.0-or-later
+Architecture: all
+OE: ntpd-sync
+Homepage: https://www.world-of-satellite.com
+Recommends: update-rc.d
+Source: ntpd-sync.bb
+Filename: ntpd-sync_6.9-r3_all.ipk
+Size: 2348
+MD5Sum: efa3398646f6952ff220af78c17dc455
+SHA256sum: ed5f4232c59b39185715a9dec3a0e047e70ee432da951d69c2c0a852ea881e12
+
+Package: oe-alliance-3rdparty-feed
+Version: 1.0-r0
+Description: oe-alliance 3rdparty feed opkg conf
+ oe-alliance 3rdparty feed opkg conf.
+Section: base
+Priority: required
+Maintainer: oe-alliance team
+License: GPL-2.0-or-later
+Architecture: all
+OE: oe-alliance-3rdparty-feed
+Homepage: https://www.world-of-satellite.com
+Replaces: enigma2-3rdparty-plugins
+Conflicts: enigma2-3rdparty-plugins
+Source: oe-alliance-3rdparty-feed.bb
+Filename: oe-alliance-3rdparty-feed_1.0-r0_all.ipk
+Size: 774
+MD5Sum: c5c878f4885c1c27199bad942ba10d46
+SHA256sum: 5296e2874bc32e029c173be50a3d7aa9d9c8ecb2b21d4632129c84317bf5433a
+
+Package: oe-alliance-picon-feed
+Version: 1.0-r0
+Description: oe-alliance picon feed opkg conf
+ oe-alliance picon feed opkg conf.
+Section: base
+Priority: required
+Maintainer: oe-alliance team
+License: GPL-2.0-or-later
+Architecture: all
+OE: oe-alliance-picon-feed
+Homepage: https://www.world-of-satellite.com
+Replaces: openvix-picon-feed-opkg-conf
+Conflicts: openvix-picon-feed-opkg-conf
+Source: oe-alliance-picon-feed.bb
+Filename: oe-alliance-picon-feed_1.0-r0_all.ipk
+Size: 760
+MD5Sum: 812bcd048296b68549bfb6870f51147b
+SHA256sum: 5b4717696b125e00618de32199ea5fb64683b0e291f59a193714d16416041fac
+
+Package: openvix-spinner
+Version: 6.9-r0
+Description: OpenViX Spinner
+ OpenViX Spinner.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: openvix-spinner
+Homepage: https://www.world-of-satellite.com
+Replaces: enigma2-spinner
+Conflicts: enigma2-spinner
+Source: openvix-spinner.bb
+Filename: openvix-spinner_6.9-r0_all.ipk
+Size: 69614
+MD5Sum: c3e8ab000683c5e6b332ffd23709c2cf
+SHA256sum: 12daab7887d08256f7fa154543f2b40ae340f885f1d7d5ad71e2d25af934a4d0
+
+Package: packagegroup-oea-multimedia
+Version: 1.0-r0
+Description: OE-Alliance Multimedia - GStreamer, codecs, and media players
+ OE-Alliance Multimedia - GStreamer, codecs, and media players.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: all
+OE: packagegroup-oea-multimedia
+Homepage: https://www.world-of-satellite.com
+Depends: ffmpeg, gstreamer1.0-plugin-subsink, gstreamer1.0-plugins-bad-autoconvert, gstreamer1.0-plugins-bad-dash, gstreamer1.0-plugins-bad-faad, gstreamer1.0-plugins-bad-hls, gstreamer1.0-plugins-bad-mpegpsdemux, gstreamer1.0-plugins-bad-mpegtsdemux, gstreamer1.0-plugins-bad-rtmp, gstreamer1.0-plugins-bad-smoothstreaming, gstreamer1.0-plugins-bad-videoparsersbad, gstreamer1.0-plugins-base-alsa, gstreamer1.0-plugins-base-app, gstreamer1.0-plugins-base-audioconvert, gstreamer1.0-plugins-base-audiorate, gstreamer1.0-plugins-base-audioresample, gstreamer1.0-plugins-base-ivorbisdec, gstreamer1.0-plugins-base-ogg, gstreamer1.0-plugins-base-playback, gstreamer1.0-plugins-base-rawparse, gstreamer1.0-plugins-base-subparse, gstreamer1.0-plugins-base-typefindfunctions, gstreamer1.0-plugins-base-videoconvertscale, gstreamer1.0-plugins-base-vorbis, gstreamer1.0-plugins-good-amrnb, gstreamer1.0-plugins-good-amrwbdec, gstreamer1.0-plugins-good-apetag, gstreamer1.0-plugins-good-audioparsers, gstreamer1.0-plugins-good-autodetect, gstreamer1.0-plugins-good-avi, gstreamer1.0-plugins-good-flac, gstreamer1.0-plugins-good-flv, gstreamer1.0-plugins-good-icydemux, gstreamer1.0-plugins-good-id3demux, gstreamer1.0-plugins-good-isomp4, gstreamer1.0-plugins-good-matroska, gstreamer1.0-plugins-good-rtp, gstreamer1.0-plugins-good-rtpmanager, gstreamer1.0-plugins-good-rtsp, gstreamer1.0-plugins-good-soup, gstreamer1.0-plugins-good-udp, gstreamer1.0-plugins-good-wavpack, gstreamer1.0-plugins-good-wavparse, gstreamer1.0-plugins-ugly-asf, gstreamer1.0-plugins-ugly-cdio, gstreamer1.0-plugins-ugly-dvdsub
+Source: packagegroup-oea-multimedia.bb
+Filename: packagegroup-oea-multimedia_1.0-r0_all.ipk
+Size: 830
+MD5Sum: 14eaef19ddf19edf8355e2aa624a1724
+SHA256sum: b3629bf4e1295910a7441df45cd5d4f5104e39ec0d20aa57281241d8baebf6f9
+
+Package: packagegroup-oea-network-core
+Version: 1.0-r0
+Description: OE-Alliance Network Core - basic networking
+ OE-Alliance Network Core - basic networking.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: all
+OE: packagegroup-oea-network-core
+Homepage: https://www.world-of-satellite.com
+Depends: avahi-daemon, ca-certificates, iproute2, libcrypto-compat-0.9.7, libcrypto-compat-1.0.0, libxcrypt-compat, llmnrd, packagegroup-oea-network-ssh, vsftpd, wget
+Source: packagegroup-oea-network-core.bb
+Filename: packagegroup-oea-network-core_1.0-r0_all.ipk
+Size: 610
+MD5Sum: 7a5f7064965d1ef78c4f85ba99121376
+SHA256sum: 3f83a4c03884cff5655223c5a65194e49a3a5934820fc50dc07324afc305ba26
+
+Package: packagegroup-oea-network-ssh
+Version: 1.0-r0
+Description: OE-Alliance SSH and SFTP services
+ Installable service group used by Enigma2's Network Services screen.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: all
+OE: packagegroup-oea-network-ssh
+Homepage: https://www.world-of-satellite.com
+Depends: dropbear, openssh-sftp-server
+Source: packagegroup-oea-network-ssh.bb
+Filename: packagegroup-oea-network-ssh_1.0-r0_all.ipk
+Size: 588
+MD5Sum: d0e5fc2f48bd06fb0c4cf8b6d73c1dbe
+SHA256sum: f16d750c73fde80b5b7fdf0a34874ff83f1ab1b5b3c7772b4f3b5c484bf51b7f
+
+Package: packagegroup-oea-python-core
+Version: 1.0-r0
+Description: OE-Alliance Python Core - Python3 base modules for enigma2
+ OE-Alliance Python Core - Python3 base modules for enigma2.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: all
+OE: packagegroup-oea-python-core
+Homepage: https://www.world-of-satellite.com
+Depends: python3-compat2, python3-compression, python3-future, python3-numbers, python3-pexpect, python3-pillow, python3-process, python3-puremagic, python3-requests, python3-service-identity, python3-six, python3-trio, python3-twisted-protocols
+Source: packagegroup-oea-python-core.bb
+Filename: packagegroup-oea-python-core_1.0-r0_all.ipk
+Size: 638
+MD5Sum: c2db5053ddbfbe6107423c3570b3e4aa
+SHA256sum: d8d313709983399e0e7c9cf9d610dbffa491b3bfa8f0453da701e5373f8d408b
+
+Package: run-postinsts
+Version: 1.0-r0
+Description: Runs postinstall scripts on first boot of the target device
+ Runs postinstall scripts on first boot of the target device
+Section: devel
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: all
+OE: run-postinsts
+Homepage: https://www.world-of-satellite.com
+Depends: util-linux-flock
+Recommends: update-rc.d
+Source: run-postinsts_1.0.bb
+Filename: run-postinsts_1.0-r0_all.ipk
+Size: 1980
+MD5Sum: ef80acf43d711397be591be4e864b222
+SHA256sum: 467947c94959841f561125c5bcad51ea9e48ea0e5c7ed7beb95e5257238f81e6
+
+Package: tuxbox-common
+Version: 1.0+git1043+c5a97f20+c5a97f26b2-r0
+Description: Tuxbox common files
+ Tuxbox common files.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance team
+License: LicenseRef-Proprietary
+Architecture: all
+OE: tuxbox-common
+Homepage: https://www.world-of-satellite.com
+Source: tuxbox-common_0.1.1.bb
+Filename: tuxbox-common_1.0+git1043+c5a97f20+c5a97f26b2-r0_all.ipk
+Size: 76398
+MD5Sum: cb6e7fd1fcf72a2f1b702ef859e867f0
+SHA256sum: 4c74d2575249106f45b0993e05b3e18ab06e07f786e4bbb28b962545d53c4536
+
+Package: tzdata
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Depends: tzdata-africa, tzdata-americas, tzdata-antarctica, tzdata-arctic, tzdata-asia, tzdata-atlantic, tzdata-australia, tzdata-core, tzdata-europe, tzdata-misc, tzdata-pacific
+Source: tzdata.bb
+Filename: tzdata_2026e-r1_all.ipk
+Size: 944
+MD5Sum: 429a615d05700cac012742dffd97922c
+SHA256sum: fdbbbfe1cfd059a4e5b0760a7425b1f44de38bcbc7cd2c7b5850117b2f93b880
+
+Package: tzdata-africa
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-africa_2026e-r1_all.ipk
+Size: 3928
+MD5Sum: 6805ed2fe51d4493441d65f81ef7ee02
+SHA256sum: fc0b4c39a440dcf31f9eac0f40c7c79d5b346d917a3d7131c5a3a501b5fc3009
+
+Package: tzdata-americas
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-americas_2026e-r1_all.ipk
+Size: 22046
+MD5Sum: d7082a929ac147e512be100da134d8ae
+SHA256sum: 007b7466fcf7dd5b9fdb8903d8aa1dab8cab36b1dd686f51fa349b0b6cd3364a
+
+Package: tzdata-antarctica
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-antarctica_2026e-r1_all.ipk
+Size: 2810
+MD5Sum: 04059701a07afcd3f646c324de0b16ab
+SHA256sum: b919e2703febba95e1fb053947823e879537daa0ef3a6ec3c7fff4bbfefdbbef
+
+Package: tzdata-arctic
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-arctic_2026e-r1_all.ipk
+Size: 1122
+MD5Sum: 2a67a7171411b2360a7f6adf55fd76f7
+SHA256sum: 7b955c0632023e3d419fc3f45603078da98774c26bc822dc2956ab9267bd1441
+
+Package: tzdata-asia
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-asia_2026e-r1_all.ipk
+Size: 14020
+MD5Sum: b24c59f442b7a78fe60bda9f06b605f5
+SHA256sum: 7f049c60d9e0153f53ed63b8977f231151e9b2573b48b6dcd3b9c6ca3f6d9676
+
+Package: tzdata-atlantic
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-atlantic_2026e-r1_all.ipk
+Size: 3534
+MD5Sum: 205ede950d0473d2f06ccf9ae1f8bb48
+SHA256sum: 556f4e2e402df9e45c6a953a0084f4fb8dcf08788060d583e70b063ef83dfead
+
+Package: tzdata-australia
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-australia_2026e-r1_all.ipk
+Size: 2680
+MD5Sum: 41b5c0b218af8dabcf37068cd649e4bf
+SHA256sum: ecc5773f4bd7179635916ca1701c6c90566bd2a50162c527e8c0ecf33f6daebc
+
+Package: tzdata-core
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-core_2026e-r1_all.ipk
+Size: 57566
+MD5Sum: b47d14aa86836fdf7a9971f1056280e7
+SHA256sum: 8796c4841e2a71ade3dae1a83147defe21a39338b0382bdc451bd94ba2cf1f90
+
+Package: tzdata-europe
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-europe_2026e-r1_all.ipk
+Size: 8534
+MD5Sum: 5d010b4d6b924e8fbd516ff1b57bcdfb
+SHA256sum: 7756d33ab8cd7771ab188d3f2ed2733ccbf66892cc442c46bf2b54441bce8389
+
+Package: tzdata-misc
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-misc_2026e-r1_all.ipk
+Size: 6870
+MD5Sum: 3f0244acdcb005d7ce607196cb542a96
+SHA256sum: 1b7b3a8f5ca2f77a996cc24cebc4bcf469eee7dc59b7c692fa6e623ae98188c3
+
+Package: tzdata-pacific
+Version: 2026e-r1
+Description: Timezone data
+ The Time Zone Database contains code and data that represent the history
+ of local time for many representative locations around the globe.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: BSD-3-Clause AND LicenseRef-PD
+Architecture: all
+OE: tzdata
+Homepage: http://www.iana.org/time-zones
+Source: tzdata.bb
+Filename: tzdata-pacific_2026e-r1_all.ipk
+Size: 4654
+MD5Sum: e36d95ae9f08ae0100139759c613e23d
+SHA256sum: bd82661773f5478d2838f23636e9561982e3ff227461016554178ff08964ce74
+
+Package: update-rc.d
+Version: 0.8+git0+b8f9501050-r0
+Description: manage symlinks in /etc/rcN.d
+ update-rc.d is a utility that allows the management of symlinks to the
+ initscripts in the /etc/rcN.d directory structure.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: all
+OE: update-rc.d
+Homepage: http://github.com/philb/update-rc.d/
+Source: update-rc.d_0.8.bb
+Filename: update-rc.d_0.8+git0+b8f9501050-r0_all.ipk
+Size: 3144
+MD5Sum: 21e8ac0a46830e65f17b6d872148e247
+SHA256sum: f63293164c311d4193690e2a22f6663f3ade8eb8d6f5700bafcd206084e0ec76
+
+Package: volatile-media
+Version: 2.0-r0
+Description: Mounts and populates a tmpfs over /media
+ Mounts and populates a tmpfs over /media.
+Section: base
+Priority: optional
+Maintainer: PLi team
+License: GPL-2.0-or-later
+Architecture: all
+OE: volatile-media
+Homepage: https://www.world-of-satellite.com
+Source: volatile-media.bb
+Filename: volatile-media_2.0-r0_all.ipk
+Size: 882
+MD5Sum: 6f31adb5be3f804c20c4f53e8639e98d
+SHA256sum: a5ecd81a95ce378bda4310711ca23555b54db9cb5a4241f17ef8c7910f2ba37a
+
+Package: wireless-regdb-static
+Version: 2026.09.03-r0
+Description: Wireless Central Regulatory Domain Database
+ Wireless Central Regulatory Domain Database.
+Section: net
+Priority: optional
+Maintainer: OpenViX
+License: ISC
+Architecture: all
+OE: wireless-regdb
+Homepage: https://wireless.wiki.kernel.org/en/developers/regulatory/crda
+Source: wireless-regdb_2026.09.03.bb
+Filename: wireless-regdb-static_2026.09.03-r0_all.ipk
+Size: 4448
+MD5Sum: ab9d208673b02ff36298b6ae51129527
+SHA256sum: ce27ec09668819ffa5a3e050723ebdc012b4bf134a249c57510476f8ef0139b2
+

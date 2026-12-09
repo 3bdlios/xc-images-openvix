@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+builds/
+downloads/
+sstate-cache/
+*private*

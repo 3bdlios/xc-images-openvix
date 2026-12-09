@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:32:39 +0300
+Subject: [PATCH 04/18] GTX: set the HDMI mode with the hdmimode tool
+
+The Amlogic display has no /proc/stb/video/videomode: hand the mode of
+the selected rate to the hdmimode tool, as OpenATV does.
+---
+ lib/python/Components/AVSwitch.py | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/lib/python/Components/AVSwitch.py b/lib/python/Components/AVSwitch.py
+index ee4265a..942e483 100644
+--- a/lib/python/Components/AVSwitch.py
++++ b/lib/python/Components/AVSwitch.py
+@@ -10,6 +10,7 @@ from Tools.Directories import fileCheck, fileReadLine, fileWriteLine, isPluginIn
+ config.av = ConfigSubsection()
+ 
+ AML_DISP_CAP = "/sys/class/amhdmitx/amhdmitx0/disp_cap"  # XC: Amlogic HDMI modes the TV accepts
++AML_HDMIMODE = ("/usr/sbin/xc-hdmimode", "/usr/sbin/gtx-hdmimode")
+ AML_MODES = {
+ 	"480i": "480i60hz", "576i": "576i50hz", "480p": "480p60hz", "576p": "576p50hz",
+ 	"720p": "720p60hz", "720p50": "720p50hz",
+@@ -152,10 +153,16 @@ class AVSwitch:
+ 			mode_24 = mode_60
+ 			if force == 50:
+ 				mode_24 = mode_50
+-		if not path.exists("/proc/stb/video") or not fileCheck("/proc/stb/video/videomode", "w"):
+-			if path.exists(AML_DISP_CAP):  # XC: the HDMI mode is set by xc-hdmimode for now
+-				print("[AVSwitch] setMode skipped: Amlogic display without /proc/stb/video/videomode")
+-				return
++		if path.exists(AML_DISP_CAP) and not fileCheck("/proc/stb/video/videomode", "w"):  # XC: Amlogic HDMI modes go through the hdmimode tool
++			aml = AML_MODES.get(mode_60 if rate == "60Hz" else mode_50)
++			tool = next((tool for tool in AML_HDMIMODE if path.exists(tool)), None)
++			if aml and tool and fileReadLine("/sys/class/display/mode", default="") != aml:
++				from subprocess import call
++				if call([tool, aml]):
++					print(f"[AVSwitch] setMode {aml} with {tool} failed")
++				else:
++					print(f"[AVSwitch] setMode {aml}")
++			return
+ 		try:
+ 			with open("/proc/stb/video/videomode_50hz", "w") as fd:
+ 				fd.write(mode_50)
+-- 
+2.39.5
+

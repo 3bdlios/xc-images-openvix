@@ -1,0 +1,41 @@
+#!/bin/sh
+# XC: Enigma2 slot 1 stays the default boot entry. Choosing Android (Enigma2 MultiBoot
+# or "Boot another slot") boots Android once: the restart reason "cold_boot" tells the
+# boot menu that Enigma2 asked for Android. A restart from Android ("normal") boots
+# slot 1 again, and Enigma2 puts slot 1 back as the default.
+#   xc-boot-default reset    put slot 1 back if Android is the default (Enigma2 start)
+#   xc-boot-default prepare  rc6, before the boot drive is unmounted: pick the reason
+#   xc-boot-default reboot   rc6, last step: restart with that reason
+#   xc-boot-default menu-default  hide the boot menu once (until the user chooses)
+B=/run/xc-boot
+R=/dev/.xc-reboot-reason
+android() {
+	[ -f "$B/STARTUP" ] && [ -f "$B/STARTUP_ANDROID" ] && cmp -s "$B/STARTUP" "$B/STARTUP_ANDROID"
+}
+case "$1" in
+reset)
+	if android && [ -f "$B/STARTUP_1" ]; then
+		cp "$B/STARTUP_1" "$B/STARTUP"
+		[ -f "$B/bootconfig.txt" ] && sed -i 's/^default=.*/default=0/' "$B/bootconfig.txt"
+		sync
+	fi
+	;;
+prepare)
+	if android; then echo cold_boot > $R; else echo update > $R; fi
+	;;
+reboot)
+	reason=update
+	[ -f $R ] && reason=$(cat $R)
+	[ -x /usr/sbin/xc-reboot-update ] && exec /usr/sbin/xc-reboot-update "$reason"
+	;;
+menu-default)
+	# The boot menu is hidden by default; "Boot menu at startup" (Setup > System)
+	# or the recovery shows it again, and later updates keep that choice.
+	if [ ! -f /etc/xc-bootmenu-chosen ] && [ -f "$B/xc/raw-kernel-v1" ]; then
+		rm -f "$B/xc/usb-system-menu"
+		sync
+		touch /etc/xc-bootmenu-chosen
+	fi
+	;;
+esac
+exit 0

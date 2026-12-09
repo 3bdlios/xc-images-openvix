@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:33:20 +0300
+Subject: [PATCH 05/18] GTX: volume on the Amlogic ALSA Master mixer
+
+Accept --with-alsa/--with-alsacard/--with-alsamixer, link ALSA and map
+the volume 0..100 onto the dB range of the mixer. Mute also switches the
+HDMI and S/PDIF outputs off, Master stops at -51 dB.
+---
+ configure.ac       | 28 +++++++++++++++++++++
+ lib/dvb/volume.cpp | 63 +++++++++++++++++++++++++++++++++++++++++-----
+ main/Makefile.am   |  1 +
+ 3 files changed, 86 insertions(+), 6 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 6663716..1a4df46 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -645,6 +645,34 @@ if test x"$with_lcddev" != xno ; then
+ 	AC_DEFINE_UNQUOTED(LCD_DEV, "$withval", [Defines which device to use for lcd (e.g. /dev/fb1)])
+ fi
+ 
++AC_ARG_WITH(alsa,
++	AS_HELP_STRING([--with-alsa], [Enable ALSA support]),
++	[[with_alsa=$withval]],
++	[[with_alsa=no]]
++)
++if test x"$with_alsa" = xyes ; then
++	AC_DEFINE(HAVE_ALSA, 1,[Enables ALSA support])
++	PKG_CHECK_MODULES(ALSA, alsa)
++fi
++
++AC_ARG_WITH(alsacard,
++	AS_HELP_STRING([--with-alsacard=card], [use 'card' for alsa card device, e.g. hw:0]),
++	[[with_alsacard=$withval]],
++	[[with_alsacard=no]]
++)
++if test x"$with_alsacard" != xno ; then
++	AC_DEFINE_UNQUOTED(ALSA_CARD, "$withval",[Defines which alsa card to use])
++fi
++
++AC_ARG_WITH(alsamixer,
++	AS_HELP_STRING([--with-alsamixer=mixername], [use alsa 'mixername' for volume control, e.g. Master]),
++	[[with_alsamixer=$withval]],
++	[[with_alsamixer=no]]
++)
++if test x"$with_alsamixer" != xno ; then
++	AC_DEFINE_UNQUOTED(ALSA_VOLUME_MIXER, "$withval",[Defines which alsa mixer to use for volume control])
++fi
++
+ AC_ARG_WITH(amlogic,
+ 	AS_HELP_STRING([--with-amlogic], [use amlogic MPEG decoder]),
+ 	[[with_amlogic=$withval]],
+diff --git a/lib/dvb/volume.cpp b/lib/dvb/volume.cpp
+index 78d9292..8019946 100644
+--- a/lib/dvb/volume.cpp
++++ b/lib/dvb/volume.cpp
+@@ -5,6 +5,8 @@
+ #include <fcntl.h>
+ #include <sys/ioctl.h>
+ #include <unistd.h>
++#include <algorithm>
++#include <cmath>
+ 
+ #include <linux/dvb/version.h>
+ #if DVB_API_VERSION < 3
+@@ -102,6 +104,52 @@ int eDVBVolumecontrol::openMixer()
+ #endif
+ }
+ 
++#ifdef HAVE_ALSA
++/* 0..100 on the range of the mixer: a linear amplitude curve when the
++ * mixer has a dB scale (Amlogic Master: 0..255, -51..0 dB), else linear. */
++static void alsaSetLevel(snd_mixer_elem_t *elem, int level)
++{
++	if (!elem)
++		return;
++	long min_db = 0, max_db = 0;
++	if (snd_mixer_selem_get_playback_dB_range(elem, &min_db, &max_db) == 0 && min_db < max_db)
++	{
++		long target = min_db;
++		if (level >= 100)
++			target = max_db;
++		else if (level > 0)
++			target = std::max(min_db, std::min(max_db, (long)(2000.0 * log10(level / 100.0))));
++		snd_mixer_selem_set_playback_dB_all(elem, target, 0);
++	}
++	else
++	{
++		long rmin = 0, rmax = 100;
++		snd_mixer_selem_get_playback_volume_range(elem, &rmin, &rmax);
++		snd_mixer_selem_set_playback_volume_all(elem, rmin + (rmax - rmin) * level / 100);
++	}
++}
++
++#ifdef GTX_DVB_AV
++/* Master stops at its minimum dB, not at silence: mute the outputs of the
++ * chip as well, so HDMI and S/PDIF send zeros. */
++static void alsaMuteOutputs(snd_mixer_t *handle, bool on)
++{
++	static const char *const names[] = { "Audio hdmi-out mute", "Audio spdif mute", "Audio spdif_b mute" };
++	if (!handle)
++		return;
++	snd_mixer_selem_id_t *sid = 0;
++	snd_mixer_selem_id_alloca(&sid);
++	for (const char *name : names)
++	{
++		snd_mixer_selem_id_set_name(sid, name);
++		snd_mixer_elem_t *elem = snd_mixer_find_selem(handle, sid);
++		if (elem && snd_mixer_selem_has_playback_switch(elem))
++			snd_mixer_selem_set_playback_switch_all(elem, on ? 1 : 0);
++	}
++}
++#endif
++#endif
++
+ void eDVBVolumecontrol::closeMixer(int fd)
+ {
+ #ifdef HAVE_ALSA
+@@ -143,8 +191,7 @@ void eDVBVolumecontrol::setVolume(int left, int right)
+ 
+ #ifdef HAVE_ALSA
+ 	eDebug("[eDVBVolumecontrol] Setvolume: ALSA leftVol=%d", leftVol);
+-	if (mainVolume)
+-		snd_mixer_selem_set_playback_volume_all(mainVolume, muted ? 0 : leftVol);
++	alsaSetLevel(mainVolume, muted ? 0 : leftVol);
+ #else
+ 		/* convert to -1dB steps */
+ 	left = 63 - leftVol * 63 / 100;
+@@ -193,8 +240,10 @@ void eDVBVolumecontrol::volumeMute()
+ {
+ #ifdef HAVE_ALSA
+ 	eDebug("[eDVBVolumecontrol] Setvolume: ALSA Mute");
+-	if (mainVolume)
+-		snd_mixer_selem_set_playback_volume_all(mainVolume, 0);
++	alsaSetLevel(mainVolume, 0);
++#ifdef GTX_DVB_AV
++	alsaMuteOutputs(alsaMixerHandle, true);
++#endif
+ 	muted = true;
+ #else
+ 	int fd = openMixer();
+@@ -216,8 +265,10 @@ void eDVBVolumecontrol::volumeUnMute()
+ {
+ #ifdef HAVE_ALSA
+ 	eDebug("[eDVBVolumecontrol] Setvolume: ALSA unMute to %d", leftVol);
+-	if (mainVolume)
+-		snd_mixer_selem_set_playback_volume_all(mainVolume, leftVol);
++#ifdef GTX_DVB_AV
++	alsaMuteOutputs(alsaMixerHandle, false);
++#endif
++	alsaSetLevel(mainVolume, leftVol);
+ 	muted = false;
+ #else
+ 	int fd = openMixer();
+diff --git a/main/Makefile.am b/main/Makefile.am
+index c09d651..35a4c0b 100644
+--- a/main/Makefile.am
++++ b/main/Makefile.am
+@@ -42,6 +42,7 @@ enigma2_LDADD = \
+ 	@PTHREAD_LIBS@ \
+ 	@PYTHON_LIBS@ \
+ 	@LIBDDVD_LIBS@ \
++	@ALSA_LIBS@ \
+ 	@AVAHI_LIBS@ \
+ 	@LIBHIACCEL_LIBS@ \
+ 	@EGL_LIBS@ \
+-- 
+2.39.5
+

@@ -1,0 +1,9 @@
+#!/bin/sh
+# XC: keep the DHCP address across a restart or power off. udhcpc runs with -R and
+# releases its lease when networking stops, so the router hands out a new address
+# at the next start. Stop it without the release just before networking stops.
+case "$1" in
+stop) killall -9 udhcpc 2>/dev/null ;;
+start) ;;
+esac
+exit 0

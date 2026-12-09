@@ -1,0 +1,20 @@
+#!/bin/sh
+# XC RTL8822CS SDIO wifi: power the chip through aml_wifi, then load the Realtek
+# rtl88x2cs driver built for this kernel. Runs before networking brings up wlan0.
+case "$1" in
+start)
+	echo 1 > /sys/class/aml_wifi/power
+	for n in 1 2 3 4 5 6 7 8 9 10; do
+		[ -e /sys/bus/sdio/devices/mmc2:0001:1 ] && break
+		sleep 0.5
+	done
+	modprobe 88x2cs || exit 1
+	for n in 1 2 3 4 5 6 7 8 9 10; do
+		[ -e /sys/class/net/wlan0 ] && break
+		sleep 0.5
+	done
+	;;
+stop)
+	;;
+*) exit 2 ;;
+esac

@@ -1,0 +1,15 @@
+#!/bin/sh
+# XC deep standby (from OpenATV gtcombo-standby-cpus): the stock standby
+# firmware can stall and miss the remote power key while secondary cores are
+# parked. Use PSCI CPU_OFF through Linux hotplug before the power off.
+[ "$1" = stop ] && [ -e /etc/enigma2/.deep ] || exit 0
+for cpu in 3 2 1; do
+	online=/sys/devices/system/cpu/cpu$cpu/online
+	[ -e "$online" ] || continue
+	state=$(cat "$online") || exit 1
+	[ "$state" = 1 ] || continue
+	if ! echo 0 > "$online"; then
+		echo "XC: could not offline CPU$cpu for deep standby" >&2
+		exit 1
+	fi
+done

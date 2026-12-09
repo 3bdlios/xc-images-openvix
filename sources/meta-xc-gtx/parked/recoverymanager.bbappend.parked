@@ -1,0 +1,21 @@
+# The Recovery Manager started from Enigma2 lists the XC images, the same
+# feed as the XC recovery (see xc-recovery_%.bbappend).
+PR:append:xcyber = ".xc1"
+
+XC_IMAGES_URL ??= "https://raw.githubusercontent.com/3bdlios/xc-images/main/json/"
+
+python do_patch:append:xcyber() {
+    import os
+    repo = d.getVar('XC_IMAGES_URL')
+    fl = os.path.join(d.getVar('S'), 'src', 'flash.c')
+    data = open(fl).read()
+    for old_, new_ in (('#define OPENATV_FEED "https://images.mynonpublic.com/openatv/json/"', '#define OPENATV_FEED "%s"' % repo),
+                       ('#define DISTRIBUTIONS "https://raw.githubusercontent.com/OpenATV/FlashImage/gh-pages/"', '#define DISTRIBUTIONS "%s"' % repo),
+                       ('strcpy(feed->name, "OpenATV");', 'strcpy(feed->name, "XC");'),
+                       ('find_feed(feeds, count, "OpenATV")', 'find_feed(feeds, count, "XC")'),
+                       ('strcasecmp(f.name, "OpenATV")', 'strcasecmp(f.name, "XC")')):
+        if old_ not in data:
+            bb.fatal("flash.c: %s not found" % old_)
+        data = data.replace(old_, new_)
+    open(fl, 'w').write(data)
+}

@@ -1,0 +1,3780 @@
+Package: alsa-state
+Version: 0.2.0-r0.11
+Description: Alsa scenario files to enable alsa state restoration
+ Alsa Scenario Files - an init script and state files to restore sound
+ state at system boot and save it at system shut down.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND MIT
+Architecture: xcyber
+OE: alsa-state
+Homepage: http://www.alsa-project.org/
+Depends: alsa-utils-alsactl, initd-functions
+Recommends: alsa-states, libasound-module-ctl-oss, libasound-module-pcm-oss, update-rc.d
+Source: alsa-state.bb
+Filename: alsa-state_0.2.0-r0.11_xcyber.ipk
+Size: 1674
+MD5Sum: e23561455237e3552ff3b220b1b5b9bb
+SHA256sum: 8f214147879ae63ac06d810a6272feb1e1b41152d08b2d95e7ac58da5fedc7d7
+
+Package: alsa-states
+Version: 0.2.0-r0.11
+Description: Alsa scenario files to enable alsa state restoration
+ Alsa Scenario Files - an init script and state files to restore sound
+ state at system boot and save it at system shut down.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND MIT
+Architecture: xcyber
+OE: alsa-state
+Homepage: http://www.alsa-project.org/
+Source: alsa-state.bb
+Filename: alsa-states_0.2.0-r0.11_xcyber.ipk
+Size: 904
+MD5Sum: a2b2f9b7892c54c5ff2edd7e08e27149
+SHA256sum: bf421bb1acbe940d77e493ec59c175a6131e268896e90f26b9c5018fe996ff3a
+
+Package: base-files
+Version: 3.0.14-r69
+Description: Miscellaneous files for the base system
+ The base-files package creates the basic system directory structure and
+ provides a small set of key configuration files for the system.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: base-files
+Homepage: https://www.world-of-satellite.com
+Source: base-files_3.0.14.bb
+Filename: base-files_3.0.14-r69_xcyber.ipk
+Size: 3764
+MD5Sum: 9eb0761ee3c12b6e091859fb403885c0
+SHA256sum: 7353d2f2d7af7a15153bd013186a59036c41d7bf03a4dd5402bfc792a6fe8391
+
+Package: enigma-info
+Version: 6.9-008
+Description: enigma.info used by BoxInfo
+ enigma.info used by BoxInfo.
+Section: base
+Priority: required
+Maintainer: oe-alliance team
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma-info
+Homepage: https://www.world-of-satellite.com
+Replaces: enigma-kernel-module
+Conflicts: enigma-kernel-module
+Source: enigma-info.bb
+Filename: enigma-info_6.9-008_xcyber.ipk
+Size: 1384
+MD5Sum: 3d44ef1bcef5e0349b371a6bfa28b913
+SHA256sum: 4bf6815657e4e2555a7b4989a50f3c8d45e2b0177ac4745ba46357a9aa35d5e8
+
+Package: enigma2
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: Enigma2 is an experimental, but useful framebuffer-based frontend for DVB functions
+ Enigma2 is an experimental, but useful framebuffer-based frontend for DVB
+ functions.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: alsa-conf, enigma2-fonts, enigma2-plugin-font-wqy-microhei, enigma2-plugin-skins-openvix-simple-ten-eighty, ethtool, font-valis-enigma, glibc-gconv-cp1250, glibc-gconv-iso8859-15, gstreamer1.0 (>= 1.28.8), libasound2 (>= 1.2.16.1), libavahi-client3 (>= 0.9~rc5), libavahi-common3 (>= 0.9~rc5), libbluray, libc6 (>= 2.44+git0+34106fee69), libcrypt2 (>= 4.5.2), libcrypto4 (>= 4.1.0), libdreamdvd0 (>= 1.1+git233+975333a0+975333a755), libdvbsi++1 (>= 0.3.9+git130+f3c40ea0+f3c40ea6da), libfreetype6 (>= 2.15.0), libfribidi0 (>= 1.0.17), libgcc1 (>= 16.2.0), libgif7 (>= 6.1.3), libglib-2.0-0 (>= 2.90.0), libgomp1 (>= 16.2.0), libgstpbutils-1.0-0 (>= 1.28.8), libjpeg62 (>= 3.2.0), libpng16-16 (>= 1.6.59), libpython3.14-1.0 (>= 3.14.9), libsigc-3.0-0 (>= 3.6.0), libssl4 (>= 4.1.0), libstdc++6 (>= 16.2.0), libtuxtxt0 (>= 2.0+git93+62793290+6279329f89), libtuxtxt32bpp0 (>= 2.0+git93+62793290+6279329f89), libudfread3 (>= 1.2.0+git126+139a2190+139a219452), libxml2 (>= 2.15.4), oe-alliance-branding, python3-asyncio, python3-codecs, python3-core, python3-crypt, python3-email, python3-fcntl, python3-image, python3-mime, python3-mmap, python3-netclient, python3-netifaces, python3-netserver, python3-pickle, python3-pillow, python3-process, python3-pyusb, python3-shell, python3-six, python3-threading, python3-treq, python3-twisted-core, python3-twisted-web, python3-wifi, python3-xml, python3-zopeinterface, wireless-tools, wpa-supplicant, xc-dreamaudiod, xc-hdmimode, xc-transcode
+Recommends: glib-networking, glibc-gconv-utf-16, gstreamer1.0-plugin-subsink, gstreamer1.0-plugins-bad-autoconvert, gstreamer1.0-plugins-bad-dash, gstreamer1.0-plugins-bad-faad, gstreamer1.0-plugins-bad-hls, gstreamer1.0-plugins-bad-mpegpsdemux, gstreamer1.0-plugins-bad-mpegtsdemux, gstreamer1.0-plugins-bad-opusparse, gstreamer1.0-plugins-bad-rtmp, gstreamer1.0-plugins-bad-smoothstreaming, gstreamer1.0-plugins-bad-subenc, gstreamer1.0-plugins-bad-videoparsersbad, gstreamer1.0-plugins-base-alsa, gstreamer1.0-plugins-base-app, gstreamer1.0-plugins-base-audioconvert, gstreamer1.0-plugins-base-audiorate, gstreamer1.0-plugins-base-audioresample, gstreamer1.0-plugins-base-ivorbisdec, gstreamer1.0-plugins-base-ogg, gstreamer1.0-plugins-base-opus, gstreamer1.0-plugins-base-playback, gstreamer1.0-plugins-base-rawparse, gstreamer1.0-plugins-base-subparse, gstreamer1.0-plugins-base-typefindfunctions, gstreamer1.0-plugins-base-videoconvertscale, gstreamer1.0-plugins-base-vorbis, gstreamer1.0-plugins-good-amrnb, gstreamer1.0-plugins-good-amrwbdec, gstreamer1.0-plugins-good-apetag, gstreamer1.0-plugins-good-audioparsers, gstreamer1.0-plugins-good-autodetect, gstreamer1.0-plugins-good-avi, gstreamer1.0-plugins-good-flac, gstreamer1.0-plugins-good-flv, gstreamer1.0-plugins-good-icydemux, gstreamer1.0-plugins-good-id3demux, gstreamer1.0-plugins-good-isomp4, gstreamer1.0-plugins-good-matroska, gstreamer1.0-plugins-good-rtp, gstreamer1.0-plugins-good-rtpmanager, gstreamer1.0-plugins-good-rtsp, gstreamer1.0-plugins-good-soup, gstreamer1.0-plugins-good-udp, gstreamer1.0-plugins-good-wavpack, gstreamer1.0-plugins-good-wavparse, gstreamer1.0-plugins-ugly-asf, gstreamer1.0-plugins-ugly-cdio, gstreamer1.0-plugins-ugly-dvdsub, libdvdcss, shellinabox
+Source: enigma2.bb
+Filename: enigma2_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 4083216
+MD5Sum: 0eb8cd7544e1026872efadc7a21a3e8d
+SHA256sum: 2cace9f0493086c0b9f01749fb8b0fc2a23d85ab05e808bc1d1331745ddda62e
+
+Package: enigma2-fonts
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: Enigma2 is an experimental, but useful framebuffer-based frontend for DVB functions
+ Enigma2 is an experimental, but useful framebuffer-based frontend for DVB
+ functions.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Source: enigma2.bb
+Filename: enigma2-fonts_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 747792
+MD5Sum: 61ad8486ec5ae4d3f8af3eaa21eec992
+SHA256sum: b8c80307447f5d4b70d8cca5c54e804d95cec2f8c7fecd91c721263a017ee02f
+
+Package: enigma2-locale-ar
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: ar
+ ar
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-ar_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 149204
+MD5Sum: c46323c9354b7d4c675443a6281af54e
+SHA256sum: 9562aa9cb6e6575b3bd5746a365084af1d66cb3950a86ffdf82b12e401513a75
+
+Package: enigma2-locale-bg
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: bg
+ bg
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-bg_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 20258
+MD5Sum: fc29a45a55b9f46a2fec30a9087f39bc
+SHA256sum: 5370f8e1a0463a12220e559b69d63c9dc26723011761828de827c95c726e9283
+
+Package: enigma2-locale-ca
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: ca
+ ca
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-ca_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 10756
+MD5Sum: 22e37e15dcdbc0dd74f9ce91b9dee670
+SHA256sum: ed358b1fef9a1ec840d487055e8417116ead172c81750d88901da7aab1a154c8
+
+Package: enigma2-locale-cs
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: cs
+ cs
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-cs_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 52782
+MD5Sum: eb871b8198d2d22238172b0eff605b3d
+SHA256sum: b26b8c865effb0fcae6a84df40f43c5c3702675c53191fe557920f85a7b6d8da
+
+Package: enigma2-locale-da
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: da
+ da
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-da_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 27156
+MD5Sum: 3b4e20b9edb95082389711f2d1c73540
+SHA256sum: ab8ea71f78eb07edff8df1f7ff7ac5856076f04d3ee06a53986f307009256710
+
+Package: enigma2-locale-de
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: de
+ de
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-de_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 170156
+MD5Sum: 39133b3f42c040ad905c9b847c78b9d5
+SHA256sum: 64188f3ba16c0f90f8d3322141d564c0d1457c5382aeffebf8573f13d2ce5a9a
+
+Package: enigma2-locale-el
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: el
+ el
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-el_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 83892
+MD5Sum: a0e1b185d3d45787b612b367ac5b03dd
+SHA256sum: 7a1c6f8def19b283bfaee53195d497cd53c7eb551cd9c996070354702f71681e
+
+Package: enigma2-locale-en
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: en
+ en
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-en_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 46526
+MD5Sum: 7722cf4e7926d946d6ff3417c46cb031
+SHA256sum: 6b7dae848d718d0d82b6190438b9ad83a83d8df4440402744cb0702bde2bc310
+
+Package: enigma2-locale-en-au
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: en-au
+ en-au
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-en-au_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 57016
+MD5Sum: 12292ea12aa29ae042e6dd6a47d6cc7f
+SHA256sum: 213b0cbc26f97dbaa3c73537be6837b6187cbf3170200978082899efbc661651
+
+Package: enigma2-locale-en-gb
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: en-gb
+ en-gb
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-en-gb_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 58292
+MD5Sum: 27a266eab75f735ca56c2e14456c2c7a
+SHA256sum: 89074bbbcbbc5485457886e8942b95c552e696af875d684c7b759d65ab4e9c4e
+
+Package: enigma2-locale-es
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: es
+ es
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-es_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 176344
+MD5Sum: d9a37ab8dd05515a3383348b70d6d13e
+SHA256sum: 01b1aa9677a7e3e25e9e8df7cffba6595c4aad4ca3bcee952f9bb6200fd004c4
+
+Package: enigma2-locale-et
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: et
+ et
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-et_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 115448
+MD5Sum: 8dd237fd678ee8d880297b676cff3488
+SHA256sum: 1fc73b2d566ac411817705f3ebea58012132844afcb7e7679c63b1b39606fd0d
+
+Package: enigma2-locale-fa
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: fa
+ fa
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-fa_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 19098
+MD5Sum: 431ad4d7f4e77ee77848f60563bdacd8
+SHA256sum: c4ea44bdc0190c916e3c906a38051472018b085aa8782e301412f06ff74b7a1f
+
+Package: enigma2-locale-fi
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: fi
+ fi
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-fi_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 182006
+MD5Sum: ece74a71bae11ff08792649f3fdc0152
+SHA256sum: 784f965f6216ea12b19bfeaad640ac2389c091c6861d1474909cefd7c065d0a8
+
+Package: enigma2-locale-fr
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: fr
+ fr
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-fr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 163220
+MD5Sum: 93f797bcf5b5f002f199b91b89558379
+SHA256sum: b918e9994f432906215cc60182fccaef59f04aa5376ff48d3944163b35c1d173
+
+Package: enigma2-locale-fy
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: fy
+ fy
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-fy_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 18580
+MD5Sum: f5e8ab034a6d266cd6885aa9ff74fad5
+SHA256sum: f69e5aa1d55ec1ebade2fa4d8dff2621ee1085a86330b683e76cfbb96d83ab9f
+
+Package: enigma2-locale-he
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: he
+ he
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-he_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 16222
+MD5Sum: 737a4c1ae58899f7b37b9f70854bd033
+SHA256sum: 448acf162be7a2d139f61db364060ca020f74675b785fa7be839f9b4b63ac979
+
+Package: enigma2-locale-hr
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: hr
+ hr
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-hr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 11882
+MD5Sum: af1f98df1c05d25a429dd5aa36458d92
+SHA256sum: b2a24e404e122555b47d8582e905f2d74666fd1e2742485f9d91800f984c4eb0
+
+Package: enigma2-locale-hu
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: hu
+ hu
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-hu_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 25926
+MD5Sum: e24dbdb6b1bc5e107442d47f28b14261
+SHA256sum: 2136dd0d7f6f9f3558f1c1c3c905aaf8e43c3bdf7028250facbe5a0f4c53d7df
+
+Package: enigma2-locale-is
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: is
+ is
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-is_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 24858
+MD5Sum: 93bcb1938f5fe3da1cc7d29312ff5661
+SHA256sum: 7a09d8cc74bc760aec55c4c92a7c5ba6833d593e2ee2a4e05261e24b36a38f8c
+
+Package: enigma2-locale-it
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: it
+ it
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-it_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 158008
+MD5Sum: 87bdfde2c48b87a9e372d7e188b05adf
+SHA256sum: 1706e901b94637d071c9e9a6b6de82f6b54293b9e3ca8f01d19a265f4c703ab7
+
+Package: enigma2-locale-ku
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: ku
+ ku
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-ku_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 30644
+MD5Sum: 290640f9a0596036261e0a8843d7b5ee
+SHA256sum: 495afd3ddb0fc3ac805580501dda6b20715ed7780f6e68e2ba663e13598575dc
+
+Package: enigma2-locale-lt
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: lt
+ lt
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-lt_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 25494
+MD5Sum: cf9409f05a08163d231974854afd39bc
+SHA256sum: 62466fb7719c5117ae896051362af63af4ee648abcde0e5b366208363a118f9f
+
+Package: enigma2-locale-lv
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: lv
+ lv
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-lv_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 19482
+MD5Sum: 8336bc9a39e846db0e7d23497fcb7a1f
+SHA256sum: 88c70e44a2870fbdcbfd4822f2428a932d35781de10e4826807858e8736c115b
+
+Package: enigma2-locale-meta
+Version: 1.0-r2
+Description: meta file for enigma2 locales
+ meta file for enigma2 locales.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma2-locale-meta
+Homepage: https://www.world-of-satellite.com
+Recommends: enigma2-locale-ar, enigma2-locale-bg, enigma2-locale-ca, enigma2-locale-cs, enigma2-locale-da, enigma2-locale-de, enigma2-locale-el, enigma2-locale-en, enigma2-locale-en-au, enigma2-locale-en-gb, enigma2-locale-es, enigma2-locale-et, enigma2-locale-fa, enigma2-locale-fi, enigma2-locale-fr, enigma2-locale-fy, enigma2-locale-he, enigma2-locale-hk, enigma2-locale-hr, enigma2-locale-hu, enigma2-locale-id, enigma2-locale-is, enigma2-locale-it, enigma2-locale-ku, enigma2-locale-lt, enigma2-locale-lv, enigma2-locale-nb, enigma2-locale-nl, enigma2-locale-nn, enigma2-locale-pl, enigma2-locale-pt, enigma2-locale-pt-br, enigma2-locale-ro, enigma2-locale-ru, enigma2-locale-sk, enigma2-locale-sl, enigma2-locale-sq, enigma2-locale-sr, enigma2-locale-sv, enigma2-locale-th, enigma2-locale-tr, enigma2-locale-uk, enigma2-locale-vi, enigma2-locale-zh, enigma2-locale-zh-cn, enigma2-locale-zh-hk
+Source: enigma2-locale-meta.bb
+Filename: enigma2-locale-meta_1.0-r2_xcyber.ipk
+Size: 662
+MD5Sum: a049ef03be53220accd2ed2071f730f5
+SHA256sum: 99ef03e4423407937bd0722d2bec8817e7c29f9fc239f056978d0788b090f15a
+
+Package: enigma2-locale-nb
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: nb
+ nb
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-nb_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 3500
+MD5Sum: defa35dc1c348d68ce49c6ff36d0500d
+SHA256sum: 1c3facd675f620ac62c727b91bc3835f6d756120c00be6de16d4117934891697
+
+Package: enigma2-locale-nl
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: nl
+ nl
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-nl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 176928
+MD5Sum: bc3ae90c1e41deee9c61702b50793fd1
+SHA256sum: 5da2d5d260e83ffd855c131a4381c10168cfcd90571be0524a0a21188321d86a
+
+Package: enigma2-locale-pl
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: pl
+ pl
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-pl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 39592
+MD5Sum: 3b285976ff6956864e85312d6ab7993d
+SHA256sum: 0970d06c4942e4788adb636d94f4644c0568392a859e4d511bb96a453a96b9cb
+
+Package: enigma2-locale-pt
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: pt
+ pt
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-pt_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 27418
+MD5Sum: 4304bbe47141aeda0588f3840b5ac485
+SHA256sum: c40a8151b05daaa23a9a0ce598caccd50c0880dc5d89ad8c9306559969949ee3
+
+Package: enigma2-locale-pt-br
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: pt-br
+ pt-br
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-pt-br_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 40986
+MD5Sum: 61cd695af86fb5a75923c9ed750d6f70
+SHA256sum: 5581bf49bd43561ddf5a150aaf6b0f18d355c79e604e6653c5ee04a9357d5604
+
+Package: enigma2-locale-ro
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: ro
+ ro
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-ro_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 84354
+MD5Sum: 079dda4667781b5571cf06a48e5d23f8
+SHA256sum: ad840d8e7a081e5b310fed1486237a6aecdc997b8b7296f5f2fce4e2c7a721d9
+
+Package: enigma2-locale-ru
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: ru
+ ru
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-ru_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 154144
+MD5Sum: 6841f3ff551b95a27a213669e72847ab
+SHA256sum: 7a805dcf380e71fe5e5aada03a9e5623eecdb9ddbf725f7a83787d8049179d94
+
+Package: enigma2-locale-sk
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: sk
+ sk
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-sk_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 145122
+MD5Sum: a4ed57baa78f8406a67ebec701f4538d
+SHA256sum: bd6de88ae7b155edbfd24c47ab79096e5a36eaa69cf2cb8502c70d554626f007
+
+Package: enigma2-locale-sl
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: sl
+ sl
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-sl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 26966
+MD5Sum: bdcb4e43e77f05bff05c2b65522b808a
+SHA256sum: cdf7c35da414a7f70e800e05019874d1a5dcbd30225bc7266d107ab7383a08e3
+
+Package: enigma2-locale-sr
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: sr
+ sr
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-sr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 24686
+MD5Sum: 71f0fa37d99ab93f0f5e200b3773f422
+SHA256sum: 4f3aa03fa598d9c9b381081e183e1f5adac40b05defd9c0581c45dbbe52720d2
+
+Package: enigma2-locale-sv
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: sv
+ sv
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-sv_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 67252
+MD5Sum: a282c305e709eebe061ffde5723b5497
+SHA256sum: 94061ff6629e7fe2088c4be50307d4c234e10188e00af0228e3f56f7f0efdc18
+
+Package: enigma2-locale-th
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: th
+ th
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-th_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 18126
+MD5Sum: 0eae5dde7ca25d98f6dcf48afe3ce266
+SHA256sum: 8d59773b617a1bd3beb0387e793a5af217fe0fa06926358c1a3a896e3252b111
+
+Package: enigma2-locale-tr
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: tr
+ tr
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-tr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 146264
+MD5Sum: 40c8b5e05ce3d51ee5fe8d7ab08d8155
+SHA256sum: 8ad7004407a9ac0f14b5e9b6f75dd6b7e88e58ba65ebb9d1002c6af7a4c365e9
+
+Package: enigma2-locale-uk
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: uk
+ uk
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-uk_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 17162
+MD5Sum: 4485f9bf9d4cdba5a8489dec06a32226
+SHA256sum: 9bf21660883c949e7da1e4a0df28255ed62431893a863fe33aecd1a84bb64257
+
+Package: enigma2-locale-zh-cn
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: zh-cn
+ zh-cn
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-locale-zh-cn_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 133264
+MD5Sum: a2dd59522680aa578b010c0a4c22b9b5
+SHA256sum: 2d6bbe27bc2eb21b8eee14828ef683b2822533da26576c091af6424e5f8af9b5
+
+Package: enigma2-plugin-drivers-network-usb-r8712u
+Version: 1.0-r1
+Description: Driver for Ralink USB devices R8712U
+ Driver for Ralink USB devices R8712U.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma2-plugin-drivers-network-usb-r8712u
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-rtl8712u, kernel-module-r8712u
+Source: enigma2-plugin-drivers-network-usb-r8712u.bb
+Filename: enigma2-plugin-drivers-network-usb-r8712u_1.0-r1_xcyber.ipk
+Size: 584
+MD5Sum: 62c791f686cd4f5c8752cfe7a3d833d5
+SHA256sum: 057709ac18a6c76524005dd66c89412067e2ef938f1b1cd25e76b20716530f86
+
+Package: enigma2-plugin-drivers-network-usb-rt73
+Version: 1.0-r0
+Description: Driver for Ralink USB devices RT2571W, RT2573 & RT2671
+ Driver for Ralink USB devices RT2571W, RT2573 & RT2671.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma2-plugin-drivers-network-usb-rt73
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-rt73, kernel-module-rt73usb
+Source: enigma2-plugin-drivers-network-usb-rt73.bb
+Filename: enigma2-plugin-drivers-network-usb-rt73_1.0-r0_xcyber.ipk
+Size: 592
+MD5Sum: fdcaf65a39bbc017b5f096af45fe582f
+SHA256sum: f36d3944612055dc82075d484eae090599246716d91f335614f78ee6ba16d111
+
+Package: enigma2-plugin-drivers-network-usb-rtl8192cu
+Version: 1.0-r2
+Description: Single-Chip IEEE 802.11b/g/n WLAN Controller with USB 2.0 Interface
+ Single-Chip IEEE 802.11b/g/n WLAN Controller with USB 2.0 Interface.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma2-plugin-drivers-network-usb-rtl8192cu
+Homepage: https://www.world-of-satellite.com
+Recommends: firmware-rtl8192cu, firmware-rtl8192cufw, kernel-module-rtl8xxxu
+Source: enigma2-plugin-drivers-network-usb-rtl8192cu.bb
+Filename: enigma2-plugin-drivers-network-usb-rtl8192cu_1.0-r2_xcyber.ipk
+Size: 618
+MD5Sum: 7097b1f009a54276d4d6944784c78298
+SHA256sum: 425aaa751674eacb5767313321364c99f2f23b032b15027c814df949297433ab
+
+Package: enigma2-plugin-extensions-addremote
+Version: 0.3.3-r0
+Description: Add Remote: learn any IR remote (Fares, MIT) with faster held-key repeat on XC
+ Add Remote: learn any IR remote (Fares, MIT) with faster held-key repeat
+ on XC.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: enigma2-plugin-extensions-addremote
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2, python3-core, python3-json
+Recommends: update-rc.d
+Source: enigma2-plugin-extensions-addremote_0.3.3.bb
+Filename: enigma2-plugin-extensions-addremote_0.3.3-r0_xcyber.ipk
+Size: 29080
+MD5Sum: bb810b43517a6b0c7c471a5cacbc5965
+SHA256sum: 6aafd16696931c29adab0d01862e012231eab14eecbda0341667e1c706b10622
+
+Package: enigma2-plugin-extensions-mediaplayer
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: extensions-mediaplayer
+ extensions-mediaplayer
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-extensions-mediaplayer_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 34428
+MD5Sum: a83c01155ee6c318221e8a684c36dd59
+SHA256sum: 8863a8505a321bc1b2d83f3704a321522ed046d66ca7053f237a383e749e8534
+
+Package: enigma2-plugin-extensions-mediascanner
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: extensions-mediascanner
+ extensions-mediascanner
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-extensions-mediascanner_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 5014
+MD5Sum: 87e7a4bcf67906c90fb23e9849e4dab6
+SHA256sum: f789269397b64f97ee3620baa25c1cb1d5f95ec58b6defc871bbfb322d671596
+
+Package: enigma2-plugin-extensions-pictureplayer
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: extensions-pictureplayer
+ extensions-pictureplayerdisplays photos on the TV.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-extensions-pictureplayer_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 38030
+MD5Sum: e4f0d428dfaa907cf3c3e05990247369
+SHA256sum: 156b8d452f839031528399335256df031224fc1ff8dccaed93ab0437cf01ec05
+
+Package: enigma2-plugin-font-wqy-microhei
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: Enigma2 is an experimental, but useful framebuffer-based frontend for DVB functions
+ Font wqy-microhei add support for China EPG
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Source: enigma2.bb
+Filename: enigma2-plugin-font-wqy-microhei_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 2009700
+MD5Sum: 3cb80986e83b5c242d7363c50cbfc65d
+SHA256sum: 4eafebc7e14d6df8841060bded833755ecfbf80b277df3fd3dfbb7b5ad198b66
+
+Package: enigma2-plugin-systemplugins-blindscan
+Version: V1.0-git438+d7c648d0+d7c648db4b-r0.xc1
+Description: enigma2-plugin-systemplugins-blindscan version git-r0.xc1
+ blindscan...
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: enigma2-plugin-systemplugins-blindscan
+Homepage: https://www.world-of-satellite.com
+Depends: blindscan-s2, python3-core
+Recommends: blindscan-s2
+Source: enigma2-plugin-systemplugins-blindscan.bb
+Filename: enigma2-plugin-systemplugins-blindscan_V1.0-git438+d7c648d0+d7c648db4b-r0.xc1_xcyber.ipk
+Size: 130896
+MD5Sum: a2d7278433b33e21744067c48e93b547
+SHA256sum: 0942a611aa27f21ebb9c1df400e59259f9e72daf06673f84f821602b39aa4ee1
+
+Package: enigma2-plugin-systemplugins-hotplug
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-hotplug
+ systemplugins-hotplug
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-hotplug_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 10692
+MD5Sum: 6d4cb97408bb0ff64bfa9eb406c1829c
+SHA256sum: e8d9a729f234b9d8ef5aceeb73cbed3241ebc3e1dcbc0e7ed0ae70c01de2dfcb
+
+Package: enigma2-plugin-systemplugins-opentvzapper
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-opentvzapper
+ systemplugins-opentvzapper
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-opentvzapper_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 21516
+MD5Sum: 3881f4036e14be0da8e39bc3ee5937d4
+SHA256sum: e7c21dfac516308aa91a4025096da5e8cf41d0c878139ca10750ee8c17476fcc
+
+Package: enigma2-plugin-systemplugins-positionersetup
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-positionersetup
+ systemplugins-positionersetuphelps you installing a motorized dish.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-positionersetup_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 47702
+MD5Sum: af459eece664f656b14649cbdbf0627a
+SHA256sum: 47fe83bf701bcf80de16755363199375dd5999d2bdbea9b01a23e2827a450f78
+
+Package: enigma2-plugin-systemplugins-satfinder
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-satfinder
+ systemplugins-satfinderhelps you to align your dish.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-satfinder_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 24708
+MD5Sum: 8ed10982bfe5fb065b21bbec704bfb31
+SHA256sum: c7a49cf3e1fb63fde870d8ad16a4b735f61b4b13abaccf53e13b855b35d17d9e
+
+Package: enigma2-plugin-systemplugins-skinconfig
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-skinconfig
+ systemplugins-skinconfig
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-skinconfig_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 8414
+MD5Sum: 79c749f1c115996756446654b0d9f83d
+SHA256sum: c73f07a906f190fa9df769139d6f8664ea199a0463e9c875a2b185c0764dd52b
+
+Package: enigma2-plugin-systemplugins-videoenhancement
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1.xcve1
+Architecture: xcyber
+Maintainer: XC OpenViX
+Section: base
+Priority: optional
+Depends: enigma2, python3-core, python3-compile
+Description: XC OpenViX picture controls
+Filename: enigma2-plugin-systemplugins-videoenhancement_6.9+git31693+755a1d30+755a1d378f-r1.xc1.xcve1_xcyber.ipk
+Size: 2878
+MD5Sum: fa431b41c1909484ee06531d205adf2d
+SHA256sum: aff02b47c7df7eb3e53667e7ab09c671c1df22aa0d11938710f8825fe8bfdf10
+
+Package: enigma2-plugin-systemplugins-videotune
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-videotune
+ systemplugins-videotune
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-videotune_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 9306
+MD5Sum: 551161b57bfef48329148492d6c162a1
+SHA256sum: 1b9e58b020a1a1fed72b8a6179571eaad38f7cd8ca9ef46a9718cf96c3acecea
+
+Package: enigma2-plugin-systemplugins-vix
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-vix
+ systemplugins-vix
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-vix_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 206542
+MD5Sum: 2b700ed3630812f5dfc8b6c37f164604
+SHA256sum: 7ba4f7911b729a1b8d05c01007693006c8a5c51fa28560d30ae3d2806ed48e3d
+
+Package: enigma2-plugin-systemplugins-wirelesslan
+Version: 6.9+git31693+755a1d30+755a1d378f-r1.xc1
+Description: systemplugins-wirelesslan
+ systemplugins-wirelesslanhelps you configuring your wireless lan
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-only
+Architecture: xcyber
+OE: enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2, python3-wifi, wireless-tools, wpa-supplicant
+Source: enigma2.bb
+Filename: enigma2-plugin-systemplugins-wirelesslan_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk
+Size: 23132
+MD5Sum: 571387b7853ec93ddc35fcdc025422c8
+SHA256sum: 084303d2df6e346f0a1001ee173c3aaad27905ec18ebd3943d3f469aa299695a
+
+Package: enigma2-plugin-systemplugins-xcvideosetup
+Version: 1.0-r0
+Architecture: xcyber
+Maintainer: XC OpenViX
+Section: base
+Priority: optional
+Depends: enigma2, python3-core, python3-compile
+Description: XC OpenViX native HDR / SDR video setting
+Filename: enigma2-plugin-systemplugins-xcvideosetup_1.0-r0_xcyber.ipk
+Size: 2048
+MD5Sum: 7d0c4d7ea4921df6dfc10e9870c7d784
+SHA256sum: 57d53377ff712d74ca0d9e669454f19992fa978e6458cc9ba704b32ebdd86875
+
+Package: gstreamer1.0-plugin-dvbmediasink
+Version: 1.0+git269+146a09a0+146a09a503-r1.6.xc1
+Description: gstreamer1.0-plugin-dvbmediasink version 1.0+git-r1.6.xc1
+ gstreamer dvbmediasink plugin
+Section: multimedia
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: gstreamer1.0-plugin-dvbmediasink
+Homepage: https://www.world-of-satellite.com
+Depends: gstreamer1.0 (>= 1.28.8), libc6 (>= 2.44+git0+34106fee69), libglib-2.0-0 (>= 2.90.0)
+Source: gstreamer1.0-plugin-dvbmediasink.bb
+Filename: gstreamer1.0-plugin-dvbmediasink_1.0+git269+146a09a0+146a09a503-r1.6.xc1_xcyber.ipk
+Size: 105558
+MD5Sum: e0d056ddfda3753dfd3f35f65d33cdb6
+SHA256sum: 285d792f0714f61bbe1c6d551b9b046cdd24c5ff0e397da55931ed959c5798d1
+
+Package: gstreamer1.0-plugin-subsink
+Version: 1.0+git14+df8f46c0+df8f46cfa5-r0
+Description: gstreamer1.0-plugin-subsink version 1.0+git-r0
+ gstreamer subsink plugin
+Section: multimedia
+Priority: optional
+Maintainer: OpenViX
+License: LGPL-2.1-only
+Architecture: xcyber
+OE: gstreamer1.0-plugin-subsink
+Homepage: https://www.world-of-satellite.com
+Depends: gstreamer1.0 (>= 1.28.8), libc6 (>= 2.44+git0+34106fee69), libglib-2.0-0 (>= 2.90.0)
+Source: gstreamer1.0-plugin-subsink.bb
+Filename: gstreamer1.0-plugin-subsink_1.0+git14+df8f46c0+df8f46cfa5-r0_xcyber.ipk
+Size: 7504
+MD5Sum: a0984f1f8f71866032cd62012c0a64f6
+SHA256sum: 11fe15730f7096c514c7fafb033dd4e32c9fc064fd75e06659a3e60cb98858b5
+
+Package: init-ifupdown
+Version: 1.0-r0
+Description: Basic TCP/IP networking init scripts and configuration files
+ This package provides high level tools to configure network interfaces
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: init-ifupdown
+Homepage: http://packages.debian.org/ifupdown
+Depends: netbase
+Recommends: update-rc.d
+Conflicts: netbase (<< 1:5.0)
+Source: init-ifupdown_1.0.bb
+Filename: init-ifupdown_1.0-r0_xcyber.ipk
+Size: 2442
+MD5Sum: d307afe53e72d8ebaf05e153d37bfe40
+SHA256sum: 4f4d20ead845fa1cac1f514ed1b62224202fa40430003d5d2947506d74c3bcf5
+
+Package: kernel-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: Amlogic SM1 kernel for the GTMedia Combo receivers
+ Amlogic SM1 kernel for the GTMedia Combo receivers.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Recommends: kernel-image-5.15.196 (= 5.15.196+git27+16b721e0+16b721e1f3-r1.1)
+Provides: kernel-5.15.196, kernel-base
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 58072
+MD5Sum: fbad0b299b8f8eea7dc300f72b728db7
+SHA256sum: 5fd3ceee574975fc4f903399bf6be96645530c81fdb589df885643fb11040255
+
+Package: kernel-image-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: Amlogic SM1 kernel for the GTMedia Combo receivers
+ Amlogic SM1 kernel for the GTMedia Combo receivers.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-image-image-5.15.196 (= 5.15.196+git27+16b721e0+16b721e1f3-r1.1)
+Provides: kernel-image
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-image-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 602
+MD5Sum: a0cf1a30217e976366e12e9f5562c5ab
+SHA256sum: 068df828c9967a82bc86ec411d7eca9a87243798f2f9a905704bfea7ab9f2e49
+
+Package: kernel-image-image-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: Amlogic SM1 kernel for the GTMedia Combo receivers
+ Amlogic SM1 kernel for the GTMedia Combo receivers.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Provides: kernel-image-image
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-image-image-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 15883502
+MD5Sum: a3833c795fca8844efe5422e09c7cf34
+SHA256sum: 97e2bac05963a01cae610779b0a2d67b5a6369ac838f8e6de8cd729b00ab604e
+
+Package: kernel-module-8812au-5.15.196
+Version: 5.6.4.2+git76+e3189e40+e3189e40eb-r2.1
+Description: 8812au kernel module
+ 8812au kernel module; Realtek Wireless Lan Driver
+Section: kernel/modules
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: rtl88xxau
+Homepage: http://www.realtek.com.tw
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196
+Provides: kernel-module-8812au
+Source: rtl88xxau.bb
+Filename: kernel-module-8812au-5.15.196_5.6.4.2+git76+e3189e40+e3189e40eb-r2.1_xcyber.ipk
+Size: 937240
+MD5Sum: 29f05f416fee6533fe43cd9e6b93c717
+SHA256sum: 2a3aa740e7fe8f421b2a471ba8519331b9cbf332548197a4e27f17933a639e2f
+
+Package: kernel-module-8821au-5.15.196
+Version: 1.0+git265+c64d0520+c64d052e93-r1.1
+Description: 8821au kernel module
+ 8821au kernel module; Realtek Wireless Lan Driver
+Section: kernel/modules
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: rtl8821au
+Homepage: http://www.realtek.com.tw
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196
+Provides: kernel-module-8821au
+Source: rtl8821au.bb
+Filename: kernel-module-8821au-5.15.196_1.0+git265+c64d0520+c64d052e93-r1.1_xcyber.ipk
+Size: 975006
+MD5Sum: 0be1f541aab5b514358cafe5120ce8c1
+SHA256sum: 7bf7bee0672b854e34f1c4910ca4c1ac6726b55bbf14349fa164aa17fde3ed38
+
+Package: kernel-module-88x2cs-5.15.196
+Version: 1.0-r0
+Description: 88x2cs kernel module
+ 88x2cs kernel module; Realtek Wireless Lan Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-wifi-rtl8822cs
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196
+Provides: kernel-module-88x2cs
+Source: xc-wifi-rtl8822cs_1.0.bb
+Filename: kernel-module-88x2cs-5.15.196_1.0-r0_xcyber.ipk
+Size: 1002154
+MD5Sum: 15136581937ec31b9413ef4af7a66c6c
+SHA256sum: a4c02a33a22c522dc9ed292e53afd1270c7366e676f970d7568a26dcc508bbca
+
+Package: kernel-module-aml-hardware-dmx-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: aml-hardware-dmx kernel module
+ aml-hardware-dmx kernel module; driver for the AMLogic DVB card
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-aml-hardware-dmx
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-aml-hardware-dmx-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 85380
+MD5Sum: fae3a179c60fe7939f86841710b8d8a3
+SHA256sum: 0dab827aed20f996b0d1a252081fbdc860fa4c6cbf5ad01926309e126776ad73
+
+Package: kernel-module-amsmc-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: amsmc kernel module
+ amsmc kernel module; AMLOGIC smart card driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-amsmc
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-amsmc-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 19174
+MD5Sum: a2cfa91622c856b242894c71a61af8bf
+SHA256sum: 245fb927e4eee9df358bff1830853f71e77faa7988e86c372df2053b38861a06
+
+Package: kernel-module-amvdec-debug-port-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-debug-port kernel module
+ amvdec-debug-port kernel module; AMLOGIC vdec debug Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196
+Provides: kernel-module-amvdec-debug-port
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-debug-port-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 9986
+MD5Sum: 73eb467ee17d6319f3622b58cda7878d
+SHA256sum: 97fd3e4920cebd5d8fada760c5eb29cea0bf21c3f8541022a4a75118985ad777
+
+Package: kernel-module-amvdec-h265-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-h265 kernel module
+ amvdec-h265 kernel module; AMLOGIC h265 Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-amvdec-h265
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-h265-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 114930
+MD5Sum: f97efc4ef4b67994e27d246b839c5eec
+SHA256sum: 7513cc1283e60101fb195477bddc8539e9f4725b7bf0e9a133e26f3600524946
+
+Package: kernel-module-amvdec-mh264-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-mh264 kernel module
+ amvdec-mh264 kernel module; AMLOGIC H264 Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-amvdec-mh264
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-mh264-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 126948
+MD5Sum: fc0883c7573762f2167fe1640a39c497
+SHA256sum: 05804f3945a71f2456d4915797b21e029f66d34be4ec5711347b8665f7564f04
+
+Package: kernel-module-amvdec-mmjpeg-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-mmjpeg kernel module
+ amvdec-mmjpeg kernel module; AMLOGIC MJMPEG Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196
+Provides: kernel-module-amvdec-mmjpeg
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-mmjpeg-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 17514
+MD5Sum: 8000e900565419951aa3531444040d1f
+SHA256sum: 367b13298519313ba9fad9cb1a8b8236b4efe90f6703c02c0343860cab6d895e
+
+Package: kernel-module-amvdec-mmpeg12-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-mmpeg12 kernel module
+ amvdec-mmpeg12 kernel module; AMLOGIC MULTI MPEG1/2 Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-amvdec-mmpeg12
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-mmpeg12-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 39122
+MD5Sum: 1538d054a0aa8d59ca7928f2f872a85b
+SHA256sum: d3833e685d902ab710ab123b6462ea4833650b12351558297c83b3c615156c28
+
+Package: kernel-module-amvdec-mmpeg4-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-mmpeg4 kernel module
+ amvdec-mmpeg4 kernel module; AMLOGIC MPEG4 Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196
+Provides: kernel-module-amvdec-mmpeg4
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-mmpeg4-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 28364
+MD5Sum: 6dc79a44fc73b805a43839717a5fd8bb
+SHA256sum: 172f9121484426b571e23d33361152aa7f0b871561d82aa9fc56426809d67869
+
+Package: kernel-module-amvdec-vp9-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: amvdec-vp9 kernel module
+ amvdec-vp9 kernel module; AMLOGIC vp9 Video Decoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196
+Provides: kernel-module-amvdec-vp9
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-amvdec-vp9-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 81142
+MD5Sum: f53dfeed9238ff1bb47f50fc406a7273
+SHA256sum: 9c94e6576efc91516be57575ee03d2e82639324ecc5af72c0358412af551fa36
+
+Package: kernel-module-ath-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ath kernel module
+ ath kernel module; Shared library for Atheros wireless LAN cards.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196
+Provides: kernel-module-ath
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ath-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 16130
+MD5Sum: 87147127d619868ef675db2fc5051ab7
+SHA256sum: 141e9151a31931171a9cb91f6e2a27ceafa1c4f0418b5e5cb7bddd7ea09c4113
+
+Package: kernel-module-ath9k-common-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ath9k-common kernel module
+ ath9k-common kernel module; Shared library for Atheros wireless 802.11n
+ LAN cards.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-ath-5.15.196, kernel-module-ath9k-hw-5.15.196, kernel-module-cfg80211-5.15.196
+Provides: kernel-module-ath9k-common
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ath9k-common-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 6862
+MD5Sum: 8c03291d8e73dcc57da644dd234c13c1
+SHA256sum: d87de8e8b289ff3e08f0ae35b347821c24b3fed033bb91d406b05dbe4b75cb7e
+
+Package: kernel-module-ath9k-htc-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ath9k-htc kernel module
+ ath9k-htc kernel module; Atheros driver 802.11n HTC based wireless
+ devices
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-ath-5.15.196, kernel-module-ath9k-common-5.15.196, kernel-module-ath9k-hw-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-mac80211-5.15.196
+Provides: kernel-module-ath9k-htc
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ath9k-htc-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 45490
+MD5Sum: f535550142f513ebc463b892537119ff
+SHA256sum: 37a2e65ec11053c715f479721dd6f4f27440ead07dea3eb1cf862a9c800d4502
+
+Package: kernel-module-ath9k-hw-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ath9k-hw kernel module
+ ath9k-hw kernel module; Support for Atheros 802.11n wireless LAN cards.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-ath-5.15.196
+Provides: kernel-module-ath9k-hw
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ath9k-hw-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 148898
+MD5Sum: 6730d3fc027909c0b244f14205c2ae94
+SHA256sum: b3a0435c699da9cef53cad8c9f1b8088660a6d9e3c0aed010bc1b4de7821f823
+
+Package: kernel-module-belkin-sa-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: belkin-sa kernel module
+ belkin-sa kernel module; USB Belkin Serial converter driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-belkin-sa
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-belkin-sa-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 6268
+MD5Sum: 3743aadfe55801bb8aad41e08defefc5
+SHA256sum: 9a83125ae0446294d23fe1b14004b0f6b00189cc00cc032e6e7db7d8fd2ae944
+
+Package: kernel-module-bluetooth-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: bluetooth kernel module
+ bluetooth kernel module; Bluetooth Core ver 2.22
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-bluetooth
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-bluetooth-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 335034
+MD5Sum: eecebede1a38d707b8496076439235ab
+SHA256sum: a0c5be5b404f77cb4d35ca83c2f5a4698a5d86d4a17f1629fa64ad2ae98188d9
+
+Package: kernel-module-btbcm-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: btbcm kernel module
+ btbcm kernel module; Bluetooth support for Broadcom devices ver 0.1
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-btbcm
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-btbcm-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 7334
+MD5Sum: a5c64a3ad39d6041ce6784e1eb30d2c7
+SHA256sum: 8b71942317e01367d3b6b7531eb62c142c65283f6be636fc9b00073c913f0b18
+
+Package: kernel-module-btintel-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: btintel kernel module
+ btintel kernel module; Bluetooth support for Intel devices ver 0.1
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-btintel
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-btintel-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 19474
+MD5Sum: 05170400f02287ad903e0427afe7c0a2
+SHA256sum: edfbb9c48d6dbed648079e6f154991311f945b30c15cb41a9c20440bd0d2779e
+
+Package: kernel-module-btqca-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: btqca kernel module
+ btqca kernel module; Bluetooth support for Qualcomm Atheros family ver
+ 0.1
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-btqca
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-btqca-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 9974
+MD5Sum: f070272f2204353849d83c23d288e25d
+SHA256sum: 19058bce276db61d1232043682dbe3dd5b3c7d3276ccd773baec52620d7c4fe8
+
+Package: kernel-module-carl9170-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: carl9170 kernel module
+ carl9170 kernel module; Atheros AR9170 802.11n USB wireless
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-ath-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-mac80211-5.15.196
+Provides: kernel-module-carl9170
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-carl9170-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 55676
+MD5Sum: cb4693bd09d45c3869514416e9244d75
+SHA256sum: 4bbe361300eb9823ea196090ce21db48a19d8d842c97e40aebb106486fe3fca4
+
+Package: kernel-module-cfg80211-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: cfg80211 kernel module
+ cfg80211 kernel module; wireless configuration support
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-cfg80211
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-cfg80211-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 325842
+MD5Sum: 63e80aa1700854f8f3e1c67ab5ce7907
+SHA256sum: 667480248720f400488b951f52206da348d51212a6844be7ba5335778d4b88aa
+
+Package: kernel-module-crc-ccitt-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: crc-ccitt kernel module
+ crc-ccitt kernel module; CRC-CCITT calculations
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-crc-ccitt
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-crc-ccitt-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 3422
+MD5Sum: 2eacd7fdf7e5afc9e22828034cc02d31
+SHA256sum: 823571c38c5d2b2d2b85a36df9cb38125e0e5600730c4d3335dba6494355c08b
+
+Package: kernel-module-crc-itu-t-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: crc-itu-t kernel module
+ crc-itu-t kernel module; CRC ITU-T V.41 calculations
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-crc-itu-t
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-crc-itu-t-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 2700
+MD5Sum: 9384a86ccb6d09382adbd33ed00b6ef4
+SHA256sum: 367f0e71a5f1a5f9079df830d16ffe52ab62f3ef9f64ac4ec182847366ab5062
+
+Package: kernel-module-decoder-common-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: decoder-common kernel module
+ decoder-common kernel module; AMLOGIC decoder_common driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-decoder-common
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-decoder-common-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 152384
+MD5Sum: 99661eb2f509ff80f494bf7caabd706a
+SHA256sum: c304abeaa71b58c5d6420e2e657a53d0f14ba6add691720e5cb7257a45d17def
+
+Package: kernel-module-dm-bufio-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: dm-bufio kernel module
+ dm-bufio kernel module; device-mapper buffered I/O library
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-dm-mod-5.15.196
+Provides: kernel-module-dm-bufio
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-dm-bufio-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 17724
+MD5Sum: 9f2ab810d85f924a4643f81852fa9818
+SHA256sum: 401a9d1b36b9b1f0c0b62f2a2912b927367641b3bc348c3531d2f3e5c1b9c6e6
+
+Package: kernel-module-dm-mod-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: dm-mod kernel module
+ dm-mod kernel module; device-mapper driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-dm-mod
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-dm-mod-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 78586
+MD5Sum: 36a9cf055384e077c0960d5946b70462
+SHA256sum: d591209583e8c35962b3b3e481cfc935213c3dfe6829b52657f5d0666363591d
+
+Package: kernel-module-dm-snapshot-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: dm-snapshot kernel module
+ dm-snapshot kernel module; device-mapper snapshot target
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-dm-bufio-5.15.196, kernel-module-dm-mod-5.15.196
+Provides: kernel-module-dm-snapshot
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-dm-snapshot-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 28192
+MD5Sum: bafb7024c8f3dc2f2c8a747cdf61d26c
+SHA256sum: 45fa63259b4e881249d1c6334e77a20f968d7e75cb8a61e1fecc9849b73384f1
+
+Package: kernel-module-eeprom-93cx6-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: eeprom-93cx6 kernel module
+ eeprom-93cx6 kernel module; EEPROM 93cx6 chip driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-eeprom-93cx6
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-eeprom-93cx6-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 3698
+MD5Sum: 74184cba1200dc81b1caf9f523c4bc45
+SHA256sum: d2ee319e46fa3e2933438c83732bc556d90f88ad8137a11692db43e72365e105
+
+Package: kernel-module-encoder-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: encoder kernel module
+ encoder kernel module; AMLOGIC AVC Video Encoder Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-encoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-encoder
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-encoder-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 36902
+MD5Sum: dbf2fcfd298421559c02a3a58f5b98bb
+SHA256sum: f56f8210f7961a6b891c849921c060f1d0de00e6020566c31e8b66216a954a3b
+
+Package: kernel-module-encoder-common-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: encoder-common kernel module
+ encoder-common kernel module; AMLOGIC Video Encoder Bug Report Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-encoder-common
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-encoder-common-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 4862
+MD5Sum: 0bdd7d45e89616b53dc60dab316dbc76
+SHA256sum: ef79b4441cc3e218746dba5a11db735c2afa90a6d04f77f00162609a8117ddfd
+
+Package: kernel-module-ezusb-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ezusb kernel module
+ ezusb kernel module
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-ezusb
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ezusb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 3276
+MD5Sum: fcaa76e91f947f0d26b0e9a72183a45e
+SHA256sum: 633924e7bed06ca967980bd7e376a7b33cad93a663976a4e88cc0e124ccc78b9
+
+Package: kernel-module-firmware-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: firmware kernel module
+ firmware kernel module
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-firmware
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-firmware-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 16048
+MD5Sum: 75d560c1b326908673b7b9ea1c7dd21f
+SHA256sum: 82bec553ec8248cecdfa5dcc2337e5938e6058fa5dd743e2dcf5e02cf653f2cd
+
+Package: kernel-module-ftdi-sio-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ftdi-sio kernel module
+ ftdi-sio kernel module; USB FTDI Serial Converters Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-ftdi-sio
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ftdi-sio-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 28774
+MD5Sum: 105786dc7cb312b5acd9f058936eed2f
+SHA256sum: 359647b640b36290136143a48e209fd6c8772d5e4874f2a72b20eb19eab17945
+
+Package: kernel-module-hci-uart-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: hci-uart kernel module
+ hci-uart kernel module; Bluetooth HCI UART driver ver 2.3
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196, kernel-module-btbcm-5.15.196, kernel-module-btintel-5.15.196, kernel-module-btqca-5.15.196, kernel-module-serdev-5.15.196
+Provides: kernel-module-hci-uart
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-hci-uart-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 73774
+MD5Sum: 58f6200bc119ba51581b35b1f8e49ab5
+SHA256sum: 90f26e67cfdd8559a38178179c05e6ceae8f3e879e9cd541413b3d68137ae47b
+
+Package: kernel-module-hci-vhci-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: hci-vhci kernel module
+ hci-vhci kernel module; Bluetooth virtual HCI driver ver 1.5
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-hci-vhci
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-hci-vhci-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 6414
+MD5Sum: 230ab39f3494bf686c0e0264a92533e8
+SHA256sum: 7aa6313d40af3e17a35a445d5c79bf4df9f87e7ba74ca71e0a44164dcbc8a5c1
+
+Package: kernel-module-hid-gtmedia-rcu-5.15.196
+Version: 1.0-r0.1
+Description: hid-gtmedia-rcu kernel module
+ hid-gtmedia-rcu kernel module; GTMedia Bluetooth remote control for
+ Enigma2
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only AND MIT
+Architecture: xcyber
+OE: xc-bt-keymap
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-hid-gtmedia-rcu
+Source: xc-bt-keymap_1.0.bb
+Filename: kernel-module-hid-gtmedia-rcu-5.15.196_1.0-r0.1_xcyber.ipk
+Size: 4280
+MD5Sum: a06fb936407f99e4841d296a26f16322
+SHA256sum: 5859545bcfb2d0de72796bd5b68e75c2970a101924597ad73bffcfc775f7d5a8
+
+Package: kernel-module-hidp-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: hidp kernel module
+ hidp kernel module; Bluetooth HIDP ver 1.2
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-hidp
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-hidp-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 19490
+MD5Sum: 03e0cea5d7adea1dc259cca22d4c37da
+SHA256sum: a9fcfe9594a48512be8d37ffc61b6b1d1093402eb4ee9e1f93931a4a113038ec
+
+Package: kernel-module-ir-nec-decoder-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: ir-nec-decoder kernel module
+ ir-nec-decoder kernel module; NEC IR protocol decoder
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-ir-nec-decoder
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-ir-nec-decoder-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 3952
+MD5Sum: e0cf18ecac6ec474e4625ef84c233d1b
+SHA256sum: c550eb6403cf4b2d45d6758fc65f7b7a602b6e8ea5050ce7147cef7ae634dabb
+
+Package: kernel-module-keyspan-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: keyspan kernel module
+ keyspan kernel module; Keyspan USB to Serial Converter Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-ezusb-5.15.196
+Provides: kernel-module-keyspan
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-keyspan-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 21140
+MD5Sum: 9590161cf738baa6c0820494ffb52f1a
+SHA256sum: ec3cb490989e170b8294c63c389876f6a6e9963bf112eecbcce1aaf44f656acf
+
+Package: kernel-module-libarc4-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: libarc4 kernel module
+ libarc4 kernel module
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-libarc4
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-libarc4-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 2272
+MD5Sum: d3dc10fb74b3e8e4ac9de625caed4880
+SHA256sum: 8613470526185ccfe6169e435ebf580bc34cacdbd5a84c17e755bd469a81b296
+
+Package: kernel-module-mac80211-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: mac80211 kernel module
+ mac80211 kernel module; IEEE 802.11 subsystem
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-libarc4-5.15.196
+Provides: kernel-module-mac80211
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-mac80211-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 411036
+MD5Sum: 7a75c297efd86f0432dc47c8bce96bb5
+SHA256sum: 2ed6a433bdeb02bf0c81ddfc11a6d75a3335d079c4d1494c4db1a49801b08bee
+
+Package: kernel-module-mali-kbase-5.15.196
+Version: git1+ed052f40+ed052f44c7-r1
+Description: mali-kbase kernel module
+ mali-kbase kernel module
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-mali
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-mali-kbase
+Source: xc-mali_44.0.bb
+Filename: kernel-module-mali-kbase-5.15.196_git1+ed052f40+ed052f44c7-r1_xcyber.ipk
+Size: 342700
+MD5Sum: 299ab780264b34bf9961a8f0b7f9579f
+SHA256sum: 4e4aa11df42ffa311b5d46d4f7cb760e253d6d46c6a71ff80526775d27afae10
+
+Package: kernel-module-media-clock-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: media-clock kernel module
+ media-clock kernel module; AMLOGIC clk Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-media-clock
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-media-clock-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 30306
+MD5Sum: 4013723920be8e2d1a5a4242df9d650d
+SHA256sum: 9382f0d01becd20ebdbc6ee49ea35ad473a7e52c26a46166c1496d24c5e5d14b
+
+Package: kernel-module-media-sync-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: media-sync kernel module
+ media-sync kernel module; AMLOGIC media sync management driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-aml-hardware-dmx-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-media-sync
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-media-sync-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 45914
+MD5Sum: 127bfd0b425bcbdab8346be917b2765f
+SHA256sum: d0433391f8eafba0def45d19ccadf08e8306e6a6e121641de188f237cd2c081a
+
+Package: kernel-module-meson-ir-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: meson-ir kernel module
+ meson-ir kernel module; Amlogic Meson IR remote receiver driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-meson-ir
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-meson-ir-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 5686
+MD5Sum: 22837e6d118394ccfd1a408afd5d0cab
+SHA256sum: 4418ef3bfa8f4659395a1c8063fc2876691d8e1cafa73318edfcaf54519179fd
+
+Package: kernel-module-pl2303-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: pl2303 kernel module
+ pl2303 kernel module; Prolific PL2303 USB to serial adaptor driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-pl2303
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-pl2303-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 12636
+MD5Sum: 87d60c0a4d64f71fb16105801b0abce3
+SHA256sum: 331fa7d51f737412424722bd0b3498504f3318fe44f8c64093863608ef319876
+
+Package: kernel-module-pts-server-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: pts-server kernel module
+ pts-server kernel module; AMLOGIC pts server management driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-pts-server
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-pts-server-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 19924
+MD5Sum: 452d5e56143ed654e772c646a0a70c9f
+SHA256sum: 9c516b4ac510f3f57f2aae2971658dba807c074674053981dd31d8a58249aa72
+
+Package: kernel-module-rfcomm-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rfcomm kernel module
+ rfcomm kernel module; Bluetooth RFCOMM ver 1.11
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-bluetooth-5.15.196
+Provides: kernel-module-rfcomm
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rfcomm-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 48956
+MD5Sum: ca61a9acd48d0d31845fdd7dc083e469
+SHA256sum: f4f68dc14e087dd7bd1d1e785ec33dfce5bf6a270013b65ebad23dff0e62df8d
+
+Package: kernel-module-rt2500usb-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt2500usb kernel module
+ rt2500usb kernel module; Ralink RT2500 USB Wireless LAN driver.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-rt2x00lib-5.15.196, kernel-module-rt2x00usb-5.15.196
+Provides: kernel-module-rt2500usb
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt2500usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 13564
+MD5Sum: af5c825ab94569b8a9bce8ec3acf8d48
+SHA256sum: e40633afc311838217f89be02c240ab08c0a137e724af994d02851c163b1c616
+
+Package: kernel-module-rt2800lib-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt2800lib kernel module
+ rt2800lib kernel module; Ralink RT2800 library
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-crc-ccitt-5.15.196, kernel-module-mac80211-5.15.196, kernel-module-rt2x00lib-5.15.196
+Provides: kernel-module-rt2800lib
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt2800lib-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 54542
+MD5Sum: 7e0c2188ef367ba92f85b4024a012cee
+SHA256sum: 636dfca4e8b197b7dbd44572d0698fc2ada17fc02f4e3aa3398af8aae108b7ed
+
+Package: kernel-module-rt2800usb-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt2800usb kernel module
+ rt2800usb kernel module; Ralink RT2800 USB Wireless LAN driver.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-rt2800lib-5.15.196, kernel-module-rt2x00lib-5.15.196, kernel-module-rt2x00usb-5.15.196
+Provides: kernel-module-rt2800usb
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt2800usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 14266
+MD5Sum: df40f101483fd24c3660f28a3d11e294
+SHA256sum: fdaf85fa71b8596c7673654a7f3418a6593ac551e123e6cd5718dc99ddfaaa5e
+
+Package: kernel-module-rt2x00lib-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt2x00lib kernel module
+ rt2x00lib kernel module; rt2x00 library
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-mac80211-5.15.196
+Provides: kernel-module-rt2x00lib
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt2x00lib-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 33062
+MD5Sum: 740fd5a6eb86d2bedaa64b16a4fdeafc
+SHA256sum: 5575d617d94aa2f7541331a761455eb48b8cc609f314b1cb73ff092fa381abba
+
+Package: kernel-module-rt2x00usb-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt2x00usb kernel module
+ rt2x00usb kernel module; rt2x00 usb library
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-mac80211-5.15.196, kernel-module-rt2x00lib-5.15.196
+Provides: kernel-module-rt2x00usb
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt2x00usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 10550
+MD5Sum: 10859f6ca991e167286d4de49a2cd638
+SHA256sum: 500eb4911ed2810582c26e28a9521a2547dbed0672ce9bfa16f5f5f4e41c8e1b
+
+Package: kernel-module-rt73usb-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rt73usb kernel module
+ rt73usb kernel module; Ralink RT73 USB Wireless LAN driver.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-crc-itu-t-5.15.196, kernel-module-rt2x00lib-5.15.196, kernel-module-rt2x00usb-5.15.196
+Provides: kernel-module-rt73usb
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rt73usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 16504
+MD5Sum: cce60f31332c210e13469449e67977aa
+SHA256sum: 3c7815419aaee67c4d468813607cdc39fd0af0cd2c58f94aaf8816105c192609
+
+Package: kernel-module-rtl8187-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rtl8187 kernel module
+ rtl8187 kernel module; RTL8187/RTL8187B USB wireless driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-eeprom-93cx6-5.15.196, kernel-module-mac80211-5.15.196
+Provides: kernel-module-rtl8187
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rtl8187-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 23070
+MD5Sum: ac2844f859c8140f49f85ef3d4437403
+SHA256sum: daeebcabd3feff34ffa0c680a24b69e59c890bcfbf722934ce0ed920efae93ee
+
+Package: kernel-module-rtl8xxxu-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: rtl8xxxu kernel module
+ rtl8xxxu kernel module; RTL8XXXu USB mac80211 Wireless LAN Driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-cfg80211-5.15.196, kernel-module-mac80211-5.15.196
+Provides: kernel-module-rtl8xxxu
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-rtl8xxxu-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 59608
+MD5Sum: 5fb8daeb3f8de74ce7e610e16c28eab9
+SHA256sum: 50339e464bff872fe07f38e33eee673735354c612dbb9a712f50c5247153ab31
+
+Package: kernel-module-serdev-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: serdev kernel module
+ serdev kernel module; Serial attached device bus
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-serdev
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-serdev-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 8740
+MD5Sum: 4a39c3a4c68368269bf6b10e37c54313
+SHA256sum: 7eff53929e2151109afd5cce866e34d7c6dfaa7b3a1adff1bbbba3154e8a5263
+
+Package: kernel-module-stream-input-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: stream-input kernel module
+ stream-input kernel module; AMLOGIC streaming port driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-pts-server-5.15.196
+Provides: kernel-module-stream-input
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-stream-input-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 80980
+MD5Sum: 9bb53ecc05a226846025eaabfcbb1842
+SHA256sum: 377755e8db4ef83a4f37195e7292bb44d3679da8a88ca713bbe1121b0dcd7bf8
+
+Package: kernel-module-usbnet-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: usbnet kernel module
+ usbnet kernel module; USB network driver framework
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-usbnet
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-usbnet-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 26656
+MD5Sum: 8e1a1748120811843a0967a770d4e8a7
+SHA256sum: e526de308135daebf1dce7c258510deed0158dfb03b18d6e17d42a4e9d20fc81
+
+Package: kernel-module-video-framerate-adapter-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: video-framerate-adapter kernel module
+ video-framerate-adapter kernel module; framerate adapter
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196
+Provides: kernel-module-video-framerate-adapter
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-video-framerate-adapter-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 4076
+MD5Sum: 174bf384e9c7bdd7edadbf3941d98c0a
+SHA256sum: b516aed7b4389ad14613e2b98529c8a0c8448928171dff8e60c589b2618fcd89
+
+Package: kernel-module-vpu-5.15.196
+Version: git19+ef50c770+ef50c77059-r2
+Description: vpu kernel module
+ vpu kernel module; VPU linux driver
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-encoder-common-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-vpu
+Source: xc-media-modules_1.0.bb
+Filename: kernel-module-vpu-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 30576
+MD5Sum: b8373e14c96a2c4d927b1dcf519d3a00
+SHA256sum: f29daae02493693c1e066e947294100d2ff038c60a4977024aa49b4c21714049
+
+Package: kernel-module-xc-antenna-power-5.15.196
+Version: git7+c0d64bd0+c0d64bd849-r1
+Description: xc-antenna-power kernel module
+ xc-antenna-power kernel module; XC terrestrial antenna supply for Enigma2
+ frontend 0
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-dvb-frontends
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-xc-antenna-power
+Source: xc-dvb-frontends_1.0.bb
+Filename: kernel-module-xc-antenna-power-5.15.196_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk
+Size: 4502
+MD5Sum: 46f49337debc96b0559fdb3810f22a39
+SHA256sum: c2af6937c5052106f58704acb9c9d3cfbe33ac3b242243ad7b36b018abad683b
+
+Package: kernel-module-xc-frontends-5.15.196
+Version: git7+c0d64bd0+c0d64bd849-r1
+Description: xc-frontends kernel module
+ xc-frontends kernel module; GTMedia XC Combo DVB frontends
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-dvb-frontends
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-xc-frontends
+Source: xc-dvb-frontends_1.0.bb
+Filename: kernel-module-xc-frontends-5.15.196_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk
+Size: 48146
+MD5Sum: 9b515f91ef06c6f53347b82996f651ee
+SHA256sum: 46725c5163334792f54d69c678a8d4c6ed07fc84f2179d185ec264b1f69277b4
+
+Package: kernel-module-xc-ir-wake-5.15.196
+Version: 1.0-r0
+Description: xc-ir-wake kernel module
+ xc-ir-wake kernel module
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-rc-keymap
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-xc-ir-wake
+Source: xc-rc-keymap_1.0.bb
+Filename: kernel-module-xc-ir-wake-5.15.196_1.0-r0_xcyber.ipk
+Size: 3500
+MD5Sum: 3c76a52a918905da11886d9f465607e1
+SHA256sum: dfddee0a3a54de72bf9ee0f6f734a466b993125b2f1dbb5f90f499642c2a91e9
+
+Package: kernel-module-xc-mosaic-5.15.196
+Version: git1+593bf3a0+593bf3a4cc-r1
+Description: xc-mosaic kernel module
+ xc-mosaic kernel module; GTMedia XC Combo SM1 mosaic decoders and GE2D
+ compositor
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-mosaic
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-xc-mosaic
+Source: xc-mosaic_1.0.bb
+Filename: kernel-module-xc-mosaic-5.15.196_git1+593bf3a0+593bf3a4cc-r1_xcyber.ipk
+Size: 21210
+MD5Sum: cba91557877984180a544deef3808347
+SHA256sum: 2306213d2df233ec3a2e907c04efd0389f8ac9b62a5efe54974fc1e805705ebf
+
+Package: kernel-module-xc-player-video-5.15.196
+Version: git1+7435b720+7435b72380-r1
+Description: xc-player-video kernel module
+ xc-player-video kernel module; XC main video plane for Enigma2 frame-
+ based file players
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-player-video
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-media-clock-5.15.196
+Provides: kernel-module-xc-player-video
+Source: xc-player-video_1.0.bb
+Filename: kernel-module-xc-player-video-5.15.196_git1+7435b720+7435b72380-r1_xcyber.ipk
+Size: 7076
+MD5Sum: 321f496b65750c5f5f653781150d6aa0
+SHA256sum: a14ac71372a858ddc0f844bf143a5ab4d3cd9cade193ed570e585b5b82f3039a
+
+Package: kernel-module-xc-vtuner-5.15.196
+Version: git1+fb0f5830+fb0f583c71-r1
+Description: xc-vtuner kernel module
+ xc-vtuner kernel module; XC virtual DVB input for Enigma2 USB tuners and
+ SAT>IP
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-vtuner
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196, kernel-module-aml-hardware-dmx-5.15.196, kernel-module-stream-input-5.15.196
+Provides: kernel-module-xc-vtuner
+Source: xc-vtuner_1.0.bb
+Filename: kernel-module-xc-vtuner-5.15.196_git1+fb0f5830+fb0f583c71-r1_xcyber.ipk
+Size: 9940
+MD5Sum: c676e41b5ae103a01eb255c35c44ea03
+SHA256sum: b9b8595f6ed82017560e9b6f01e4ee35b37e8affdfac3c719427d8fdbb4dc1b1
+
+Package: kernel-module-xfs-5.15.196
+Version: 5.15.196+git27+16b721e0+16b721e1f3-r1.1
+Description: xfs kernel module
+ xfs kernel module; SGI XFS with security attributes, no debug enabled
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: linux-gtx
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-5.15.196
+Provides: kernel-module-xfs
+Source: linux-gtx_5.15.196.bb
+Filename: kernel-module-xfs-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk
+Size: 607246
+MD5Sum: c2f61fe0705f1170e29182392670bc50
+SHA256sum: e388d82c5cc0aa35ba84551224c2b86bc83fbc414439588bbbc4f9dc31f18cfb
+
+Package: libproc2-1
+Version: 4.0.7-r0.4
+Description: System and process monitoring utilities
+ Procps contains a set of system utilities that provide system information
+ about processes using the /proc filesystem. The package includes the
+ programs ps, top, vmstat, w, kill, and skill.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Architecture: xcyber
+OE: procps
+Homepage: https://gitlab.com/procps-ng/procps
+Depends: libc6 (>= 2.44+git0+34106fee69)
+Provides: procps-lib
+Source: procps_4.0.7.bb
+Filename: libproc2-1_4.0.7-r0.4_xcyber.ipk
+Size: 60980
+MD5Sum: 8acd1ee49554086a01f0ae6b6ce7c3ed
+SHA256sum: 556fd08da990444f5a950d832eaa58de1d631ece3fe4ab0a2d7373b225acbd97
+
+Package: libtuxtxt0
+Version: 2.0+git93+62793290+6279329f89-r0
+Description: tuxbox libtuxtxt
+ tuxbox libtuxtxt.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LGPL-2.1-only
+Architecture: xcyber
+OE: libtuxtxt
+Homepage: https://www.world-of-satellite.com
+Depends: libc6 (>= 2.44+git0+34106fee69), libfreetype6 (>= 2.15.0), libz1 (>= 1.3.2)
+Provides: libtuxtxt
+Source: libtuxtxt.bb
+Filename: libtuxtxt0_2.0+git93+62793290+6279329f89-r0_xcyber.ipk
+Size: 47012
+MD5Sum: d196363888de41eca57bd5215b38340b
+SHA256sum: b80baaf95737a49d21b853ae6044df001cf732c6754be746c2ae13f87251f5ba
+
+Package: libtuxtxt32bpp0
+Version: 2.0+git93+62793290+6279329f89-r0
+Description: tuxbox tuxtxt for 32bit framebuffer
+ tuxbox tuxtxt for enigma2
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LGPL-2.1-only
+Architecture: xcyber
+OE: tuxtxt-enigma2
+Homepage: https://www.world-of-satellite.com
+Depends: libc6 (>= 2.44+git0+34106fee69), libtuxtxt0 (>= 2.0+git93+62793290+6279329f89)
+Provides: tuxtxt-enigma2
+Source: tuxtxt-enigma2.bb
+Filename: libtuxtxt32bpp0_2.0+git93+62793290+6279329f89-r0_xcyber.ipk
+Size: 97348
+MD5Sum: 3f4115604b0c3c240f3b50aa0eb3d513
+SHA256sum: af0225f002a6e431a95f1b974d64430fcc37eff42224d03d0984610e82e0fd71
+
+Package: minilocale
+Version: 2.44-r0
+Description: Size reduced but fully functional locale support
+ Size reduced but fully functional locale support.
+Section: base
+Priority: required
+Maintainer: OE-Alliance
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: minilocale
+Homepage: https://www.world-of-satellite.com
+Provides: glibc-binary-localedata-ar-ae, glibc-binary-localedata-ar-bh, glibc-binary-localedata-ar-dj, glibc-binary-localedata-ar-dz, glibc-binary-localedata-ar-eg, glibc-binary-localedata-ar-eh, glibc-binary-localedata-ar-er, glibc-binary-localedata-ar-il, glibc-binary-localedata-ar-iq, glibc-binary-localedata-ar-jo, glibc-binary-localedata-ar-km, glibc-binary-localedata-ar-kw, glibc-binary-localedata-ar-lb, glibc-binary-localedata-ar-ly, glibc-binary-localedata-ar-ma, glibc-binary-localedata-ar-mr, glibc-binary-localedata-ar-om, glibc-binary-localedata-ar-ps, glibc-binary-localedata-ar-qa, glibc-binary-localedata-ar-sa, glibc-binary-localedata-ar-sd, glibc-binary-localedata-ar-so, glibc-binary-localedata-ar-ss, glibc-binary-localedata-ar-sy, glibc-binary-localedata-ar-td, glibc-binary-localedata-ar-tn, glibc-binary-localedata-ar-ye, glibc-binary-localedata-bg-bg, glibc-binary-localedata-ca-ad, glibc-binary-localedata-ca-es, glibc-binary-localedata-ca-fr, glibc-binary-localedata-ca-it, glibc-binary-localedata-cs-cz, glibc-binary-localedata-da-dk, glibc-binary-localedata-de-at, glibc-binary-localedata-de-be, glibc-binary-localedata-de-ch, glibc-binary-localedata-de-de, glibc-binary-localedata-de-it, glibc-binary-localedata-de-li, glibc-binary-localedata-de-lu, glibc-binary-localedata-el-cy, glibc-binary-localedata-el-gr, glibc-binary-localedata-en-ag, glibc-binary-localedata-en-au, glibc-binary-localedata-en-bw, glibc-binary-localedata-en-bz, glibc-binary-localedata-en-ca, glibc-binary-localedata-en-dk, glibc-binary-localedata-en-gb, glibc-binary-localedata-en-hk, glibc-binary-localedata-en-ie, glibc-binary-localedata-en-il, glibc-binary-localedata-en-in, glibc-binary-localedata-en-jm, glibc-binary-localedata-en-kh, glibc-binary-localedata-en-ng, glibc-binary-localedata-en-nz, glibc-binary-localedata-en-ph, glibc-binary-localedata-en-sc, glibc-binary-localedata-en-sg, glibc-binary-localedata-en-tt, glibc-binary-localedata-en-us, glibc-binary-localedata-en-za, glibc-binary-localedata-en-zm, glibc-binary-localedata-en-zw, glibc-binary-localedata-es-ar, glibc-binary-localedata-es-bo, glibc-binary-localedata-es-cl, glibc-binary-localedata-es-co, glibc-binary-localedata-es-cr, glibc-binary-localedata-es-cu, glibc-binary-localedata-es-do, glibc-binary-localedata-es-ec, glibc-binary-localedata-es-es, glibc-binary-localedata-es-gt, glibc-binary-localedata-es-hn, glibc-binary-localedata-es-mx, glibc-binary-localedata-es-ni, glibc-binary-localedata-es-pa, glibc-binary-localedata-es-pe, glibc-binary-localedata-es-pr, glibc-binary-localedata-es-py, glibc-binary-localedata-es-sv, glibc-binary-localedata-es-us, glibc-binary-localedata-es-uy, glibc-binary-localedata-es-ve, glibc-binary-localedata-et-ee, glibc-binary-localedata-fa-ir, glibc-binary-localedata-fi-fi, glibc-binary-localedata-fr-ag, glibc-binary-localedata-fr-ai, glibc-binary-localedata-fr-bb, glibc-binary-localedata-fr-be, glibc-binary-localedata-fr-bs, glibc-binary-localedata-fr-ca, glibc-binary-localedata-fr-cg, glibc-binary-localedata-fr-ch, glibc-binary-localedata-fr-ci, glibc-binary-localedata-fr-cm, glibc-binary-localedata-fr-cu, glibc-binary-localedata-fr-dm, glibc-binary-localedata-fr-do, glibc-binary-localedata-fr-fr, glibc-binary-localedata-fr-gd, glibc-binary-localedata-fr-gy, glibc-binary-localedata-fr-ht, glibc-binary-localedata-fr-jm, glibc-binary-localedata-fr-kn, glibc-binary-localedata-fr-lc, glibc-binary-localedata-fr-lu, glibc-binary-localedata-fr-ma, glibc-binary-localedata-fr-mc, glibc-binary-localedata-fr-ml, glibc-binary-localedata-fr-mq, glibc-binary-localedata-fr-pr, glibc-binary-localedata-fr-sn, glibc-binary-localedata-fr-sr, glibc-binary-localedata-fr-sx, glibc-binary-localedata-fr-tt, glibc-binary-localedata-fr-vc, glibc-binary-localedata-fr-vi, glibc-binary-localedata-fy-de, glibc-binary-localedata-fy-nl, glibc-binary-localedata-he-il, glibc-binary-localedata-hr-hr, glibc-binary-localedata-hu-hu, glibc-binary-localedata-id-id, glibc-binary-localedata-is-is, glibc-binary-localedata-it-ch, glibc-binary-localedata-it-it, glibc-binary-localedata-ku-ku, glibc-binary-localedata-lt-lt, glibc-binary-localedata-lv-lv, glibc-binary-localedata-nb-no, glibc-binary-localedata-nl-aw, glibc-binary-localedata-nl-be, glibc-binary-localedata-nl-nl, glibc-binary-localedata-nn-no, glibc-binary-localedata-pl-pl, glibc-binary-localedata-pt-br, glibc-binary-localedata-pt-pt, glibc-binary-localedata-ro-ro, glibc-binary-localedata-ru-ru, glibc-binary-localedata-ru-ua, glibc-binary-localedata-sk-sk, glibc-binary-localedata-sl-si, glibc-binary-localedata-sq-al, glibc-binary-localedata-sq-kv, glibc-binary-localedata-sq-mk, glibc-binary-localedata-sr-me, glibc-binary-localedata-sr-rs, glibc-binary-localedata-sv-fi, glibc-binary-localedata-sv-se, glibc-binary-localedata-ta-in, glibc-binary-localedata-ta-lk, glibc-binary-localedata-th-th, glibc-binary-localedata-tr-cy, glibc-binary-localedata-tr-tr, glibc-binary-localedata-uk-ua, glibc-binary-localedata-vi-vn, glibc-binary-localedata-zh-cn, glibc-binary-localedata-zh-hk, locale-base-ar-ae, locale-base-ar-bh, locale-base-ar-dj, locale-base-ar-dz, locale-base-ar-eg, locale-base-ar-eh, locale-base-ar-er, locale-base-ar-il, locale-base-ar-iq, locale-base-ar-jo, locale-base-ar-km, locale-base-ar-kw, locale-base-ar-lb, locale-base-ar-ly, locale-base-ar-ma, locale-base-ar-mr, locale-base-ar-om, locale-base-ar-ps, locale-base-ar-qa, locale-base-ar-sa, locale-base-ar-sd, locale-base-ar-so, locale-base-ar-ss, locale-base-ar-sy, locale-base-ar-td, locale-base-ar-tn, locale-base-ar-ye, locale-base-bg-bg, locale-base-ca-ad, locale-base-ca-es, locale-base-ca-fr, locale-base-ca-it, locale-base-cs-cz, locale-base-da-dk, locale-base-de-at, locale-base-de-be, locale-base-de-ch, locale-base-de-de, locale-base-de-it, locale-base-de-li, locale-base-de-lu, locale-base-el-cy, locale-base-el-gr, locale-base-en-ag, locale-base-en-au, locale-base-en-bw, locale-base-en-bz, locale-base-en-ca, locale-base-en-dk, locale-base-en-gb, locale-base-en-hk, locale-base-en-ie, locale-base-en-il, locale-base-en-in, locale-base-en-jm, locale-base-en-kh, locale-base-en-ng, locale-base-en-nz, locale-base-en-ph, locale-base-en-sc, locale-base-en-sg, locale-base-en-tt, locale-base-en-us, locale-base-en-za, locale-base-en-zm, locale-base-en-zw, locale-base-es-ar, locale-base-es-bo, locale-base-es-cl, locale-base-es-co, locale-base-es-cr, locale-base-es-cu, locale-base-es-do, locale-base-es-ec, locale-base-es-es, locale-base-es-gt, locale-base-es-hn, locale-base-es-mx, locale-base-es-ni, locale-base-es-pa, locale-base-es-pe, locale-base-es-pr, locale-base-es-py, locale-base-es-sv, locale-base-es-us, locale-base-es-uy, locale-base-es-ve, locale-base-et-ee, locale-base-fa-ir, locale-base-fi-fi, locale-base-fr-ag, locale-base-fr-ai, locale-base-fr-bb, locale-base-fr-be, locale-base-fr-bs, locale-base-fr-ca, locale-base-fr-cg, locale-base-fr-ch, locale-base-fr-ci, locale-base-fr-cm, locale-base-fr-cu, locale-base-fr-dm, locale-base-fr-do, locale-base-fr-fr, locale-base-fr-gd, locale-base-fr-gy, locale-base-fr-ht, locale-base-fr-jm, locale-base-fr-kn, locale-base-fr-lc, locale-base-fr-lu, locale-base-fr-ma, locale-base-fr-mc, locale-base-fr-ml, locale-base-fr-mq, locale-base-fr-pr, locale-base-fr-sn, locale-base-fr-sr, locale-base-fr-sx, locale-base-fr-tt, locale-base-fr-vc, locale-base-fr-vi, locale-base-fy-de, locale-base-fy-nl, locale-base-he-il, locale-base-hr-hr, locale-base-hu-hu, locale-base-id-id, locale-base-is-is, locale-base-it-ch, locale-base-it-it, locale-base-ku-ku, locale-base-lt-lt, locale-base-lv-lv, locale-base-nb-no, locale-base-nl-aw, locale-base-nl-be, locale-base-nl-nl, locale-base-nn-no, locale-base-pl-pl, locale-base-pt-br, locale-base-pt-pt, locale-base-ro-ro, locale-base-ru-ru, locale-base-ru-ua, locale-base-sk-sk, locale-base-sl-si, locale-base-sq-al, locale-base-sq-kv, locale-base-sq-mk, locale-base-sr-me, locale-base-sr-rs, locale-base-sv-fi, locale-base-sv-se, locale-base-ta-in, locale-base-ta-lk, locale-base-th-th, locale-base-tr-cy, locale-base-tr-tr, locale-base-uk-ua, locale-base-vi-vn, locale-base-zh-cn, locale-base-zh-hk, virtual-locale-ar, virtual-locale-ar-ae, virtual-locale-ar-bh, virtual-locale-ar-dj, virtual-locale-ar-dz, virtual-locale-ar-eg, virtual-locale-ar-eh, virtual-locale-ar-er, virtual-locale-ar-il, virtual-locale-ar-iq, virtual-locale-ar-jo, virtual-locale-ar-km, virtual-locale-ar-kw, virtual-locale-ar-lb, virtual-locale-ar-ly, virtual-locale-ar-ma, virtual-locale-ar-mr, virtual-locale-ar-om, virtual-locale-ar-ps, virtual-locale-ar-qa, virtual-locale-ar-sa, virtual-locale-ar-sd, virtual-locale-ar-so, virtual-locale-ar-ss, virtual-locale-ar-sy, virtual-locale-ar-td, virtual-locale-ar-tn, virtual-locale-ar-ye, virtual-locale-bg, virtual-locale-bg-bg, virtual-locale-ca, virtual-locale-ca-ad, virtual-locale-ca-es, virtual-locale-ca-fr, virtual-locale-ca-it, virtual-locale-cs, virtual-locale-cs-cz, virtual-locale-da, virtual-locale-da-dk, virtual-locale-de, virtual-locale-de-at, virtual-locale-de-be, virtual-locale-de-ch, virtual-locale-de-de, virtual-locale-de-it, virtual-locale-de-li, virtual-locale-de-lu, virtual-locale-el, virtual-locale-el-cy, virtual-locale-el-gr, virtual-locale-en, virtual-locale-en-ag, virtual-locale-en-au, virtual-locale-en-bw, virtual-locale-en-bz, virtual-locale-en-ca, virtual-locale-en-dk, virtual-locale-en-gb, virtual-locale-en-hk, virtual-locale-en-ie, virtual-locale-en-il, virtual-locale-en-in, virtual-locale-en-jm, virtual-locale-en-kh, virtual-locale-en-ng, virtual-locale-en-nz, virtual-locale-en-ph, virtual-locale-en-sc, virtual-locale-en-sg, virtual-locale-en-tt, virtual-locale-en-us, virtual-locale-en-za, virtual-locale-en-zm, virtual-locale-en-zw, virtual-locale-es, virtual-locale-es-ar, virtual-locale-es-bo, virtual-locale-es-cl, virtual-locale-es-co, virtual-locale-es-cr, virtual-locale-es-cu, virtual-locale-es-do, virtual-locale-es-ec, virtual-locale-es-es, virtual-locale-es-gt, virtual-locale-es-hn, virtual-locale-es-mx, virtual-locale-es-ni, virtual-locale-es-pa, virtual-locale-es-pe, virtual-locale-es-pr, virtual-locale-es-py, virtual-locale-es-sv, virtual-locale-es-us, virtual-locale-es-uy, virtual-locale-es-ve, virtual-locale-et, virtual-locale-et-ee, virtual-locale-fa, virtual-locale-fa-ir, virtual-locale-fi, virtual-locale-fi-fi, virtual-locale-fr, virtual-locale-fr-ag, virtual-locale-fr-ai, virtual-locale-fr-bb, virtual-locale-fr-be, virtual-locale-fr-bs, virtual-locale-fr-ca, virtual-locale-fr-cg, virtual-locale-fr-ch, virtual-locale-fr-ci, virtual-locale-fr-cm, virtual-locale-fr-cu, virtual-locale-fr-dm, virtual-locale-fr-do, virtual-locale-fr-fr, virtual-locale-fr-gd, virtual-locale-fr-gy, virtual-locale-fr-ht, virtual-locale-fr-jm, virtual-locale-fr-kn, virtual-locale-fr-lc, virtual-locale-fr-lu, virtual-locale-fr-ma, virtual-locale-fr-mc, virtual-locale-fr-ml, virtual-locale-fr-mq, virtual-locale-fr-pr, virtual-locale-fr-sn, virtual-locale-fr-sr, virtual-locale-fr-sx, virtual-locale-fr-tt, virtual-locale-fr-vc, virtual-locale-fr-vi, virtual-locale-fy, virtual-locale-fy-de, virtual-locale-fy-nl, virtual-locale-he, virtual-locale-he-il, virtual-locale-hr, virtual-locale-hr-hr, virtual-locale-hu, virtual-locale-hu-hu, virtual-locale-id, virtual-locale-id-id, virtual-locale-is, virtual-locale-is-is, virtual-locale-it, virtual-locale-it-ch, virtual-locale-it-it, virtual-locale-ku, virtual-locale-ku-ku, virtual-locale-lt, virtual-locale-lt-lt, virtual-locale-lv, virtual-locale-lv-lv, virtual-locale-nb, virtual-locale-nb-no, virtual-locale-nl, virtual-locale-nl-aw, virtual-locale-nl-be, virtual-locale-nl-nl, virtual-locale-nn, virtual-locale-nn-no, virtual-locale-pl, virtual-locale-pl-pl, virtual-locale-pt, virtual-locale-pt-br, virtual-locale-pt-pt, virtual-locale-ro, virtual-locale-ro-ro, virtual-locale-ru, virtual-locale-ru-ru, virtual-locale-ru-ua, virtual-locale-sk, virtual-locale-sk-sk, virtual-locale-sl, virtual-locale-sl-si, virtual-locale-sq, virtual-locale-sq-al, virtual-locale-sq-kv, virtual-locale-sq-mk, virtual-locale-sr, virtual-locale-sr-me, virtual-locale-sr-rs, virtual-locale-sv, virtual-locale-sv-fi, virtual-locale-sv-se, virtual-locale-ta, virtual-locale-ta-in, virtual-locale-ta-lk, virtual-locale-th, virtual-locale-th-th, virtual-locale-tr, virtual-locale-tr-cy, virtual-locale-tr-tr, virtual-locale-uk, virtual-locale-uk-ua, virtual-locale-vi, virtual-locale-vi-vn, virtual-locale-zh, virtual-locale-zh-cn, virtual-locale-zh-hk
+Replaces: glibc-binary-localedata-ar-ae, glibc-binary-localedata-ar-bh, glibc-binary-localedata-ar-dj, glibc-binary-localedata-ar-dz, glibc-binary-localedata-ar-eg, glibc-binary-localedata-ar-eh, glibc-binary-localedata-ar-er, glibc-binary-localedata-ar-il, glibc-binary-localedata-ar-iq, glibc-binary-localedata-ar-jo, glibc-binary-localedata-ar-km, glibc-binary-localedata-ar-kw, glibc-binary-localedata-ar-lb, glibc-binary-localedata-ar-ly, glibc-binary-localedata-ar-ma, glibc-binary-localedata-ar-mr, glibc-binary-localedata-ar-om, glibc-binary-localedata-ar-ps, glibc-binary-localedata-ar-qa, glibc-binary-localedata-ar-sa, glibc-binary-localedata-ar-sd, glibc-binary-localedata-ar-so, glibc-binary-localedata-ar-ss, glibc-binary-localedata-ar-sy, glibc-binary-localedata-ar-td, glibc-binary-localedata-ar-tn, glibc-binary-localedata-ar-ye, glibc-binary-localedata-bg-bg, glibc-binary-localedata-ca-ad, glibc-binary-localedata-ca-es, glibc-binary-localedata-ca-fr, glibc-binary-localedata-ca-it, glibc-binary-localedata-cs-cz, glibc-binary-localedata-da-dk, glibc-binary-localedata-de-at, glibc-binary-localedata-de-be, glibc-binary-localedata-de-ch, glibc-binary-localedata-de-de, glibc-binary-localedata-de-it, glibc-binary-localedata-de-li, glibc-binary-localedata-de-lu, glibc-binary-localedata-el-cy, glibc-binary-localedata-el-gr, glibc-binary-localedata-en-ag, glibc-binary-localedata-en-au, glibc-binary-localedata-en-bw, glibc-binary-localedata-en-bz, glibc-binary-localedata-en-ca, glibc-binary-localedata-en-dk, glibc-binary-localedata-en-gb, glibc-binary-localedata-en-hk, glibc-binary-localedata-en-ie, glibc-binary-localedata-en-il, glibc-binary-localedata-en-in, glibc-binary-localedata-en-jm, glibc-binary-localedata-en-kh, glibc-binary-localedata-en-ng, glibc-binary-localedata-en-nz, glibc-binary-localedata-en-ph, glibc-binary-localedata-en-sc, glibc-binary-localedata-en-sg, glibc-binary-localedata-en-tt, glibc-binary-localedata-en-us, glibc-binary-localedata-en-za, glibc-binary-localedata-en-zm, glibc-binary-localedata-en-zw, glibc-binary-localedata-es-ar, glibc-binary-localedata-es-bo, glibc-binary-localedata-es-cl, glibc-binary-localedata-es-co, glibc-binary-localedata-es-cr, glibc-binary-localedata-es-cu, glibc-binary-localedata-es-do, glibc-binary-localedata-es-ec, glibc-binary-localedata-es-es, glibc-binary-localedata-es-gt, glibc-binary-localedata-es-hn, glibc-binary-localedata-es-mx, glibc-binary-localedata-es-ni, glibc-binary-localedata-es-pa, glibc-binary-localedata-es-pe, glibc-binary-localedata-es-pr, glibc-binary-localedata-es-py, glibc-binary-localedata-es-sv, glibc-binary-localedata-es-us, glibc-binary-localedata-es-uy, glibc-binary-localedata-es-ve, glibc-binary-localedata-et-ee, glibc-binary-localedata-fa-ir, glibc-binary-localedata-fi-fi, glibc-binary-localedata-fr-ag, glibc-binary-localedata-fr-ai, glibc-binary-localedata-fr-bb, glibc-binary-localedata-fr-be, glibc-binary-localedata-fr-bs, glibc-binary-localedata-fr-ca, glibc-binary-localedata-fr-cg, glibc-binary-localedata-fr-ch, glibc-binary-localedata-fr-ci, glibc-binary-localedata-fr-cm, glibc-binary-localedata-fr-cu, glibc-binary-localedata-fr-dm, glibc-binary-localedata-fr-do, glibc-binary-localedata-fr-fr, glibc-binary-localedata-fr-gd, glibc-binary-localedata-fr-gy, glibc-binary-localedata-fr-ht, glibc-binary-localedata-fr-jm, glibc-binary-localedata-fr-kn, glibc-binary-localedata-fr-lc, glibc-binary-localedata-fr-lu, glibc-binary-localedata-fr-ma, glibc-binary-localedata-fr-mc, glibc-binary-localedata-fr-ml, glibc-binary-localedata-fr-mq, glibc-binary-localedata-fr-pr, glibc-binary-localedata-fr-sn, glibc-binary-localedata-fr-sr, glibc-binary-localedata-fr-sx, glibc-binary-localedata-fr-tt, glibc-binary-localedata-fr-vc, glibc-binary-localedata-fr-vi, glibc-binary-localedata-fy-de, glibc-binary-localedata-fy-nl, glibc-binary-localedata-he-il, glibc-binary-localedata-hr-hr, glibc-binary-localedata-hu-hu, glibc-binary-localedata-id-id, glibc-binary-localedata-is-is, glibc-binary-localedata-it-ch, glibc-binary-localedata-it-it, glibc-binary-localedata-ku-ku, glibc-binary-localedata-lt-lt, glibc-binary-localedata-lv-lv, glibc-binary-localedata-nb-no, glibc-binary-localedata-nl-aw, glibc-binary-localedata-nl-be, glibc-binary-localedata-nl-nl, glibc-binary-localedata-nn-no, glibc-binary-localedata-pl-pl, glibc-binary-localedata-pt-br, glibc-binary-localedata-pt-pt, glibc-binary-localedata-ro-ro, glibc-binary-localedata-ru-ru, glibc-binary-localedata-ru-ua, glibc-binary-localedata-sk-sk, glibc-binary-localedata-sl-si, glibc-binary-localedata-sq-al, glibc-binary-localedata-sq-kv, glibc-binary-localedata-sq-mk, glibc-binary-localedata-sr-me, glibc-binary-localedata-sr-rs, glibc-binary-localedata-sv-fi, glibc-binary-localedata-sv-se, glibc-binary-localedata-ta-in, glibc-binary-localedata-ta-lk, glibc-binary-localedata-th-th, glibc-binary-localedata-tr-cy, glibc-binary-localedata-tr-tr, glibc-binary-localedata-uk-ua, glibc-binary-localedata-vi-vn, glibc-binary-localedata-zh-cn, glibc-binary-localedata-zh-hk
+Conflicts: glibc-binary-localedata-ar-ae, glibc-binary-localedata-ar-bh, glibc-binary-localedata-ar-dj, glibc-binary-localedata-ar-dz, glibc-binary-localedata-ar-eg, glibc-binary-localedata-ar-eh, glibc-binary-localedata-ar-er, glibc-binary-localedata-ar-il, glibc-binary-localedata-ar-iq, glibc-binary-localedata-ar-jo, glibc-binary-localedata-ar-km, glibc-binary-localedata-ar-kw, glibc-binary-localedata-ar-lb, glibc-binary-localedata-ar-ly, glibc-binary-localedata-ar-ma, glibc-binary-localedata-ar-mr, glibc-binary-localedata-ar-om, glibc-binary-localedata-ar-ps, glibc-binary-localedata-ar-qa, glibc-binary-localedata-ar-sa, glibc-binary-localedata-ar-sd, glibc-binary-localedata-ar-so, glibc-binary-localedata-ar-ss, glibc-binary-localedata-ar-sy, glibc-binary-localedata-ar-td, glibc-binary-localedata-ar-tn, glibc-binary-localedata-ar-ye, glibc-binary-localedata-bg-bg, glibc-binary-localedata-ca-ad, glibc-binary-localedata-ca-es, glibc-binary-localedata-ca-fr, glibc-binary-localedata-ca-it, glibc-binary-localedata-cs-cz, glibc-binary-localedata-da-dk, glibc-binary-localedata-de-at, glibc-binary-localedata-de-be, glibc-binary-localedata-de-ch, glibc-binary-localedata-de-de, glibc-binary-localedata-de-it, glibc-binary-localedata-de-li, glibc-binary-localedata-de-lu, glibc-binary-localedata-el-cy, glibc-binary-localedata-el-gr, glibc-binary-localedata-en-ag, glibc-binary-localedata-en-au, glibc-binary-localedata-en-bw, glibc-binary-localedata-en-bz, glibc-binary-localedata-en-ca, glibc-binary-localedata-en-dk, glibc-binary-localedata-en-gb, glibc-binary-localedata-en-hk, glibc-binary-localedata-en-ie, glibc-binary-localedata-en-il, glibc-binary-localedata-en-in, glibc-binary-localedata-en-jm, glibc-binary-localedata-en-kh, glibc-binary-localedata-en-ng, glibc-binary-localedata-en-nz, glibc-binary-localedata-en-ph, glibc-binary-localedata-en-sc, glibc-binary-localedata-en-sg, glibc-binary-localedata-en-tt, glibc-binary-localedata-en-us, glibc-binary-localedata-en-za, glibc-binary-localedata-en-zm, glibc-binary-localedata-en-zw, glibc-binary-localedata-es-ar, glibc-binary-localedata-es-bo, glibc-binary-localedata-es-cl, glibc-binary-localedata-es-co, glibc-binary-localedata-es-cr, glibc-binary-localedata-es-cu, glibc-binary-localedata-es-do, glibc-binary-localedata-es-ec, glibc-binary-localedata-es-es, glibc-binary-localedata-es-gt, glibc-binary-localedata-es-hn, glibc-binary-localedata-es-mx, glibc-binary-localedata-es-ni, glibc-binary-localedata-es-pa, glibc-binary-localedata-es-pe, glibc-binary-localedata-es-pr, glibc-binary-localedata-es-py, glibc-binary-localedata-es-sv, glibc-binary-localedata-es-us, glibc-binary-localedata-es-uy, glibc-binary-localedata-es-ve, glibc-binary-localedata-et-ee, glibc-binary-localedata-fa-ir, glibc-binary-localedata-fi-fi, glibc-binary-localedata-fr-ag, glibc-binary-localedata-fr-ai, glibc-binary-localedata-fr-bb, glibc-binary-localedata-fr-be, glibc-binary-localedata-fr-bs, glibc-binary-localedata-fr-ca, glibc-binary-localedata-fr-cg, glibc-binary-localedata-fr-ch, glibc-binary-localedata-fr-ci, glibc-binary-localedata-fr-cm, glibc-binary-localedata-fr-cu, glibc-binary-localedata-fr-dm, glibc-binary-localedata-fr-do, glibc-binary-localedata-fr-fr, glibc-binary-localedata-fr-gd, glibc-binary-localedata-fr-gy, glibc-binary-localedata-fr-ht, glibc-binary-localedata-fr-jm, glibc-binary-localedata-fr-kn, glibc-binary-localedata-fr-lc, glibc-binary-localedata-fr-lu, glibc-binary-localedata-fr-ma, glibc-binary-localedata-fr-mc, glibc-binary-localedata-fr-ml, glibc-binary-localedata-fr-mq, glibc-binary-localedata-fr-pr, glibc-binary-localedata-fr-sn, glibc-binary-localedata-fr-sr, glibc-binary-localedata-fr-sx, glibc-binary-localedata-fr-tt, glibc-binary-localedata-fr-vc, glibc-binary-localedata-fr-vi, glibc-binary-localedata-fy-de, glibc-binary-localedata-fy-nl, glibc-binary-localedata-he-il, glibc-binary-localedata-hr-hr, glibc-binary-localedata-hu-hu, glibc-binary-localedata-id-id, glibc-binary-localedata-is-is, glibc-binary-localedata-it-ch, glibc-binary-localedata-it-it, glibc-binary-localedata-ku-ku, glibc-binary-localedata-lt-lt, glibc-binary-localedata-lv-lv, glibc-binary-localedata-nb-no, glibc-binary-localedata-nl-aw, glibc-binary-localedata-nl-be, glibc-binary-localedata-nl-nl, glibc-binary-localedata-nn-no, glibc-binary-localedata-pl-pl, glibc-binary-localedata-pt-br, glibc-binary-localedata-pt-pt, glibc-binary-localedata-ro-ro, glibc-binary-localedata-ru-ru, glibc-binary-localedata-ru-ua, glibc-binary-localedata-sk-sk, glibc-binary-localedata-sl-si, glibc-binary-localedata-sq-al, glibc-binary-localedata-sq-kv, glibc-binary-localedata-sq-mk, glibc-binary-localedata-sr-me, glibc-binary-localedata-sr-rs, glibc-binary-localedata-sv-fi, glibc-binary-localedata-sv-se, glibc-binary-localedata-ta-in, glibc-binary-localedata-ta-lk, glibc-binary-localedata-th-th, glibc-binary-localedata-tr-cy, glibc-binary-localedata-tr-tr, glibc-binary-localedata-uk-ua, glibc-binary-localedata-vi-vn, glibc-binary-localedata-zh-cn, glibc-binary-localedata-zh-hk
+Source: minilocale.bb
+Filename: minilocale_2.44-r0_xcyber.ipk
+Size: 818128
+MD5Sum: 0d9d4bee884865c2bf7da1d8ef556c7b
+SHA256sum: 875daab81cbb80e81fa89390305df57c239453b906651a7fc0b9d0c1c847032d
+
+Package: network-usb-drivers-meta
+Version: 1.0-r4
+Description: meta file for USB Network drivers
+ meta file for USB Network drivers.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: network-usb-drivers-meta
+Homepage: https://www.world-of-satellite.com
+Source: network-usb-drivers-meta.bb
+Filename: network-usb-drivers-meta_1.0-r4_xcyber.ipk
+Size: 528
+MD5Sum: 978c79deae07cd910c731239b4bfaf6f
+SHA256sum: a744f33802ac1ef80132335493b396440292757b31850e1a0ab35a512347551a
+
+Package: oe-alliance-branding
+Version: 6.9+git1173+298b3f20+298b3f2ab2-008-xcyber
+Description: oe-alliance-branding version 6.9+git-008-xcyber
+ OE-A Branding Lib for OE-A 2.0
+Section: base
+Priority: optional
+Maintainer: oe-alliance team
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: oe-alliance-branding
+Homepage: https://www.world-of-satellite.com
+Depends: libc6 (>= 2.44+git0+34106fee69)
+Source: oe-alliance-branding.bb
+Filename: oe-alliance-branding_6.9+git1173+298b3f20+298b3f2ab2-008-xcyber_xcyber.ipk
+Size: 103892
+MD5Sum: f56c2378eed9e6dbb256359e69d12232
+SHA256sum: 448ee449e78dbbc41d2aff37cd5f642dcd0366ddd47f5fa0a1675b3d37387e7d
+
+Package: oe-alliance-feeds-configs
+Version: 1.0-r7.xc1
+Architecture: xcyber
+Maintainer: XC OpenViX
+Section: base
+Priority: optional
+Depends: enigma2-plugin-systemplugins-videoenhancement (>= 6.9+git31693+755a1d30+755a1d378f-r1.xc1.xcve1), enigma2-plugin-systemplugins-xcvideosetup
+Description: XC OpenViX private distribution package feeds
+Replaces: distro-feed-configs
+Conflicts: distro-feed-configs
+Filename: oe-alliance-feeds-configs_1.0-r7.xc1_xcyber.ipk
+Size: 1180
+MD5Sum: cec7b2da00634da2ec56b61fba10c361
+SHA256sum: 4d4c7491e00af12e9f661e1c9466b7d33468c5ec97a72680b368de34ff60067a
+
+Package: oe-alliance-remote
+Version: 6.9+git146+5f644b40+5f644b4b34-r3-xcyber
+Description: oe-alliance-remote version 6.9+git-r3-xcyber
+ OE-Alliance remote control and box image files for Enimga2 and OpenWebIF.
+Section: base
+Priority: optional
+Maintainer: OE-Alliance
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: oe-alliance-remote
+Homepage: https://www.world-of-satellite.com
+Source: oe-alliance-remote.bb
+Filename: oe-alliance-remote_6.9+git146+5f644b40+5f644b4b34-r3-xcyber_xcyber.ipk
+Size: 216476
+MD5Sum: 462cdee2bc46b63ab506015782d67a22
+SHA256sum: 2cdd35dc914dfe9761ffb162a4b33a83818cd681d5d080de8133808aec7cd9f2
+
+Package: openvix-bootlogo
+Version: 6.9-r22
+Description: OpenViX Bootlogo
+ OpenViX Bootlogo.
+Section: base
+Priority: required
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: openvix-bootlogo
+Homepage: https://www.world-of-satellite.com
+Depends: showiframe
+Recommends: update-rc.d
+Source: openvix-bootlogo.bb
+Filename: openvix-bootlogo_6.9-r22_xcyber.ipk
+Size: 524970
+MD5Sum: 9ae081719ba47b9477d395e0bda6e329
+SHA256sum: 137685cdcd4a5694ee4b0ffc09a4004af2656fb510b51e050cec434eafc989d8
+
+Package: openvix-version-info
+Version: 6.9-008-009
+Description: OpenViX Version Info
+ OpenViX Version Info.
+Section: base
+Priority: required
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: openvix-version-info
+Homepage: https://www.world-of-satellite.com
+Source: openvix-version-info.bb
+Filename: openvix-version-info_6.9-008-009_xcyber.ipk
+Size: 756
+MD5Sum: 2387d42bf921b1744fab05ca84a2eb05
+SHA256sum: 8a9e2bd9bee28578a63afa8994df63381dc53bfc78ad79c3d5058055670d91f9
+
+Package: opkg-arch-config
+Version: 1.0-r0
+Description: Architecture-dependent configuration for opkg
+ Architecture-dependent configuration for opkg.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: opkg-arch-config
+Homepage: https://git.yoctoproject.org/opkg/
+Provides: opkg-config-base
+Replaces: opkg-config-base
+Conflicts: opkg-config-base
+Source: opkg-arch-config_1.0.bb
+Filename: opkg-arch-config_1.0-r0_xcyber.ipk
+Size: 774
+MD5Sum: dc50e8fb8280aa47a2f4f12e5a92804c
+SHA256sum: 5d6f7ed4e9d9775ab3cfdcc1cd454f53d3d1c338607dd6025f939c8915a08245
+
+Package: packagegroup-base
+Version: 1.0-r0
+Description: Merge machine and distro options to create a basic machine task/package
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: coreutils-truefalse, fake-hwclock, module-init-tools, packagegroup-base-alsa, packagegroup-base-bluetooth, packagegroup-base-ext2, packagegroup-base-ipv6, packagegroup-base-usbhost, packagegroup-base-vfat, packagegroup-base-wifi, packagegroup-base-zeroconf, packagegroup-distro-base, packagegroup-machine-base, stb-hwclock
+Recommends: kernel-module-input, kernel-module-nls-utf8, kernel-module-rtc-dev, kernel-module-rtc-proc, kernel-module-rtc-sysfs, kernel-module-uinput, kernel-module-unix
+Source: packagegroup-base.bb
+Filename: packagegroup-base_1.0-r0_xcyber.ipk
+Size: 696
+MD5Sum: 760cb9eec4514406c25c7398a98ea19c
+SHA256sum: 4b62f1a7a9b88bedc7539c8e301ecfa4fb0629b1d615c1223072f62152f2890e
+
+Package: packagegroup-base-alsa
+Version: 1.0-r0
+Description: ALSA sound support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: alsa-state, alsa-utils-alsactl, alsa-utils-amixer
+Recommends: kernel-module-snd-mixer-oss, kernel-module-snd-pcm-oss
+Source: packagegroup-base.bb
+Filename: packagegroup-base-alsa_1.0-r0_xcyber.ipk
+Size: 610
+MD5Sum: e757e1027999c2ce42f1844115f66514
+SHA256sum: bfa3ff9131b2bf3baa0102ff20031b059752364095af955906bfa8b9f6317d17
+
+Package: packagegroup-base-bluetooth
+Version: 1.0-r0
+Description: Bluetooth support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: bluez5
+Recommends: kernel-module-bluetooth, kernel-module-bnep, kernel-module-hci-uart, kernel-module-hci-usb, kernel-module-hci-vhci, kernel-module-hidp, kernel-module-l2cap, kernel-module-rfcomm, kernel-module-sco
+Source: packagegroup-base.bb
+Filename: packagegroup-base-bluetooth_1.0-r0_xcyber.ipk
+Size: 620
+MD5Sum: e4471ae0ecc60fa53378c8193a7141d1
+SHA256sum: a700ac67666ed8f84a52cf0c217b589386c7a3fbb5ceb60e242334283caa2075
+
+Package: packagegroup-base-ext2
+Version: 1.0-r0
+Description: ext2 filesystem support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: e2fsprogs-e2fsck, e2fsprogs-mke2fs
+Recommends: e2fsprogs, hdparm
+Source: packagegroup-base.bb
+Filename: packagegroup-base-ext2_1.0-r0_xcyber.ipk
+Size: 592
+MD5Sum: a73ddfb09b7eda8e0c2a2d26a8a77dbd
+SHA256sum: 652d3d15bcd805c0ab56daedc2289a9d8814354be3bad867743c5c228747bfad
+
+Package: packagegroup-base-ipv6
+Version: 1.0-r0
+Description: IPv6 support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Recommends: kernel-module-ipv6
+Source: packagegroup-base.bb
+Filename: packagegroup-base-ipv6_1.0-r0_xcyber.ipk
+Size: 564
+MD5Sum: a26ff1fbc731bc52a4d7c998448d1c92
+SHA256sum: f60a96b814a191c17e4d844cfb730bc0138d3aece29d66be5f72fedf0512fee3
+
+Package: packagegroup-base-usbhost
+Version: 1.0-r0
+Description: USB host support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: usbutils
+Recommends: kernel-module-ehci-hcd, kernel-module-mousedev, kernel-module-ohci-hcd, kernel-module-scsi-mod, kernel-module-sd-mod, kernel-module-uhci-hcd, kernel-module-usb-storage, kernel-module-usbcore, kernel-module-usbhid, kernel-module-usbmouse, kernel-module-usbnet, kernel-module-usbserial
+Source: packagegroup-base.bb
+Filename: packagegroup-base-usbhost_1.0-r0_xcyber.ipk
+Size: 640
+MD5Sum: c967bc2d30172b7e538f3fad511368f8
+SHA256sum: 983b2600c093b7d0c9da005955914896a0314c391daae9736fb895fe8ace88a2
+
+Package: packagegroup-base-vfat
+Version: 1.0-r0
+Description: FAT filesystem support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Recommends: dosfstools, kernel-module-msdos, kernel-module-nls-cp437, kernel-module-nls-iso8859-1, kernel-module-vfat
+Source: packagegroup-base.bb
+Filename: packagegroup-base-vfat_1.0-r0_xcyber.ipk
+Size: 608
+MD5Sum: 92b5498213ce8577c85c42b7cce12ae9
+SHA256sum: fd4c5ea479a10f0f437cc169373cf5e5a3ab481ba69132e7c11e5e202ae789f6
+
+Package: packagegroup-base-wifi
+Version: 1.0-r0
+Description: WiFi support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: iw, wireless-regdb-static, wpa-supplicant
+Recommends: kernel-module-aes, kernel-module-aes-generic, kernel-module-arc4, kernel-module-crypto_algapi, kernel-module-cryptomgr, kernel-module-ecb, kernel-module-ieee80211-crypt, kernel-module-ieee80211-crypt-ccmp, kernel-module-ieee80211-crypt-tkip, kernel-module-ieee80211-crypt-wep, kernel-module-michael-mic, kernel-module-zd1211rw
+Source: packagegroup-base.bb
+Filename: packagegroup-base-wifi_1.0-r0_xcyber.ipk
+Size: 672
+MD5Sum: da1c2a812a513a9ad3bad13b4a67fd85
+SHA256sum: b6bf970bf0907d95afcee37bb6462b85548b26c5ada663c5227a9e28619dcb1c
+
+Package: packagegroup-base-zeroconf
+Version: 1.0-r0
+Description: Zeroconf support
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: avahi-daemon, libnss-llmnr, libnss-mdns
+Source: packagegroup-base.bb
+Filename: packagegroup-base-zeroconf_1.0-r0_xcyber.ipk
+Size: 578
+MD5Sum: 93207a80f97d4ffbe7df9c879e4a123d
+SHA256sum: 1898a7e74679101ff4d76f521c8ba19c379a16355dc44dce9b16d8e613e86a69
+
+Package: packagegroup-core-boot
+Version: 1.0-r0
+Description: Minimal boot requirements
+ The minimal set of packages required to boot the system
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-core-boot
+Homepage: https://www.world-of-satellite.com
+Depends: base-files, base-passwd, busybox, eudev, initscripts, modutils-initscripts, netbase, sysvinit, update-alternatives-opkg
+Recommends: busybox-syslog, init-ifupdown
+Source: packagegroup-core-boot.bb
+Filename: packagegroup-core-boot_1.0-r0_xcyber.ipk
+Size: 638
+MD5Sum: 48545c2f048486d10261bfec713da037
+SHA256sum: 0e0defebeaf46322b4e21c4e548e73526c8314063f6f8b2a6e9f419554f4fef8
+
+Package: packagegroup-distro-base
+Version: 1.0-r0
+Description: openvix extras
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Source: packagegroup-base.bb
+Filename: packagegroup-distro-base_1.0-r0_xcyber.ipk
+Size: 546
+MD5Sum: ceaf917de2e3173b0226341e0e78779d
+SHA256sum: 93fdba7531128a214bd4a00cbba6141ab6b33c781601376dfe2874035e043422
+
+Package: packagegroup-machine-base
+Version: 1.0-r0
+Description: Extra packages required to fully support xcyber hardware
+ Merge machine and distro options to create a basic machine task/package.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-base
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2-plugin-extensions-addremote, kernel-module-amsmc, linux-firmware-rtl-nic, xc-boot-files, xc-dvb-frontends, xc-frontpanel, xc-hdd, xc-media-modules, xc-multiboot, xc-rc-keymap, xc-system, xc-wifi-rtl8822cs
+Recommends: bluez5, enigma2-plugin-extensions-btdevicesmanager, enigma2-plugin-extensions-quadpip, enigma2-plugin-systemplugins-serviceapp, gstreamer1.0-plugin-dvbmediasink, kernel-module-hci-uart, satipclient, xc-bt-keymap, xc-mali-fbdev, xc-mosaic, xc-player-video, xc-sat-firmware, xc-vtuner
+Source: packagegroup-base.bb
+Filename: packagegroup-machine-base_1.0-r0_xcyber.ipk
+Size: 820
+MD5Sum: aef6880d727f35311f6fcbcf319d6db1
+SHA256sum: ca6bc8781ff779030c938c0ea1f94c92ed6ad2dbf907e100150f7ebfc09dbda9
+
+Package: packagegroup-oea-distro-openvix
+Version: 1.0-r0
+Description: OE-Alliance Distro OpenViX - branding, skin, and distro-specific plugins
+ OE-Alliance Distro OpenViX - branding, skin, and distro-specific plugins.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-distro-openvix
+Homepage: https://www.world-of-satellite.com
+Depends: enigma-info, enigma2-skindefault, fstrim-cron-vix, mtd-utils, mtd-utils-ubifs, ntpd-sync, oe-alliance-picon-feed, ofgwrite, openvix-bootlogo, openvix-spinner, openvix-version-info, vsftpd
+Recommends: ca-certificates, enigma2-plugin-drivers-exfat, enigma2-plugin-drivers-ntfs-3g, enigma2-plugin-extensions-autotimer, enigma2-plugin-extensions-epgimport, enigma2-plugin-extensions-epgsearch, enigma2-plugin-extensions-imdb, enigma2-plugin-extensions-openwebif-themes, enigma2-plugin-extensions-openwebif-webtv, enigma2-plugin-skins-openvix-simple-ten-eighty, enigma2-plugin-systemplugins-opentvzapper, enigma2-plugin-systemplugins-skinconfig, enigma2-plugin-systemplugins-vix, enigma2-plugin-systemplugins-xmlupdate, rtmpdump, zip
+Replaces: enigma2-plugin-extensions-permanenttimeshift, enigma2-plugin-systemplugins-skinselector
+Conflicts: enigma2-plugin-extensions-permanenttimeshift, enigma2-plugin-systemplugins-skinselector
+Source: packagegroup-oea-distro-openvix.bb
+Filename: packagegroup-oea-distro-openvix_1.0-r0_xcyber.ipk
+Size: 856
+MD5Sum: 909970c2a1f61638b360c67033392eca
+SHA256sum: 316980db379b6150d9c9fdbce4b81b7ee89be3849eb79626972f0ab74e67dc4f
+
+Package: packagegroup-oea-enigma2-core
+Version: 1.0-r0
+Description: OE-Alliance Enigma2 Core - base enigma2 and essential plugins
+ OE-Alliance Enigma2 Core - base enigma2 and essential plugins.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-enigma2-core
+Homepage: https://www.world-of-satellite.com
+Depends: aio-grab, autofs, bzip2, edid-decode, enigma2, enigma2-locale-meta, enigma2-plugin-extensions-btdevicesmanager, enigma2-plugin-extensions-mediascanner, enigma2-plugin-extensions-openwebif, enigma2-plugin-extensions-pictureplayer, enigma2-plugin-systemplugins-autobouquetsmaker, enigma2-plugin-systemplugins-blindscan, enigma2-plugin-systemplugins-hotplug, enigma2-plugin-systemplugins-multitranscodingsetup, enigma2-plugin-systemplugins-networkbrowser, enigma2-plugin-systemplugins-positionersetup, enigma2-plugin-systemplugins-satfinder, network-usb-drivers-meta, nmap, oe-alliance-3rdparty-feed, oe-alliance-botfeed-configs, oe-alliance-branding, oe-alliance-feeds-configs, oe-alliance-remote, packagegroup-base, packagegroup-oea-wifi, pbzip2, rsync, tuxbox-common, tuxbox-links, wireless-tools
+Recommends: enigma2-locale-en, enigma2-plugin-systemplugins-amlfrq, enigma2-plugin-systemplugins-cablescan, enigma2-plugin-systemplugins-hdmicec, enigma2-plugin-systemplugins-networkwizard, enigma2-plugin-systemplugins-wirelesslan
+Source: packagegroup-oea-enigma2-core.bb
+Filename: packagegroup-oea-enigma2-core_1.0-r0_xcyber.ipk
+Size: 866
+MD5Sum: 6fd75ff57a1cd417f25666b0ff5fb6e1
+SHA256sum: cdef1c69f1a237155d9d7224b878c155fb04606e4546abd8736a75bb3483b583
+
+Package: packagegroup-oea-enigma2-plugins
+Version: 1.0-r0
+Description: OE-Alliance Enigma2 Plugins - extended plugins for the image
+ OE-Alliance Enigma2 Plugins - extended plugins for the image.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-enigma2-plugins
+Homepage: https://www.world-of-satellite.com
+Recommends: enigma2-plugin-drivers-exfat, enigma2-plugin-drivers-ntfs-3g, enigma2-plugin-drivers-usbserial, enigma2-plugin-extensions-autotimer, enigma2-plugin-extensions-epgsearch, enigma2-plugin-extensions-imdb, enigma2-plugin-extensions-mediaplayer, enigma2-plugin-extensions-openwebif-themes, enigma2-plugin-systemplugins-videoenhancement, enigma2-plugin-systemplugins-videotune
+Source: packagegroup-oea-enigma2-plugins.bb
+Filename: packagegroup-oea-enigma2-plugins_1.0-r0_xcyber.ipk
+Size: 656
+MD5Sum: bd448efedcd2e81591ed4f0e7266078a
+SHA256sum: d9af86c57497d92cb9074ddb6f06f0ccb235d8767e06cecc152be9ace8aa6a21
+
+Package: packagegroup-oea-gui
+Version: 1.0-r0
+Description: OE-Alliance GUI - display and graphics support
+ OE-Alliance GUI - display and graphics support.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-gui
+Homepage: https://www.world-of-satellite.com
+Source: packagegroup-oea-gui.bb
+Filename: packagegroup-oea-gui_1.0-r0_xcyber.ipk
+Size: 530
+MD5Sum: ff90ba8839a029149ec61d053eae5393
+SHA256sum: 135fd33822572008cf9fb625ce5df50d366e6bf8a6f9e0ec35e38e71f4ba083c
+
+Package: packagegroup-oea-linux-core
+Version: 1.0-r0
+Description: OE-Alliance Linux Core - minimal bootable Linux system
+ OE-Alliance Linux Core - minimal bootable Linux system.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-linux-core
+Homepage: https://www.world-of-satellite.com
+Depends: 7zip, bash, cronie, dosfstools, e2fsprogs-e2fsck, e2fsprogs-mke2fs, e2fsprogs-resize2fs, e2fsprogs-tune2fs, early-configure, elfutils, gptfdisk, minilocale, modutils-loadscript, mtd-utils, mtd-utils-ubifs, mtools, opkg, packagegroup-core-boot, parted, partitions-by-name, procps, rc-local, sdparm, tzdata, util-linux-blkid, util-linux-flock, util-linux-sfdisk, volatile-media
+Recommends: kernel-module-exportfs, kernel-module-fat, kernel-module-msdos, kernel-module-nls-cp437, kernel-module-nls-iso8859-1, kernel-module-nls-iso8859-15, kernel-module-vfat, kernel-module-xfs
+Source: packagegroup-oea-linux-core.bb
+Filename: packagegroup-oea-linux-core_1.0-r0_xcyber.ipk
+Size: 786
+MD5Sum: 5181f1e0a49c626d805bc1f44985b7f0
+SHA256sum: c7d5cbed3dcebb1df1464ef8da29d4dae5e5b7e5d3fc9cc1b2d2cb1d4d24cb95
+
+Package: packagegroup-oea-machine-core
+Version: 1.0-r0
+Description: OE-Alliance Machine Core - platform-specific packages
+ OE-Alliance Machine Core - platform-specific packages.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-machine-core
+Homepage: https://www.world-of-satellite.com
+Source: packagegroup-oea-machine-core.bb
+Filename: packagegroup-oea-machine-core_1.0-r0_xcyber.ipk
+Size: 534
+MD5Sum: bd6630c35157a1add0d3126ba69c8bd1
+SHA256sum: 40fbd764fb380dc9cdf2228600fe1b179dd19c9c80f92439aed86815e332528b
+
+Package: packagegroup-oea-wifi
+Version: 1.0-r0
+Description: OE-Alliance WiFi - preinstall WiFi driver packages
+ OE-Alliance WiFi - preinstall WiFi driver packages.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: packagegroup-oea-wifi
+Homepage: https://www.world-of-satellite.com
+Depends: enigma2-plugin-drivers-network-usb-ath9k-htc, enigma2-plugin-drivers-network-usb-carl9170, enigma2-plugin-drivers-network-usb-r8188eu, enigma2-plugin-drivers-network-usb-r8712u, enigma2-plugin-drivers-network-usb-rt2500, enigma2-plugin-drivers-network-usb-rt2800, enigma2-plugin-drivers-network-usb-rt73, enigma2-plugin-drivers-network-usb-rtl8187, enigma2-plugin-drivers-network-usb-rtl8192cu, enigma2-plugin-drivers-network-usb-rtl8812au, enigma2-plugin-drivers-network-usb-zd1211rw
+Source: packagegroup-oea-wifi.bb
+Filename: packagegroup-oea-wifi_1.0-r0_xcyber.ipk
+Size: 626
+MD5Sum: 64187bf9b49dc2354ea260c0fc032051
+SHA256sum: 0f41516a096d746bcfcc2bed3b3619941d002cae8b018b6b9a4e5906ddf3dfe9
+
+Package: procps
+Version: 4.0.7-r0.4
+Description: System and process monitoring utilities
+ Procps contains a set of system utilities that provide system information
+ about processes using the /proc filesystem. The package includes the
+ programs ps, top, vmstat, w, kill, and skill.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Architecture: xcyber
+OE: procps
+Homepage: https://gitlab.com/procps-ng/procps
+Depends: libc6 (>= 2.44+git0+34106fee69), libncursesw5 (>= 6.6), libproc2-1 (>= 4.0.7), libtinfo5 (>= 6.6), procps-ps, procps-sysctl, update-alternatives-opkg
+Source: procps_4.0.7.bb
+Filename: procps_4.0.7-r0.4_xcyber.ipk
+Size: 148104
+MD5Sum: 8ce3ba3cc128612cb97aac11ecd55749
+SHA256sum: f81de2c0be9293dc5ddf0465b7f9409eb9cb17d24543a056b1b4265928a8ff8f
+
+Package: procps-ps
+Version: 4.0.7-r0.4
+Description: System and process monitoring utilities
+ Procps contains a set of system utilities that provide system information
+ about processes using the /proc filesystem. The package includes the
+ programs ps, top, vmstat, w, kill, and skill.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Architecture: xcyber
+OE: procps
+Homepage: https://gitlab.com/procps-ng/procps
+Depends: libc6 (>= 2.44+git0+34106fee69), libproc2-1 (>= 4.0.7), update-alternatives-opkg
+Source: procps_4.0.7.bb
+Filename: procps-ps_4.0.7-r0.4_xcyber.ipk
+Size: 47034
+MD5Sum: 2e08c90aa119ddc18df1fcc78c496c82
+SHA256sum: 54fa40211069dfec0ef680355b54d1ca6ad6a35f004dd2507422a63b033e588e
+
+Package: procps-sysctl
+Version: 4.0.7-r0.4
+Description: System and process monitoring utilities
+ Procps contains a set of system utilities that provide system information
+ about processes using the /proc filesystem. The package includes the
+ programs ps, top, vmstat, w, kill, and skill.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Architecture: xcyber
+OE: procps
+Homepage: https://gitlab.com/procps-ng/procps
+Depends: libc6 (>= 2.44+git0+34106fee69), procps-lib, update-alternatives-opkg
+Source: procps_4.0.7.bb
+Filename: procps-sysctl_4.0.7-r0.4_xcyber.ipk
+Size: 13638
+MD5Sum: 1f8f3cf2e0427cc57b48321725e936f4
+SHA256sum: 8d078e0e793baae288c0050b438aae8c4c54e1ee6bf09a1e182adf68ac82b3c8
+
+Package: rtl8821au
+Version: 1.0+git265+c64d0520+c64d052e93-r1.1
+Description: Realtek RTL8811AU and RTL8821AU
+ Realtek RTL8811AU and RTL8821AU.
+Section: kernel/modules
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: rtl8821au
+Homepage: http://www.realtek.com.tw
+Depends: kernel-module-8821au-5.15.196
+Source: rtl8821au.bb
+Filename: rtl8821au_1.0+git265+c64d0520+c64d052e93-r1.1_xcyber.ipk
+Size: 558
+MD5Sum: a831ba5a292e36df791cd76ee4bffa1e
+SHA256sum: 9489a6168569942d913fde53f87c43e6d45e343da9433ec7ee361eca6e0a90f8
+
+Package: rtl88xxau
+Version: 5.6.4.2+git76+e3189e40+e3189e40eb-r2.1
+Description: Realtek RTL8811AU, RTL8812AU and RTL8821AU
+ Realtek RTL8811AU, RTL8812AU and RTL8821AU.
+Section: kernel/modules
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: rtl88xxau
+Homepage: http://www.realtek.com.tw
+Depends: kernel-module-8812au-5.15.196
+Source: rtl88xxau.bb
+Filename: rtl88xxau_5.6.4.2+git76+e3189e40+e3189e40eb-r2.1_xcyber.ipk
+Size: 568
+MD5Sum: 6a468978f68c4f6ffbbc073fb485bf64
+SHA256sum: 21421bc7963ca3bce5880c0b462995103ff51a070de4fb00c6002c5da18c610c
+
+Package: satipclient
+Version: 1.0+git112+f54c2d00+f54c2d0808-r0
+Description: satip client using vtuner
+ satip client using vtuner.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: satipclient
+Homepage: https://www.world-of-satellite.com
+Depends: libc6 (>= 2.44+git0+34106fee69), libgcc1 (>= 16.2.0), libstdc++6 (>= 16.2.0)
+Recommends: update-rc.d
+Source: satipclient.bb
+Filename: satipclient_1.0+git112+f54c2d00+f54c2d0808-r0_xcyber.ipk
+Size: 44790
+MD5Sum: 42eec2c662c165c3d1217c76b87e16e9
+SHA256sum: f595b23fd8fad58d3b805e82e1e613ebe9d8f79115cc9ebf43cff59bb4cc7df9
+
+Package: shadow-securetty
+Version: 4.6-r0
+Description: Provider of the machine specific securetty file
+ Provider of the machine specific securetty file.
+Section: base/shell
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: shadow-securetty
+Homepage: https://www.world-of-satellite.com
+Source: shadow-securetty_4.6.bb
+Filename: shadow-securetty_4.6-r0_xcyber.ipk
+Size: 1400
+MD5Sum: 0e86cd8455de41d1045e1fb179b36f82
+SHA256sum: 84dbb3c243b47a5b260c2f05f6e5b8a7548f488985b42e1ca74be336245b45c0
+
+Package: showiframe
+Version: 1.5-r0
+Description: utility to show an mpeg2/4 iframe on a linuxtv video device
+ utility to show an mpeg2/4 iframe on a linuxtv video device.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: showiframe
+Homepage: https://www.world-of-satellite.com
+Depends: libavcodec63 (>= 9.0.2), libavformat63 (>= 9.0.2), libc6 (>= 2.44+git0+34106fee69)
+Source: showiframe.bb
+Filename: showiframe_1.5-r0_xcyber.ipk
+Size: 4102
+MD5Sum: 81edc1d358a9ba202ceb6f5879888f66
+SHA256sum: 453c8ecb36f942e5bf9c95cc25035ea760ef6d9a62ca0e6d8e9f3a58ce5575f3
+
+Package: sysvinit
+Version: 3.14-r0.2
+Description: System-V like init
+ This package is required to boot in most configurations.  It provides the
+ /sbin/init program.  This is the first process started on boot, and the
+ last process terminated before the system halts.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: sysvinit
+Homepage: http://savannah.nongnu.org/projects/sysvinit/
+Depends: base-passwd, initd-functions, libc6 (>= 2.44+git0+34106fee69), sysvinit-inittab, sysvinit-pidof, update-alternatives-opkg
+Source: sysvinit_3.14.bb
+Filename: sysvinit_3.14-r0.2_xcyber.ipk
+Size: 61544
+MD5Sum: d422ae44f83f1700a0bdf2c012f653b2
+SHA256sum: b6b9deae68fce0d1b58d6e604fafebc02e30844962d2fa21957f1addfaf8b008
+
+Package: sysvinit-inittab
+Version: 2.88dsf-r0
+Description: Inittab for sysvinit
+ Inittab for sysvinit.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: sysvinit-inittab
+Homepage: https://www.world-of-satellite.com
+Depends: ttyrun
+Conflicts: busybox-inittab
+Source: sysvinit-inittab_2.88dsf.bb
+Filename: sysvinit-inittab_2.88dsf-r0_xcyber.ipk
+Size: 1124
+MD5Sum: b308291b7a03d72758f615af30785ea6
+SHA256sum: 663441588765513e2e07c46e9bd92576778d99d9af2967e6327d1e1e5690e19d
+
+Package: sysvinit-pidof
+Version: 3.14-r0.2
+Description: System-V like init
+ This package is required to boot in most configurations.  It provides the
+ /sbin/init program.  This is the first process started on boot, and the
+ last process terminated before the system halts.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: sysvinit
+Homepage: http://savannah.nongnu.org/projects/sysvinit/
+Depends: libc6 (>= 2.44+git0+34106fee69), update-alternatives-opkg
+Source: sysvinit_3.14.bb
+Filename: sysvinit-pidof_3.14-r0.2_xcyber.ipk
+Size: 9878
+MD5Sum: 2e6cf4d311673c82f1e3b3f222f9df6e
+SHA256sum: ae95cfd08d50b6518c5f51f460686c6916aa875a1e377b2d0800c0fa5a653ba3
+
+Package: xc-boot-files
+Version: 1.0-r5
+Description: XC boot menu and USB recovery, copied to the boot drive on update
+ Carries the boot menu (XCBOOT xc/) and the graphical recovery (XCORM xc/)
+ so a software update also refreshes them on the receiver's USB boot
+ drive.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-3.0-only
+Architecture: xcyber
+OE: xc-boot-files
+Homepage: https://www.world-of-satellite.com
+Depends: util-linux-blkid
+Source: xc-boot-files_1.0.bb
+Filename: xc-boot-files_1.0-r5_xcyber.ipk
+Size: 25218352
+MD5Sum: 9ef81e2abb512d84327948b060d4872d
+SHA256sum: 4bec3bdbb08085b52691327a6a0dab3c9fe36fa2af7ee51057e255adaab9b4df
+
+Package: xc-bt-keymap
+Version: 1.0-r0.1
+Description: Bluetooth HID keymap for the GTMedia Combo remote
+ Bluetooth HID keymap for the GTMedia Combo remote.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only AND MIT
+Architecture: xcyber
+OE: xc-bt-keymap
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-hid-gtmedia-rcu, kernel-module-hid-gtmedia-rcu-5.15.196
+Provides: gtx-bt-keymap
+Replaces: gtx-bt-keymap
+Source: xc-bt-keymap_1.0.bb
+Filename: xc-bt-keymap_1.0-r0.1_xcyber.ipk
+Size: 1310
+MD5Sum: 978d8eabe2b8182d062a78bfca696bee
+SHA256sum: 97c7b5211f324a7d9c7e41fb43c3695e72ae24dec233f8a5ca2d4207c770c47c
+
+Package: xc-dreamaudiod
+Version: 1.0-r5
+Description: Audio decoding service for the AMLOGIC Models
+ The SoC has no audio decoder. The kernel offers one per audio decoder of
+ the DVB API; this service decodes or packs the audio for it and writes it
+ with its PTS to the S/PDIF driver, which paces the output.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-dreamaudiod
+Homepage: https://www.world-of-satellite.com
+Depends: faad2 (>= 2.11.4), libasound2 (>= 1.2.16.1), libavcodec63 (>= 9.0.2), libavformat63 (>= 9.0.2), libavutil61 (>= 9.0.2), libc6 (>= 2.44+git0+34106fee69), libgcc1 (>= 16.2.0), libstdc++6 (>= 16.2.0), libswresample7 (>= 9.0.2)
+Recommends: update-rc.d
+Provides: gtx-dreamaudiod
+Replaces: gtx-dreamaudiod
+Source: xc-dreamaudiod_1.0.bb
+Filename: xc-dreamaudiod_1.0-r5_xcyber.ipk
+Size: 32276
+MD5Sum: e4cb1876290404235763e52d6b145bff
+SHA256sum: 48e307abf20c33f882d56f238f5e3a9b636c66d851462cee917a63933c07144b
+
+Package: xc-dvb-frontends
+Version: git7+c0d64bd0+c0d64bd849-r1
+Description: GTMedia Combo DVB frontend drivers and Amlogic attachment callbacks
+ GTMedia Combo DVB frontend drivers and Amlogic attachment callbacks.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-dvb-frontends
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-xc-antenna-power, kernel-module-xc-antenna-power-5.15.196, kernel-module-xc-frontends-5.15.196, xc-sat-firmware
+Provides: gtx-dvb-frontends
+Replaces: gtx-dvb-frontends
+Source: xc-dvb-frontends_1.0.bb
+Filename: xc-dvb-frontends_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk
+Size: 832
+MD5Sum: 72c3cfeb6dfd89867992f0fa3e19bb9a
+SHA256sum: 6512b69cad3b826d1ddc069cfa1ea579f77fb60348fdf18f618852078ebcca7a
+
+Package: xc-frontpanel
+Version: 1.0-r0
+Description: XCONN X-CYBER front panel: FD650 clock/channel display and power-off LED
+ xc-fpd drives the 4-digit FD650 panel (GPIOA_15/14) from early boot and
+ replaces the bootloader text; the XC Front Panel plugin chooses clock or
+ channel name. At power off the digits go dark and the red standby LED
+ lights.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-frontpanel
+Homepage: https://www.world-of-satellite.com
+Depends: python3-core
+Recommends: update-rc.d
+Source: xc-frontpanel_1.0.bb
+Filename: xc-frontpanel_1.0-r0_xcyber.ipk
+Size: 19774
+MD5Sum: efbc40d8f665cf935b644cdcad323168
+SHA256sum: 2ba34825d126f6661767978d6387c2a5bf2d3ce5352d4cf37701f0f0ab320286
+
+Package: xc-hdd
+Version: 1.0-r0
+Description: Mount the XC multiboot data partition at /media/hdd
+ Mount the XC multiboot data partition at /media/hdd.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-hdd
+Homepage: https://www.world-of-satellite.com
+Recommends: update-rc.d
+Source: xc-hdd_1.0.bb
+Filename: xc-hdd_1.0-r0_xcyber.ipk
+Size: 1146
+MD5Sum: 7d36294ac4fb03c78b652ed737e88ec7
+SHA256sum: 36830bab0f1cbb3aa47e7ee4ee638e48b157f8947630b99902402cdaaba2aef1
+
+Package: xc-hdmimode
+Version: 1.0-r0
+Description: Configure the XC HDMI framebuffer for Enigma2 and recovery
+ Configure the XC HDMI framebuffer for Enigma2 and recovery.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: xc-hdmimode
+Homepage: https://www.world-of-satellite.com
+Depends: libc6 (>= 2.44+git0+34106fee69), libdrm2 (>= 2.4.134)
+Provides: gtx-hdmimode, xc-fbconsole
+Replaces: gtx-hdmimode, xc-fbconsole
+Conflicts: xc-fbconsole
+Source: xc-hdmimode_1.0.bb
+Filename: xc-hdmimode_1.0-r0_xcyber.ipk
+Size: 5952
+MD5Sum: bfae963ffb0dfa8e9430c14bae16e897
+SHA256sum: 293778093fdf478ea48fa5b9f6584fdc6c1cc6033735d12318fa4dff40fdafcf
+
+Package: xc-mali-fbdev
+Version: 37.0-r0
+Description: AArch64 Mali-G31 EGL and OpenGL ES for native framebuffer applications
+ AArch64 Mali-G31 EGL and OpenGL ES for native framebuffer applications.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: xcyber
+OE: xc-mali-fbdev
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-mali-kbase, libc6 (>= 2.44+git0+34106fee69), libdrm2 (>= 2.4.134), libgcc1 (>= 16.2.0), libstdc++6 (>= 16.2.0)
+Provides: gtx-mali-fbdev, libegl, libegl1, libgles2, libglesv2-2, virtual-egl, virtual-libgles2
+Replaces: gtx-mali-fbdev
+Source: xc-mali-fbdev_37.0.bb
+Filename: xc-mali-fbdev_37.0-r0_xcyber.ipk
+Size: 8584622
+MD5Sum: 8ba93395bcbf23e7322386d0618f3b0d
+SHA256sum: 27f26b000c9a56a8090d677e458102e23956c68dcf513926dd885f2e950ba161
+
+Package: xc-media-modules
+Version: git19+ef50c770+ef50c77059-r2
+Description: Amlogic transport stream input, hardware demux and video decoder modules
+ Amlogic transport stream input, hardware demux and video decoder modules.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-or-later
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-aml-hardware-dmx, kernel-module-aml-hardware-dmx-5.15.196, kernel-module-amvdec-debug-port-5.15.196, kernel-module-amvdec-h265-5.15.196, kernel-module-amvdec-mh264-5.15.196, kernel-module-amvdec-mmjpeg-5.15.196, kernel-module-amvdec-mmpeg12-5.15.196, kernel-module-amvdec-mmpeg4-5.15.196, kernel-module-amvdec-vp9-5.15.196, kernel-module-decoder-common-5.15.196, kernel-module-encoder, kernel-module-encoder-5.15.196, kernel-module-encoder-common, kernel-module-encoder-common-5.15.196, kernel-module-firmware-5.15.196, kernel-module-media-clock-5.15.196, kernel-module-media-sync-5.15.196, kernel-module-pts-server-5.15.196, kernel-module-stream-input-5.15.196, kernel-module-video-framerate-adapter-5.15.196, kernel-module-vpu, kernel-module-vpu-5.15.196, xc-media-modules-video-firmware
+Provides: gtx-media-modules
+Replaces: gtx-media-modules
+Source: xc-media-modules_1.0.bb
+Filename: xc-media-modules_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 1186
+MD5Sum: 4e47504cb44d4a4c977b002ecca7ffcc
+SHA256sum: 924a5b928babb8291e2a572783116b6269f31520efa1a9a894451804dbd80a8b
+
+Package: xc-media-modules-video-firmware
+Version: git19+ef50c770+ef50c77059-r2
+Description: Amlogic transport stream input, hardware demux and video decoder modules
+ Amlogic transport stream input, hardware demux and video decoder modules.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: xcyber
+OE: xc-media-modules
+Homepage: https://www.world-of-satellite.com
+Source: xc-media-modules_1.0.bb
+Filename: xc-media-modules-video-firmware_git19+ef50c770+ef50c77059-r2_xcyber.ipk
+Size: 105450
+MD5Sum: 525e3ce0b2abe8fde6d3ad46f3b07a8b
+SHA256sum: 7d546ed0931b168ec32681e4e9b8ad3036675cfd6f204427194a0a86101e390d
+
+Package: xc-mosaic
+Version: git1+593bf3a0+593bf3a4cc-r1
+Description: SM1 hardware mosaic decoder and GE2D compositor
+ SM1 hardware mosaic decoder and GE2D compositor.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-mosaic
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-xc-mosaic-5.15.196
+Provides: gtx-mosaic
+Replaces: gtx-mosaic
+Source: xc-mosaic_1.0.bb
+Filename: xc-mosaic_git1+593bf3a0+593bf3a4cc-r1_xcyber.ipk
+Size: 592
+MD5Sum: a9eb560865c021908e6ed90c4575695d
+SHA256sum: 6f6e33eca9fef536b056f336680e1ea078aaefa8fda7fc8b7fd50aa7061d125d
+
+Package: xc-multiboot
+Version: 1.0-r3
+Description: Expose the running XC raw-kernel system to OE-Alliance MultiBoot
+ Expose the running XC raw-kernel system to OE-Alliance MultiBoot.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: MIT
+Architecture: xcyber
+OE: xc-multiboot
+Homepage: https://www.world-of-satellite.com
+Depends: e2fsprogs-resize2fs, ofgwrite, util-linux-partx, util-linux-sfdisk
+Recommends: update-rc.d
+Provides: gtx-multiboot
+Replaces: gtx-multiboot
+Source: xc-multiboot_1.0.bb
+Filename: xc-multiboot_1.0-r3_xcyber.ipk
+Size: 2886
+MD5Sum: 2b238ad6995b32c8fdf45106af53bd6d
+SHA256sum: 9f1aa9a91e5b5cb66e082eae35767c036b44aa0a3e8719c3839dcbc8b906178b
+
+Package: xc-player-video
+Version: git1+7435b720+7435b72380-r1
+Description: SM1 main video decoder for Enigma2 file players
+ SM1 main video decoder for Enigma2 file players.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-player-video
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-xc-player-video-5.15.196
+Provides: gtx-player-video
+Replaces: gtx-player-video
+Source: xc-player-video_1.0.bb
+Filename: xc-player-video_git1+7435b720+7435b72380-r1_xcyber.ipk
+Size: 596
+MD5Sum: 00a10addef09ca8ac50a6fc1fae122cd
+SHA256sum: ae9156124f2273aeee9932431abdca1d0660cbb4c88758659509ffa1dbc0ec8a
+
+Package: xc-rc-keymap
+Version: 1.0-r0
+Description: XC Combo NEC keymap and stock AO firmware IR wake configuration
+ XC Combo NEC keymap and stock AO firmware IR wake configuration.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-rc-keymap
+Homepage: https://www.world-of-satellite.com
+Depends: ir-keytable, kernel-module-ir-nec-decoder, kernel-module-meson-ir, kernel-module-xc-ir-wake, kernel-module-xc-ir-wake-5.15.196
+Provides: gtx-rc-keymap
+Replaces: gtx-rc-keymap
+Source: xc-rc-keymap_1.0.bb
+Filename: xc-rc-keymap_1.0-r0_xcyber.ipk
+Size: 3120
+MD5Sum: 5a692f7f846b1b960d5f002b14a7ef67
+SHA256sum: 77b9da362bc06ad95341868320e445bd071481c84adade80816250d9f468ba16
+
+Package: xc-sat-firmware
+Version: 1.0-r0
+Description: Montage M88RS6060 satellite demodulator firmware
+ Montage M88RS6060 satellite demodulator firmware.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: xcyber
+OE: xc-sat-firmware
+Homepage: https://www.world-of-satellite.com
+Provides: gtx-sat-firmware
+Replaces: gtx-sat-firmware
+Source: xc-sat-firmware_1.0.bb
+Filename: xc-sat-firmware_1.0-r0_xcyber.ipk
+Size: 7670
+MD5Sum: ee12f0ec2ff2363a7c45a4c9ea69df45
+SHA256sum: b129650c941c571680c43fa45acfbba2e9ae21084f9fe1719d1875c97a712372
+
+Package: xc-system
+Version: 1.0-r12
+Description: XCONN X-CYBER system fixes: reboot to the boot drive, Android once, boot options, DHCP address kept, plugin audio on HDMI, SD card start, deep standby wake
+ XCONN X-CYBER system fixes: reboot to the boot drive, Android once, boot
+ options, DHCP address kept, plugin audio on HDMI, SD card start, deep
+ standby wake.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-system
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-dm-mod, kernel-module-dm-snapshot, libc6 (>= 2.44+git0+34106fee69), python3-core, python3-ctypes, python3-json
+Source: xc-system_1.0.bb
+Filename: xc-system_1.0-r12_xcyber.ipk
+Size: 14050
+MD5Sum: 1828ac0ed30219ce294fa46af48309ac
+SHA256sum: 218435745bc6235401a95c8e088f9ce69fb29a0072a4b648263ee1498f2a3335
+
+Package: xc-transcode
+Version: 1.0-r4
+Description: XC hardware transcoding worker for the Enigma2 stream server
+ XC hardware transcoding worker for the Enigma2 stream server.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-transcode
+Homepage: https://www.world-of-satellite.com
+Depends: gstreamer1.0 (>= 1.28.8), gstreamer1.0-libav, gstreamer1.0-plugins-bad-mpegtsdemux, gstreamer1.0-plugins-bad-mpegtsmux, gstreamer1.0-plugins-bad-videoparsersbad, gstreamer1.0-plugins-base-audioconvert, gstreamer1.0-plugins-base-audioresample, gstreamer1.0-plugins-base-playback, gstreamer1.0-plugins-base-videoconvertscale, gstreamer1.0-plugins-base-videorate, gstreamer1.0-plugins-good-audioparsers, gstreamer1.0-plugins-good-soup, kernel-module-encoder, kernel-module-vpu, libc6 (>= 2.44+git0+34106fee69), libglib-2.0-0 (>= 2.90.0), libgstvideo-1.0-0 (>= 1.28.8), xc-venc
+Provides: gtx-transcode
+Replaces: gtx-transcode
+Source: xc-transcode_1.0.bb
+Filename: xc-transcode_1.0-r4_xcyber.ipk
+Size: 12036
+MD5Sum: aa816e3d131e25a54dbfce9b8b8bcc90
+SHA256sum: 83f965d0f00f78f731a8b5ab657eccb173bf7b562c8b021e65c5a690cac2d97d
+
+Package: xc-venc
+Version: 1.0-r0
+Description: SM1 hardware AVC and HEVC encoder libraries
+ SM1 hardware AVC and HEVC encoder libraries.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: LicenseRef-Proprietary
+Architecture: xcyber
+OE: xc-venc
+Homepage: https://github.com/khadas/libencoder
+Depends: libc6 (>= 2.44+git0+34106fee69), libstdc++6 (>= 16.2.0)
+Provides: gtx-venc
+Replaces: gtx-venc
+Source: xc-venc_1.0.bb
+Filename: xc-venc_1.0-r0_xcyber.ipk
+Size: 128732
+MD5Sum: 1587dd19416f8e6474a93d2968c12821
+SHA256sum: 868043ad51b796de86305de48dd684f34ad60e0c49f4f697168aad5217343fed
+
+Package: xc-vtuner
+Version: git1+fb0f5830+fb0f583c71-r1
+Description: Virtual DVB inputs for the XC Combo
+ Virtual DVB inputs for the XC Combo.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-vtuner
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-xc-vtuner-5.15.196
+Provides: gtx-vtuner
+Replaces: gtx-vtuner
+Source: xc-vtuner_1.0.bb
+Filename: xc-vtuner_git1+fb0f5830+fb0f583c71-r1_xcyber.ipk
+Size: 588
+MD5Sum: 99cad15297a6c0dae66721300d0428c5
+SHA256sum: 4a8c3056b4965ae64e4c3024bd8868030c2d54824bb75362624b47deb26f7060
+
+Package: xc-wifi-rtl8822cs
+Version: 1.0-r0
+Description: Realtek RTL8822CS SDIO wifi driver (88x2cs) for the XCONN X-CYBER
+ Realtek RTL8822CS SDIO wifi driver (88x2cs) for the XCONN X-CYBER.
+Section: base
+Priority: optional
+Maintainer: OpenViX
+License: GPL-2.0-only
+Architecture: xcyber
+OE: xc-wifi-rtl8822cs
+Homepage: https://www.world-of-satellite.com
+Depends: kernel-module-88x2cs-5.15.196
+Recommends: update-rc.d
+Source: xc-wifi-rtl8822cs_1.0.bb
+Filename: xc-wifi-rtl8822cs_1.0-r0_xcyber.ipk
+Size: 1238
+MD5Sum: 479a68cd01bd5bdfcc56d5e0194126fa
+SHA256sum: ac9997e0c26cde729e5de34762ebe7d197e18acc2d69486553690f44947d4685
+

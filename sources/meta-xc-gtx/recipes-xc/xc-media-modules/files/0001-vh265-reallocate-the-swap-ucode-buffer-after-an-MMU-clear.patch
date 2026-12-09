@@ -1,0 +1,43 @@
+From: XC <3bdlios@gmail.com>
+Date: Fri, 4 Dec 2026 21:45:00 +0300
+Subject: [PATCH] vh265: reallocate the swap ucode buffer after an MMU clear
+
+HEVC 8 bit interlaced streams switch the decoder to double write without
+MMU (vh265_clear_mmu_config): the swap ucode buffer mc_cpu_addr is freed
+and set to NULL but swap_size is kept, so the allocation that follows is
+skipped ("!swap_size && !mc_cpu_addr") and the ucode is copied to NULL.
+Kernel Oops in vh265_isr_thread_fn (__memcpy, NULL, 0x4000) and a reboot
+on such channels. Allocate whenever the buffer is missing.
+
+Upstream-Status: Pending
+---
+diff --git a/drivers/frame_provider/decoder/h265/vh265.c b/drivers/frame_provider/decoder/h265/vh265.c
+--- a/drivers/frame_provider/decoder/h265/vh265.c
++++ b/drivers/frame_provider/decoder/h265/vh265.c
+@@ -11367,7 +11367,10 @@
+ 	}
+ #ifdef SWAP_HEVC_UCODE
+ 	if (!fw_tee_enabled() && hevc->is_swap) {
+-		if (!hevc->swap_size && !hevc->mc_cpu_addr) {
++		/* XC: vh265_clear_mmu_config() frees mc_cpu_addr but keeps swap_size:
++		 * reallocate whenever the buffer is gone (HEVC 8 bit interlaced
++		 * copied 16 KiB to NULL here, a kernel Oops and a reboot) */
++		if (!hevc->mc_cpu_addr) {
+ 			hevc->swap_size = (4 * (4 * SZ_1K)); /*max 4 swap code, each 0x400*/
+ 			hevc->mc_cpu_addr = decoder_dma_alloc_coherent(&hevc->mc_cpu_handle,
+ 					hevc->swap_size, &hevc->mc_dma_handle, "H265_MC_CPU_BUF");
+diff --git a/drivers/frame_provider/decoder/h265_fb/vh265_fb.c b/drivers/frame_provider/decoder/h265_fb/vh265_fb.c
+--- a/drivers/frame_provider/decoder/h265_fb/vh265_fb.c
++++ b/drivers/frame_provider/decoder/h265_fb/vh265_fb.c
+@@ -12581,7 +12581,10 @@
+ 	}
+ #ifdef SWAP_HEVC_UCODE
+ 	if (!fw_tee_enabled() && hevc->is_swap) {
+-		if (!hevc->swap_size && !hevc->mc_cpu_addr) {
++		/* XC: vh265_clear_mmu_config() frees mc_cpu_addr but keeps swap_size:
++		 * reallocate whenever the buffer is gone (HEVC 8 bit interlaced
++		 * copied 16 KiB to NULL here, a kernel Oops and a reboot) */
++		if (!hevc->mc_cpu_addr) {
+ 			hevc->swap_size = (4 * (4 * SZ_1K)); /*max 4 swap code, each 0x400*/
+ 			hevc->mc_cpu_addr = decoder_dma_alloc_coherent(&hevc->mc_cpu_handle,
+ 					hevc->swap_size, &hevc->mc_dma_handle, "H265_MC_CPU_BUF");

@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 22:39:16 +0300
+Subject: [PATCH 16/18] Timeshift keys without event info, CEC adapter opened
+ when enabled
+
+The manual time shift enables its keys when the service starts, not only
+on an EPG event change (channels without EPG had none). The HDMI-CEC
+setting opens the Linux CEC adapter.
+---
+ lib/python/Components/HdmiCec.py   | 3 +++
+ lib/python/Components/Timeshift.py | 2 ++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/lib/python/Components/HdmiCec.py b/lib/python/Components/HdmiCec.py
+index a87cc11..4437a83 100644
+--- a/lib/python/Components/HdmiCec.py
++++ b/lib/python/Components/HdmiCec.py
+@@ -380,6 +380,9 @@ class HdmiCec:
+ 
+ 	def __init__(self):
+ 		if config.hdmicec.enabled.value:
++			if hasattr(eHdmiCEC.getInstance(), "setEnabled"):  # the Linux CEC adapter is opened on demand
++				eHdmiCEC.getInstance().setEnabled(True)
++				eHdmiCEC.getInstance().setReportActiveMenu(config.hdmicec.report_active_menu.value)
+ 			assert HdmiCec.instance is None, "only one HdmiCec instance is allowed!"
+ 			HdmiCec.instance = self
+ 			self.wait = eTimer()
+diff --git a/lib/python/Components/Timeshift.py b/lib/python/Components/Timeshift.py
+index 750b8e7..94ecab8 100644
+--- a/lib/python/Components/Timeshift.py
++++ b/lib/python/Components/Timeshift.py
+@@ -216,6 +216,8 @@ class InfoBarTimeshift:
+ 			# print("[Timeshift]TS AUTO START TEST2")
+ 			self.pts_trycount = 1
+ 			self.pts_delay_timer.start(int(config.timeshift.startdelay.value) * 1000, True)
++		elif not self.pts_delay_timer.isActive():  # manual time shift: the keys work without event info (no EPG) as well
++			self.pts_delay_timer.start(1000, True)
+ 
+ 		self.__seekableStatusChanged()
+ 
+-- 
+2.39.5
+

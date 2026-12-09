@@ -1,0 +1,217 @@
+#!/usr/bin/python3
+# XC: start from the boot drive first - the XC USB drive, then the factory system - as
+# the recovery's "Enable USB boot" (same U-Boot variables), so a restart from Android
+# comes back to Enigma2. Not for a system on an SD card: the factory U-Boot cannot read
+# the card at power on (it starts Android) and stops at a wake from deep standby; such a
+# system keeps the factory start and reaches Enigma2 by the Enigma2 restart (update).
+# A system on an SD card gets the SD card first instead (sdfirst): read straight from
+# the card with fatload, without mmcinfo, as OpenATV's GT Combo "Enable SD first" does;
+# that start works at power on and at a wake from deep standby.
+# U-Boot environment: /dev/env.
+#   xc-boot-env status    on | off | other (multiboot menu or internal Enigma2: recovery)
+#   xc-boot-env enable | disable
+#   xc-boot-env fix       on: USB form for a USB system, factory start for an SD system
+#   xc-boot-env sdfirst   a system on an SD card: start the SD card's boot menu first
+import fcntl
+import os
+import struct
+import sys
+from hashlib import sha256
+from struct import pack, unpack_from
+from zlib import crc32
+
+ENV = "/dev/env"
+SIZE = 65536
+BACKUP = "/home/root/xc-boot-backup"
+BLKROSET = 0x125d
+STOCK = b"run storeboot"
+ON = b"run xc_sd;run xc_usb;run xc_stock"
+USB_ON = b"run xc_usb;run xc_stock"
+SD_BOOT = (b"if mmcinfo; then if fatsize mmc 0:1 xc/raw-kernel-v1; then if fatload mmc 0:1 06000000 xc/bootmenu.scr; then "
+	b"setenv xcdirect 1; setenv xcmenuif mmc; setenv xcmenudev 0:1; autoscr 06000000; setenv xcdirect; setenv xcmenuif; setenv xcmenudev; fi; fi; fi")
+SD_HOOK = b"run xc_sdfirst;"
+SD_FIRST = (b"if fatload mmc 0:1 06000000 xc/raw-kernel-v1 1; then if fatload mmc 0:1 06000000 xc/bootmenu.scr; then "
+	b"setenv xcdirect 1; setenv xcmenuif mmc; setenv xcmenudev 0:1; autoscr 06000000; setenv xcdirect; setenv xcmenuif; setenv xcmenudev; fi; fi")
+USB_BOOT = (b"setenv xcsavedargs ${bootargs}; if usb start; then for xcdev in 1 0 2 3; do if fatsize usb ${xcdev}:1 xc/raw-kernel-v1; then "
+	b"if fatload usb ${xcdev}:1 06000000 xc/bootmenu.scr; then setenv xcdirect 1; setenv xcmenuif usb; setenv xcmenudev ${xcdev}:1; "
+	b"autoscr 06000000; setenv xcdirect; setenv xcmenuif; setenv xcmenudev; fi; else for xcimg in recovery boot; do if test ${xcimg} = boot; then "
+	b"if fatload usb ${xcdev}:1 ${loadaddr} xc/splash.bmp; then bmp display ${loadaddr}; bmp scale; fi; fi; "
+	b"if fatload usb ${xcdev}:1 ${loadaddr} xc/${xcimg}.img; then if fatload usb ${xcdev}:1 0x1000000 xc/xc.dtb; then "
+	b"setenv bootargs console=tty1 console=ttyS0,115200n8 rdinit=/init root=/dev/ram0 ro; bootm ${loadaddr}; fi; fi; done; fi; done; fi; "
+	b"setenv bootargs ${xcsavedargs}; setenv xcsavedargs; setenv xcdev; setenv xcimg")
+
+
+def decode(raw):
+	if len(raw) != SIZE or unpack_from("<I", raw)[0] != crc32(raw[4:]):
+		raise ValueError("Unsupported U-Boot environment or invalid CRC.")
+	body, end, padding = raw[4:].partition(b"\0\0")
+	if not end or any(padding):
+		raise ValueError("Unsupported U-Boot environment padding.")
+	values = {}
+	for item in body.split(b"\0"):
+		key, sep, value = item.partition(b"=")
+		if not sep or not key or key in values:
+			raise ValueError("Invalid U-Boot environment entry.")
+		values[key] = value
+	return values
+
+
+def encode(values):
+	body = b"\0".join(key + b"=" + value for key, value in values.items()) + b"\0\0"
+	if len(body) > SIZE - 4:
+		raise ValueError("U-Boot environment is full.")
+	body = body.ljust(SIZE - 4, b"\0")
+	return pack("<I", crc32(body)) + body
+
+
+def readOnly(name):
+	with open("/sys/class/block/%s/ro" % name) as flag:
+		return flag.read().strip() == "1"
+
+
+def setReadOnly(device, value):
+	fd = os.open(device, os.O_RDONLY)
+	try:
+		fcntl.ioctl(fd, BLKROSET, struct.pack("i", 1 if value else 0))
+	finally:
+		os.close(fd)
+
+
+def write(raw, updated):
+	# The image keeps the internal eMMC read-only; open it only for this write.
+	name = os.path.basename(os.path.realpath(ENV))
+	parts = [("/dev/mmcblk0", "mmcblk0"), (ENV, name)]
+	saved = [(device, readOnly(sysname)) for device, sysname in parts]
+	try:
+		for device, locked in saved:
+			if locked:
+				setReadOnly(device, False)
+		with open(ENV, "r+b", buffering=0) as target:
+			if target.read(SIZE) != raw:
+				raise ValueError("The boot environment changed before writing.")
+			target.seek(0)
+			if target.write(updated) != SIZE:
+				raise OSError("Incomplete U-Boot environment write.")
+			os.fsync(target.fileno())
+			target.seek(0)
+			if target.read(SIZE) != updated:
+				raise OSError("U-Boot environment read-back verification failed.")
+	finally:
+		for device, locked in reversed(saved):
+			if locked:
+				setReadOnly(device, True)
+
+
+def onSdCard():
+	with open("/proc/mounts") as mounts:
+		for line in mounts:
+			device, mountpoint = line.split()[:2]
+			if mountpoint == "/":
+				return os.path.basename(device).startswith("mmcblk")
+	return False
+
+
+def onSdCardDisk():
+	# the root file system on a removable SD card (not the internal eMMC)
+	with open("/proc/mounts") as mounts:
+		for line in mounts:
+			device, mountpoint = line.split()[:2]
+			if mountpoint == "/":
+				name = os.path.basename(device)
+				disk = name.split("p")[0] if name.startswith("mmcblk") else ""
+				try:
+					with open("/sys/block/%s/device/type" % disk) as kind:
+						return kind.read().strip() == "SD"
+				except OSError:
+					return False
+	return False
+
+
+def addSdFirst(values):
+	"""The SD card first in front of the current start; None if it is there already."""
+	command = values.get(b"bootcmd", b"")
+	if command.startswith(SD_HOOK) and values.get(b"xc_sdfirst") == SD_FIRST:
+		return None
+	values[b"xc_sdfirst"] = SD_FIRST
+	if not command.startswith(SD_HOOK):
+		values[b"bootcmd"] = SD_HOOK + command
+	return values
+
+
+def wanted():
+	return None if onSdCard() else USB_ON
+
+
+def state(values):
+	command = values.get(b"bootcmd")
+	if command == STOCK and not any(key in values for key in (b"xc_menu", b"xc_emmc", b"xc_atv")):
+		return "off"
+	if command in (ON, USB_ON) and values.get(b"xc_usb") == USB_BOOT and values.get(b"xc_stock") == STOCK:
+		return "on" if command == ON and values.get(b"xc_sd") == SD_BOOT else "usb"
+	return "other"
+
+
+def main(action):
+	with open(ENV, "rb") as source:
+		raw = source.read(SIZE)
+	values = decode(raw)
+	current = state(values)
+	if action == "status":
+		print("on" if current in ("on", "usb") else current)
+		return 0
+	if action == "sdfirst":
+		if not onSdCardDisk() or addSdFirst(values) is None:
+			return 0
+	elif current == "other":
+		raise ValueError("The boot settings are managed by the recovery (Multiboot or internal Enigma2).")
+	if action == "sdfirst":
+		pass
+	elif action in ("enable", "fix"):
+		if current == "off" and action == "fix":
+			return 0
+		command = wanted()
+		if command is None:
+			if action == "enable":
+				raise ValueError("Not available for a system on an SD card.")
+			action = "disable"
+	if action == "sdfirst":
+		pass
+	elif action in ("enable", "fix"):
+		if current in ("on", "usb") and values.get(b"bootcmd") == command:
+			return 0
+		values.update({b"xc_stock": STOCK, b"xc_usb": USB_BOOT, b"bootcmd": command})
+		if command == ON:
+			values[b"xc_sd"] = SD_BOOT
+		else:
+			values.pop(b"xc_sd", None)
+	elif action == "disable":
+		if current == "off":
+			return 0
+		for key in (b"xc_sd", b"xc_usb", b"xc_stock"):
+			values.pop(key, None)
+		values[b"bootcmd"] = STOCK
+	else:
+		raise ValueError("usage: xc-boot-env status|enable|disable|fix|sdfirst")
+	updated = encode(values)
+	decode(updated)
+	os.makedirs(BACKUP, exist_ok=True)
+	backup = os.path.join(BACKUP, "env-%s.bin" % sha256(raw).hexdigest()[:16])
+	if not os.path.exists(backup):
+		with open(backup, "wb") as target:
+			target.write(raw)
+			target.flush()
+			os.fsync(target.fileno())
+	with open(backup, "rb") as check:
+		if check.read() != raw:
+			raise OSError("The U-Boot environment backup failed verification.")
+	write(raw, updated)
+	print({"disable": "off", "sdfirst": "SD card first"}.get(action, "on"))
+	return 0
+
+
+if __name__ == "__main__":
+	try:
+		sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "status"))
+	except (OSError, ValueError) as error:
+		print(error, file=sys.stderr)
+		sys.exit(1)

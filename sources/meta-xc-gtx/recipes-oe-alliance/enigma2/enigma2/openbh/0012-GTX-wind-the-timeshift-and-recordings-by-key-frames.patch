@@ -1,0 +1,542 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 21:12:38 +0300
+Subject: [PATCH 12/18] GTX: wind the timeshift and recordings by key frames
+
+Port of the OpenATV GTX winding: every speed (2x..8x and rewind) winds by
+cue skipping with the frame decoder in key frame free run, the file push
+is paced by the stream time each jump covers, the position is estimated
+from the entry anchor while winding, and an EOF inside the buffer or
+right after a seek does not end the time shift.
+---
+ lib/dvb/decoder.cpp        |  13 +++++
+ lib/dvb/decoder.h          |   1 +
+ lib/dvb/dvb.cpp            |  73 ++++++++++++++++++++++++--
+ lib/dvb/dvb.h              |   7 +++
+ lib/dvb/filepush.cpp       |   7 +++
+ lib/dvb/videoswdemux.cpp   |  67 +++++++++++++++++++++++
+ lib/dvb/videoswdemux.h     |   4 ++
+ lib/service/servicedvb.cpp | 105 +++++++++++++++++++++++++++++++++++++
+ lib/service/servicedvb.h   |   8 +++
+ 9 files changed, 282 insertions(+), 3 deletions(-)
+
+diff --git a/lib/dvb/decoder.cpp b/lib/dvb/decoder.cpp
+index 7fb060d..2d040bb 100644
+--- a/lib/dvb/decoder.cpp
++++ b/lib/dvb/decoder.cpp
+@@ -589,6 +589,14 @@ void eDVBVideo::setFramePaused(bool paused)
+ }
+ #endif
+ 
++#ifdef GTX_DVB_AV
++void eDVBVideo::setTrickmode(bool on)
++{
++	if (m_dev == 0 && m_sw_demux)
++		m_sw_demux->setTrickmode(on);
++}
++#endif
++
+ void eDVBVideo::freeze()
+ {
+ #ifdef GTX_DVB_AV
+@@ -1307,6 +1315,11 @@ int eTSMPEGDecoder::setState()
+ 			else
+ 				m_video->freeze();
+ 		}
++#ifdef GTX_DVB_AV
++		/* the GTX decoder winds by key frames while the cue skips (no rate control) */
++		if (m_decoder == 0 && m_video && (changed & (changeState|changeVideo)))
++			m_video->setTrickmode(m_state == stateDecoderFastForward || m_state == stateTrickmode);
++#endif
+ 		if (changed & (changeState|changeAudio) && m_audio)
+ 		{
+ 			if (s[0])
+diff --git a/lib/dvb/decoder.h b/lib/dvb/decoder.h
+index 4524fdc..72bfd14 100644
+--- a/lib/dvb/decoder.h
++++ b/lib/dvb/decoder.h
+@@ -71,6 +71,7 @@ public:
+ 	int getPTS(pts_t &now);
+ #ifdef GTX_DVB_AV
+ 	void setPcrPid(int pid) { m_pcrpid = pid; }
++	void setTrickmode(bool on);
+ #endif
+ 	virtual ~eDVBVideo();
+ 	RESULT connectEvent(const sigc::slot<void(struct iTSMPEGDecoder::videoEvent)> &event, ePtr<eConnection> &conn);
+diff --git a/lib/dvb/dvb.cpp b/lib/dvb/dvb.cpp
+index f70382d..2c1b504 100644
+--- a/lib/dvb/dvb.cpp
++++ b/lib/dvb/dvb.cpp
+@@ -1884,9 +1884,17 @@ void eDVBChannel::cueSheetEvent(int event)
+ 	case eCueSheet::evtSkipmode:
+ 	{
+ 		{
+-			m_cue->m_lock.WrLock();
+-			m_cue->m_seek_requests.push_back(std::pair<int, pts_t>(1, 0)); /* resync */
+-			m_cue->m_lock.Unlock();
++#ifdef GTX_DVB_AV
++			/* While winding the GTX decoder clock runs free: a resync on it
++			 * jumps anywhere. Change the speed from the current file position;
++			 * leaving the winding, the service seeks to the shown position. */
++			if (!m_skipmode_m)
++#endif
++			{
++				m_cue->m_lock.WrLock();
++				m_cue->m_seek_requests.push_back(std::pair<int, pts_t>(1, 0)); /* resync */
++				m_cue->m_lock.Unlock();
++			}
+ 			eRdLocker l(m_cue->m_lock);
+ 			if (m_cue->m_skipmode_ratio)
+ 			{
+@@ -1896,6 +1904,13 @@ void eDVBChannel::cueSheetEvent(int event)
+ 				eDebug("[eDVBChannel] skipmode ratio is %lld:90000, bitrate is %d bit/s", m_cue->m_skipmode_ratio, bitrate);
+ 						/* i agree that this might look a bit like black magic. */
+ 				m_skipmode_n = 512*1024; /* must be 1 iframe at least. */
++#ifdef GTX_DVB_AV
++				/* Without an index (scrambled recording: the key frames cannot
++				 * be found in the data) a byte step shows a picture only when
++				 * it holds a whole key frame: read 1.5 s of the stream each time. */
++				if (bitrate / 8 * 3 / 2 > m_skipmode_n)
++					m_skipmode_n = bitrate / 8 * 3 / 2;
++#endif
+ // The / and * are done in order, resulting in a distinct integer
+ // truncation after bitrate / 8 / 90000
+ // I don't think that this is intended...
+@@ -1904,9 +1919,27 @@ void eDVBChannel::cueSheetEvent(int event)
+ 				m_skipmode_frames = m_cue->m_skipmode_ratio / 90000;
+ 				m_skipmode_m = (bitrate / 8) * (m_skipmode_frames / 8);
+ 				m_skipmode_frames_remainder = 0;
++#ifdef GTX_DVB_AV
++				m_skipmode_bitrate = bitrate;
++				m_skipmode_rate = m_skipmode_frames;
++				m_trick_last_offset = -1;
++				/* below 8x the byte step truncates to 0 (upstream winds from
++				 * 16x on): step one key frame and let the pacing set the speed */
++				if (abs(m_skipmode_frames) < 8)
++				{
++					m_skipmode_frames = m_skipmode_frames < 0 ? -1 : 1;
++					/* backwards a step must cover the span read forwards too,
++					 * or the byte steps (no index) repeat the same picture */
++					m_skipmode_m = m_skipmode_frames < 0 ? -m_skipmode_n : 0;
++				}
++#endif
+ 
+ 				if (m_cue->m_skipmode_ratio < 0)
+ 					m_skipmode_m -= m_skipmode_n;
++#ifdef GTX_DVB_AV
++				else if (m_skipmode_m < m_skipmode_n)
++					m_skipmode_m = m_skipmode_n;
++#endif
+ 
+ 				eDebug("[eDVBChannel] resolved to: %d %d", m_skipmode_m, m_skipmode_n);
+ 
+@@ -1919,6 +1952,11 @@ void eDVBChannel::cueSheetEvent(int event)
+ 			{
+ 				eDebug("[eDVBChannel] skipmode ratio is 0, normal play");
+ 				m_skipmode_frames = m_skipmode_n = m_skipmode_m = 0;
++#ifdef GTX_DVB_AV
++				m_skipmode_rate = 0;
++				m_skipmode_bitrate = 0;
++				m_trick_last_offset = -1;
++#endif
+ 			}
+ 		}
+ 		m_pvr_thread->setIFrameSearch(m_skipmode_n != 0);
+@@ -2045,6 +2083,35 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
+ 		}
+ 	}
+ 
++#ifdef GTX_DVB_AV
++	/* The GTX frame decoder shows the key frames as soon as they arrive (free
++	 * run while winding), so nothing holds the file push back: pace each jump
++	 * by the stream time it covers, or a rewind reaches the start at once. */
++	if (m_skipmode_m && m_skipmode_bitrate > 0 && m_skipmode_rate)
++	{
++		struct timespec ts;
++		clock_gettime(CLOCK_MONOTONIC, &ts);
++		int64_t now_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++		if (m_trick_last_offset >= 0)
++		{
++			int64_t moved = current_offset - m_trick_last_offset;
++			if (moved < 0)
++				moved = -moved;
++			int64_t target_ms = moved * 8 * 1000 / m_skipmode_bitrate / abs(m_skipmode_rate);
++			int64_t wait_ms = target_ms - (now_ms - m_trick_last_ms);
++			if (wait_ms > 2000)
++				wait_ms = 2000;
++			if (wait_ms > 0)
++			{
++				usleep(wait_ms * 1000);
++				now_ms += wait_ms;
++			}
++		}
++		m_trick_last_offset = current_offset;
++		m_trick_last_ms = now_ms;
++	}
++#endif
++
+ 	m_cue->m_lock.RdLock();
+ 
+ 	while (!m_cue->m_seek_requests.empty())
+diff --git a/lib/dvb/dvb.h b/lib/dvb/dvb.h
+index 3906259..6e23726 100644
+--- a/lib/dvb/dvb.h
++++ b/lib/dvb/dvb.h
+@@ -331,6 +331,13 @@ private:
+ 	void cueSheetEvent(int event);
+ 	ePtr<eConnection> m_conn_cueSheetEvent;
+ 	int m_skipmode_m, m_skipmode_n, m_skipmode_frames, m_skipmode_frames_remainder;
++#ifdef GTX_DVB_AV
++	/* pacing of the winding: the GTX frame decoder has no rate control */
++	int m_skipmode_bitrate = 0;
++	int m_skipmode_rate = 0; /* stream seconds per second, signed */
++	off_t m_trick_last_offset = -1;
++	int64_t m_trick_last_ms = 0;
++#endif
+ 
+ 	std::list<std::pair<off_t, off_t> > m_source_span;
+ 	void getNextSourceSpan(off_t current_offset, size_t bytes_read, off_t &start, size_t &size, int blocksize, int &sof);
+diff --git a/lib/dvb/filepush.cpp b/lib/dvb/filepush.cpp
+index a557a7b..231ed59 100644
+--- a/lib/dvb/filepush.cpp
++++ b/lib/dvb/filepush.cpp
+@@ -175,7 +175,11 @@ void eFilePushThread::thread()
+ 					continue;
+ 				}
+ 				else if (m_flags == 1) { // timeshift
++#ifdef GTX_DVB_AV
++					usleep(15000);  /* 15ms: the time shift follows the live end closely */
++#else
+ 					usleep(200000);  // 200 milliseconds
++#endif
+ 					continue;
+ 				}
+ 				else if (++eofcount < 10)
+@@ -211,6 +215,9 @@ void eFilePushThread::thread()
+ 						{
+ #if HAVE_HISILICON
+ 							usleep(100000);
++#endif
++#ifdef GTX_DVB_AV
++							usleep(2000); /* 2ms: a fast retry keeps the audio fed */
+ #endif
+ 							continue;
+ 						}
+diff --git a/lib/dvb/videoswdemux.cpp b/lib/dvb/videoswdemux.cpp
+index 5276b95..6435030 100644
+--- a/lib/dvb/videoswdemux.cpp
++++ b/lib/dvb/videoswdemux.cpp
+@@ -10,7 +10,15 @@
+ #include <linux/dvb/video.h>
+ #ifdef GTX_DVB_AV
+ #include <amvdec_ioc.h>
++#include <amvideo.h>
+ #include <lib/dvb/avsync_core.h>
++
++#ifndef TRICKMODE_NONE
++#define TRICKMODE_NONE 0x00
++#endif
++#ifndef TRICKMODE_I
++#define TRICKMODE_I 0x01
++#endif
+ #endif
+ 
+ #include <lib/base/cfile.h>
+@@ -161,10 +169,46 @@ int eDVBVideoSwDemux::start(int pid, Codec codec, int pcr_pid)
+ 	m_stop = false;
+ 	run();
+ 	eDebug("[eDVBVideoSwDemux] video PID %04x started", pid);
++#ifdef GTX_DVB_AV
++	/* a seek reopens the frame input: keep the winding mode */
++	if (m_trickmode)
++		applyTrickmode();
++#endif
+ 	return 0;
+ }
+ 
+ #ifdef GTX_DVB_AV
++void eDVBVideoSwDemux::setTrickmode(bool on)
++{
++	if (m_trickmode == on)
++		return;
++	m_trickmode = on;
++	applyTrickmode();
++}
++
++/* The frame decoder has no rate control. While winding, the cue skips through
++ * the file: decode only key frames (TRICKMODE_I) and show them as they come
++ * (free run), or the clock holds the skipped frames back and the picture stops. */
++void eDVBVideoSwDemux::applyTrickmode()
++{
++	if (!m_native_frame || m_fd_video < 0)
++	{
++		eDebug("[eDVBVideoSwDemux] trickmode %d deferred: no frame input", m_trickmode);
++		return;
++	}
++	if (::ioctl(m_fd_video, AMSTREAM_IOC_TRICKMODE, m_trickmode ? TRICKMODE_I : TRICKMODE_NONE) < 0)
++		eWarning("[eDVBVideoSwDemux] AMSTREAM_IOC_TRICKMODE %d: %m", m_trickmode);
++	if (m_pip)
++		return;
++	int fd = ::open("/dev/amvideo", O_RDWR | O_CLOEXEC);
++	if (fd < 0)
++		return;
++	if (::ioctl(fd, AMSTREAM_IOC_SET_FREERUN_MODE, m_trickmode ? 1 : 0) < 0)
++		eWarning("[eDVBVideoSwDemux] AMSTREAM_IOC_SET_FREERUN_MODE %d: %m", m_trickmode);
++	::close(fd);
++	eDebug("[eDVBVideoSwDemux] trickmode %s", m_trickmode ? "key frames, free run" : "off");
++}
++
+ void eDVBVideoSwDemux::flushFrameInput()
+ {
+ 	if (m_pid > 0 && start(m_pid, m_codec, m_pcr_pid) < 0)
+@@ -210,6 +254,16 @@ void eDVBVideoSwDemux::stop()
+ 			CFile::writeStr("/sys/class/video/disable_videopip", "1");
+ 			CFile::writeStr("/sys/class/video/pip_global_output", "0");
+ 		}
++		else if (m_trickmode)
++		{
++			/* free run belongs to the video layer: never leave it to the next service */
++			int fd = ::open("/dev/amvideo", O_RDWR | O_CLOEXEC);
++			if (fd >= 0)
++			{
++				::ioctl(fd, AMSTREAM_IOC_SET_FREERUN_MODE, 0);
++				::close(fd);
++			}
++		}
+ 		::close(m_fd_video);
+ 		m_fd_video = -1;
+ 	}
+@@ -284,6 +338,13 @@ void eDVBVideoSwDemux::feed(const uint8_t *data, size_t length)
+ 				continue;
+ 			if (cc != ((m_cc + 1) & 0x0f))
+ 			{
++#ifdef GTX_DVB_AV
++				/* winding: every key frame comes from another place of the
++				 * file, so the counter jumps; a payload start still ends the
++				 * complete key frame before it */
++				if (m_trickmode && (packet[1] & 0x40) && !m_pes_broken)
++					writeFrame();
++#endif
+ 				m_pes.clear();
+ 				m_pes_broken = true;
+ 			}
+@@ -337,7 +398,13 @@ void eDVBVideoSwDemux::writeFrame()
+ 	 * service from the frames before, ahead of the audio */
+ 	if (!m_synced)
+ 	{
++#ifdef GTX_DVB_AV
++		/* winding pushes key frames only: each one is an entry point for the
++		 * key frame decoder, whether IDR or not */
++		if (entryPoint(es, left) || m_trickmode)
++#else
+ 		if (entryPoint(es, left))
++#endif
+ 		{
+ 			m_synced = true;
+ 			eDebug("[eDVBVideoSwDemux] video PID %04x entry point", m_pid);
+diff --git a/lib/dvb/videoswdemux.h b/lib/dvb/videoswdemux.h
+index 3a4f500..a64742f 100644
+--- a/lib/dvb/videoswdemux.h
++++ b/lib/dvb/videoswdemux.h
+@@ -32,6 +32,8 @@ public:
+ 	eDVBVideoSwDemux(eDVBDemux *demux, bool pip);
+ 	void flushFrameInput();
+ 	int getFrameInputPTS(pts_t &now) const;
++	/* winding: the decoder shows only key frames, free of the clock */
++	void setTrickmode(bool on);
+ #endif
+ 
+ private:
+@@ -70,6 +72,8 @@ private:
+ #ifdef GTX_DVB_AV
+ 	bool m_pip = false;
+ 	bool m_native_frame = false;
++	bool m_trickmode = false;
++	void applyTrickmode();
+ 	std::atomic<int64_t> m_submitted_pts{-1};
+ #endif
+ 	std::vector<uint8_t> m_partial;
+diff --git a/lib/service/servicedvb.cpp b/lib/service/servicedvb.cpp
+index 83d3a4b..c809d4a 100644
+--- a/lib/service/servicedvb.cpp
++++ b/lib/service/servicedvb.cpp
+@@ -1425,6 +1425,36 @@ void eDVBServicePlay::serviceEventTimeshift(int event)
+ 			m_event((iPlayableService*)this, evSOF);
+ 		break;
+ 	case eDVBServicePMTHandler::eventEOF:
++#ifdef GTX_DVB_AV
++		/* The file push reports EOF while it waits during winding and pauses;
++		 * such an event arrives after the play resumed in the middle of the
++		 * buffer. Go live only at the end, or when EOF goes on for 3 s. */
++		if (m_timeshift_active && !m_is_paused && m_skipmode == 0)
++		{
++			pts_t pos = 0, len = 0;
++			struct timespec ts;
++			clock_gettime(CLOCK_MONOTONIC, &ts);
++			int64_t now_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++			/* the decoder has no position yet right after a seek: an EOF then
++			 * comes from before the seek */
++			if (m_timeshift_seek_ms && now_ms - m_timeshift_seek_ms < 2000)
++			{
++				eDebug("[eDVBServicePlay] time shift EOF right after a seek ignored");
++				break;
++			}
++			if (!getPlayPosition(pos) && !getLength(len) && len > 0 && pos + 3 * 90000 < len)
++			{
++				if (!m_timeshift_eof_since_ms)
++					m_timeshift_eof_since_ms = now_ms;
++				if (now_ms - m_timeshift_eof_since_ms < 3000)
++				{
++					eDebug("[eDVBServicePlay] time shift EOF at %lld of %lld ignored", pos, len);
++					break;
++				}
++			}
++			m_timeshift_eof_since_ms = 0;
++		}
++#endif
+ 		if ((!m_is_paused) && (m_skipmode >= 0))
+ 		{
+ 			if (m_timeshift_file_next.empty())
+@@ -1726,10 +1756,40 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
+ 		skipmode = ratio;
+ 		ffratio = 1;
+ 	}
++#ifdef GTX_DVB_AV
++	/* The GTX frame decoder has no rate control: 2x..8x wind by skipping as well. */
++	if (ratio > 1 && ratio <= 8)
++	{
++		skipmode = ratio;
++		ffratio = 1;
++	}
++#endif
+ 
+ 	if (m_skipmode != skipmode)
+ 	{
+ 		eDebug("[eDVBServicePlay] setFastForward setting cue skipmode to %d", skipmode);
++#ifdef GTX_DVB_AV
++		/* Snapshot pos+wallclock at skipmode entry/rate-change so
++		 * getPlayPosition can extrapolate while the decoder runs free. */
++		if (skipmode != 0) {
++			pts_t cur = 0;
++			/* Already in skipmode: use the running estimate, else the play position. */
++			if (m_skipmode != 0 && m_pos_before_skipmode > 0) {
++				struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
++				int64_t now_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++				int64_t elapsed_ms = now_ms - m_skipmode_entry_ms;
++				cur = m_pos_before_skipmode + (pts_t)elapsed_ms * 90 * m_skipmode;
++			} else {
++				getPlayPosition(cur);
++			}
++			if (cur > 0) {
++				m_pos_before_skipmode = cur;
++				struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
++				m_skipmode_entry_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++				eDebug("[eDVBServicePlay] skipmode anchor: pos=%lld rate=%d", m_pos_before_skipmode, skipmode);
++			}
++		}
++#endif
+ 		if (m_cue)
+ 		{
+ 			long long _skipmode = skipmode;
+@@ -1744,6 +1804,18 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
+ 		}
+ 	}
+ 
++#ifdef GTX_DVB_AV
++	/* read the position while m_skipmode still selects the winding estimate */
++	if (final_seek)
++	{
++		RESULT r = getPlayPosition(pos);
++		eDebug("[eDVBServicePlay] setFastForward trickplay stopped .. ret %d, pos %lld", r, pos);
++	}
++	m_skipmode = skipmode;
++	/* winding left: future positions come from the decoder again */
++	if (skipmode == 0)
++		m_pos_before_skipmode = 0;
++#else
+ 	m_skipmode = skipmode;
+ 
+ 	if (final_seek)
+@@ -1751,6 +1823,7 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
+ 		RESULT r = getPlayPosition(pos);
+ 		eDebug("[eDVBServicePlay] setFastForward trickplay stopped .. ret %d, pos %lld", r, pos);
+ 	}
++#endif
+ 
+ 	m_fastforward = ffratio;
+ 
+@@ -1865,6 +1938,13 @@ RESULT eDVBServicePlay::unpause()
+ 
+ RESULT eDVBServicePlay::seekTo(pts_t to)
+ {
++#ifdef GTX_DVB_AV
++	{
++		struct timespec ts;
++		clock_gettime(CLOCK_MONOTONIC, &ts);
++		m_timeshift_seek_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++	}
++#endif
+ 	eDebug("[eDVBServicePlay] seekTo %lld", to);
+ 
+ 	if (!m_decode_demux)
+@@ -1887,6 +1967,13 @@ RESULT eDVBServicePlay::seekTo(pts_t to)
+ 
+ RESULT eDVBServicePlay::seekRelative(int direction, pts_t to)
+ {
++#ifdef GTX_DVB_AV
++	{
++		struct timespec ts;
++		clock_gettime(CLOCK_MONOTONIC, &ts);
++		m_timeshift_seek_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++	}
++#endif
+ 	eDebug("[eDVBServicePlay] seekRelative %d, %lld", direction, to);
+ 
+ 	if (!m_decode_demux)
+@@ -1924,6 +2011,24 @@ RESULT eDVBServicePlay::getPlayPosition(pts_t &pos)
+ 	if ((m_timeshift_enabled ? m_service_handler_timeshift : m_service_handler).getPVRChannel(pvr_channel))
+ 		return -1;
+ 
++#ifdef GTX_DVB_AV
++	/* While winding the decoder clock runs free: extrapolate the position
++	 * from the entry anchor and the rate, clamped to length - 1 s. */
++	if (m_skipmode != 0 && m_pos_before_skipmode > 0 && m_skipmode_entry_ms > 0) {
++		struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
++		int64_t now_ms = (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++		int64_t elapsed_ms = now_ms - m_skipmode_entry_ms;
++		pos = m_pos_before_skipmode + (pts_t)elapsed_ms * 90 * m_skipmode;  /* signed for rewind */
++		if (pos < 0)
++			pos = 0;
++		/* not at the end, so the EOF action does not trigger at once */
++		pts_t len = 0;
++		if (pvr_channel->getLength(len) == 0 && len > 90000 && pos > len - 90000)
++			pos = len - 90000;
++		return 0;
++	}
++#endif
++
+ 	int r = 0;
+ 	bool got_decoder_pts = false;
+ 
+diff --git a/lib/service/servicedvb.h b/lib/service/servicedvb.h
+index cd3ca08..f79693e 100644
+--- a/lib/service/servicedvb.h
++++ b/lib/service/servicedvb.h
+@@ -285,6 +285,14 @@ protected:
+ 	int m_skipmode;
+ 	int m_fastforward;
+ 	int m_slowmotion;
++#ifdef GTX_DVB_AV
++	/* position while winding: the anchor and when it was taken */
++	pts_t m_pos_before_skipmode = 0;
++	int64_t m_skipmode_entry_ms = 0;
++	/* the first of a run of time shift EOF events inside the buffer */
++	int64_t m_timeshift_eof_since_ms = 0;
++	int64_t m_timeshift_seek_ms = 0;
++#endif
+ 
+ 		/* tap */
+ 
+-- 
+2.39.5
+

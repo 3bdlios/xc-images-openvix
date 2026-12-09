@@ -1,0 +1,5287 @@
+[
+  {
+    "package": "7zip",
+    "filename": "7zip_26.05-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 615608,
+    "sha256": "6909d7d0072b7e66a1998527b865d0c62f413990f16b6eaec3d4cecf6ef3d5eb"
+  },
+  {
+    "package": "aio-grab",
+    "filename": "aio-grab_2.0+git143+d63b2790+d63b2790eb-r0.xc3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39320,
+    "sha256": "c5702daf3bd7684064c166f4a54f54ae42e96e863be08b1faf72ffde475aa6a2"
+  },
+  {
+    "package": "alsa-conf",
+    "filename": "alsa-conf_1.2.16.1-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 18162,
+    "sha256": "6cbe2c58ca637432e9c518b7bef471eb04f64df8c4d457aa6f33a0ff43a28b89"
+  },
+  {
+    "package": "alsa-plugins",
+    "filename": "alsa-plugins_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 734,
+    "sha256": "1e7b5402fcdb2b0dd068c4ca4d05c4b2375fd9739722d5deeaa32f41525eb02f"
+  },
+  {
+    "package": "alsa-state",
+    "filename": "alsa-state_0.2.0-r0.11_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1674,
+    "sha256": "8f214147879ae63ac06d810a6272feb1e1b41152d08b2d95e7ac58da5fedc7d7"
+  },
+  {
+    "package": "alsa-states",
+    "filename": "alsa-states_0.2.0-r0.11_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 904,
+    "sha256": "bf421bb1acbe940d77e493ec59c175a6131e268896e90f26b9c5018fe996ff3a"
+  },
+  {
+    "package": "alsa-ucm-conf",
+    "filename": "alsa-ucm-conf_1.2.16.1-r0_all.ipk",
+    "arch": "all",
+    "size": 123194,
+    "sha256": "0929d1e098d23c4a41e5ad2f50641415f1b34ecca97e58e62328be10975e6587"
+  },
+  {
+    "package": "alsa-utils-alsactl",
+    "filename": "alsa-utils-alsactl_1.2.16-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 62858,
+    "sha256": "1f4940b1e61030b31f8fa6b4eb2dc589a57330d270b579f940b0f19c0077241f"
+  },
+  {
+    "package": "alsa-utils-amixer",
+    "filename": "alsa-utils-amixer_1.2.16-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20626,
+    "sha256": "132d0c2ef84f781152c5085bdb1d425f545912a674d8a5ed404ca70673616d3c"
+  },
+  {
+    "package": "alsa-utils-aplay",
+    "filename": "alsa-utils-aplay_1.2.16-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 30580,
+    "sha256": "ab7aa715a6b95ca3b4ab2e508988dd6708cfdb668a07ac23a536f91eddc98437"
+  },
+  {
+    "package": "autofs",
+    "filename": "autofs_5.1.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 243100,
+    "sha256": "9e561aa8a4317f701366555530a9f9aaf914576cbcf8d45ca6c8e08990ae1cf7"
+  },
+  {
+    "package": "avahi-daemon",
+    "filename": "avahi-daemon_0.9~rc5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 58638,
+    "sha256": "fdd293fbf8666ebe0871c61e80d92567e864237322a600fe5fd1dfed1d72102f"
+  },
+  {
+    "package": "avahi-libnss-mdns",
+    "filename": "avahi-libnss-mdns_0.15.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12664,
+    "sha256": "0a0d2c88e6afe9aef7c2225107fc2d2d11782db1a8041fcf672bbc0076af2f92"
+  },
+  {
+    "package": "base-files",
+    "filename": "base-files_3.0.14-r69_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3764,
+    "sha256": "7353d2f2d7af7a15153bd013186a59036c41d7bf03a4dd5402bfc792a6fe8391"
+  },
+  {
+    "package": "base-passwd",
+    "filename": "base-passwd_3.6.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1258,
+    "sha256": "eb628a9e634c41566b06ba7bdb857bd05c8a28c66a8dba93b09203c039d000ad"
+  },
+  {
+    "package": "bash",
+    "filename": "bash_5.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 537310,
+    "sha256": "6231e79b9bb43018c6897d406405885491df52d442570dab4208583165cf5862"
+  },
+  {
+    "package": "bash-locale-de",
+    "filename": "bash-locale-de_5.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60728,
+    "sha256": "7d1b1f53d54972eb15bbe4c058f3743791b1e938662dbe1b5a065122d74fb25c"
+  },
+  {
+    "package": "bash-locale-fr",
+    "filename": "bash-locale-fr_5.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 62308,
+    "sha256": "5110aa26bdb732446572233689afd2879207ac13843a342c535953401b07c861"
+  },
+  {
+    "package": "blindscan-s2",
+    "filename": "blindscan-s2_1+git14+29898160+2989816405-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11838,
+    "sha256": "619fae476aa5d9f8f72d01679edcab2edbbea813b625cb83ef5e91c80b3f1d1d"
+  },
+  {
+    "package": "bluez-alsa",
+    "filename": "bluez-alsa_1.4.0-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 58202,
+    "sha256": "222c821bd44782058b64092e2006d4ce26a704000a70f02942d0e24c29f161f6"
+  },
+  {
+    "package": "bluez-conf",
+    "filename": "bluez-conf_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2708,
+    "sha256": "37e0725ff76594bed54c5742e9b4529ee351b785d9953c358dcebe85155e5ee5"
+  },
+  {
+    "package": "bluez-hidd",
+    "filename": "bluez-hidd_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60688,
+    "sha256": "7dbfca5f1819b4bacb7fe98efcfda3bc0a582bfa5ebc59d7ce9f7e5ed6b9d11d"
+  },
+  {
+    "package": "bluez5",
+    "filename": "bluez5_5.87-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1386166,
+    "sha256": "9e319931fb86b3508199eb550ae1cd13b58887e3b1af297ad31d147148a26a5e"
+  },
+  {
+    "package": "bluez5-testtools",
+    "filename": "bluez5-testtools_5.87-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 31024,
+    "sha256": "8f184800a648b4017b4036958078878b4c2a8f32f8e2eb6cf77ec662f34ad5d1"
+  },
+  {
+    "package": "btinit",
+    "filename": "btinit_1.0-r7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3192,
+    "sha256": "b6f24e900deadebc02541dbf79feeead15246a8750e77556b819c3f14b500c33"
+  },
+  {
+    "package": "busybox",
+    "filename": "busybox_1.38.0-r0.7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 499390,
+    "sha256": "6c1d40fac89daa5025cccef09ee332a62e2675a94b6e0109d5155801720b0be1"
+  },
+  {
+    "package": "busybox-inetd",
+    "filename": "busybox-inetd_1.38.0-r0.7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1820,
+    "sha256": "0f6145e9259c3a4a29c207ce2641815372c1d417c7ffba8b3d4c09707698dd2e"
+  },
+  {
+    "package": "busybox-syslog",
+    "filename": "busybox-syslog_1.38.0-r0.7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2688,
+    "sha256": "a8ba2ad473a0ccc7eb6d89aed81b088380c55979d234fe562a5c052fb54ca426"
+  },
+  {
+    "package": "busybox-telnetd",
+    "filename": "busybox-telnetd_1.38.0-r0.7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1502,
+    "sha256": "364f71fbe66358105db663a20cd832d45cd044084e4a4db13c0107185f8caf99"
+  },
+  {
+    "package": "busybox-udhcpc",
+    "filename": "busybox-udhcpc_1.38.0-r0.7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1750,
+    "sha256": "a49afbae2524b30a134629cfad803187febe01b2cd7db267fea0fbf3d417a91e"
+  },
+  {
+    "package": "bzip2",
+    "filename": "bzip2_1.0.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20952,
+    "sha256": "1f817cefb9ad997be47d357d5b8aae12701580980fd08ff5dfe5e06abefd8a62"
+  },
+  {
+    "package": "ca-certificates",
+    "filename": "ca-certificates_20260816-r0_all.ipk",
+    "arch": "all",
+    "size": 112360,
+    "sha256": "3abec44dee83e01086b1da0930f4f2294aaaa051c6ddc4a75de5a6231f7a276d"
+  },
+  {
+    "package": "coreutils-truefalse",
+    "filename": "coreutils-truefalse_9.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23188,
+    "sha256": "f2c3359e51ab9268c4f09f494bca20a72d60fa60675bf3c62c1f3d84de4b071a"
+  },
+  {
+    "package": "cronie",
+    "filename": "cronie_1.7.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 50634,
+    "sha256": "7c7e1551e52ce114f0d4079c491a41820617898ab8371fcd468045c1a84c6065"
+  },
+  {
+    "package": "dav1d",
+    "filename": "dav1d_1.5.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 390334,
+    "sha256": "281821f572ac08d663cd0d82f776a3539cb5a938bf3344dd8a95945f21c02d7a"
+  },
+  {
+    "package": "dbus-1",
+    "filename": "dbus-1_1.16.2-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 115468,
+    "sha256": "fb6854121f82e5e709e1657d8d9128c51f3ab9f1fcca74d07e9233001660cc60"
+  },
+  {
+    "package": "dbus-common",
+    "filename": "dbus-common_1.16.2-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5498,
+    "sha256": "f1827c2c71f101404b159474f249fa8793295d3a23a98bc1130325e20bdddea2"
+  },
+  {
+    "package": "dbus-tools",
+    "filename": "dbus-tools_1.16.2-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19968,
+    "sha256": "bb95439027f3731b60f86400f084211b55f2ccb312480caf8e6e8acc2e1eb9fc"
+  },
+  {
+    "package": "dosfstools",
+    "filename": "dosfstools_4.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 59304,
+    "sha256": "b9e1c1ca63c0d2e25dad0833579bb4ee6b721ce2a3be8f866531de57ba0a929a"
+  },
+  {
+    "package": "dropbear",
+    "filename": "dropbear_2026.94-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 190888,
+    "sha256": "0c3ceccf4c2b96d73acef763d1cf8d5f2389acceeddc6a42ec8a83c9fbd16dd6"
+  },
+  {
+    "package": "e2fsprogs",
+    "filename": "e2fsprogs_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 141690,
+    "sha256": "d19f68f45c06bb0fa36a699d2cfc9390db3a46dc04955029830ad91b6643862f"
+  },
+  {
+    "package": "e2fsprogs-badblocks",
+    "filename": "e2fsprogs-badblocks_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12540,
+    "sha256": "9e59af67b51b63e0b435de99e1fe4e1484f28f267e29ef3f347f4a6c87421304"
+  },
+  {
+    "package": "e2fsprogs-dumpe2fs",
+    "filename": "e2fsprogs-dumpe2fs_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12100,
+    "sha256": "764f26fe31ba4d1082d6aaed3d88f3bbcfc7dd8cd44258871274a1e5052ea100"
+  },
+  {
+    "package": "e2fsprogs-e2fsck",
+    "filename": "e2fsprogs-e2fsck_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 141802,
+    "sha256": "520dc6baceac02c483c3d8509f4449aaa742a62de5fa6107848608bf44716ac4"
+  },
+  {
+    "package": "e2fsprogs-mke2fs",
+    "filename": "e2fsprogs-mke2fs_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 61730,
+    "sha256": "a5cbacfbca46709a6a67d57637f992603176ad5d6f534e7a3d048e1ba6099ed8"
+  },
+  {
+    "package": "e2fsprogs-resize2fs",
+    "filename": "e2fsprogs-resize2fs_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 28022,
+    "sha256": "d07f43df99c7e74deda1d9a9ec64a64ab8f1eadf115ba0b013f70ddb78c7784f"
+  },
+  {
+    "package": "e2fsprogs-tune2fs",
+    "filename": "e2fsprogs-tune2fs_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 50166,
+    "sha256": "7d1b4e0fae4f3c6ee8c02abe4b7ad4241f1fd2db56723bc0575716308d91b08c"
+  },
+  {
+    "package": "early-configure",
+    "filename": "early-configure_20101009-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 720,
+    "sha256": "6a83085babc73961990ee7c1572376a6c2dfffcc8e5220aaf1f10718b320b329"
+  },
+  {
+    "package": "edid-decode",
+    "filename": "edid-decode_1.0+git720+5332a3b0+5332a3b760-r3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 127416,
+    "sha256": "f791d74fe382db63386be53ef5de589864b0b5907122c8b03e127ecc2248a2f0"
+  },
+  {
+    "package": "elfutils",
+    "filename": "elfutils_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 376468,
+    "sha256": "4ebb9f50abdefe6bc3c5a7f7536a82c6d458593620bd6d28203bc8f193c5e1b3"
+  },
+  {
+    "package": "elfutils-locale-de",
+    "filename": "elfutils-locale-de_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8566,
+    "sha256": "90ee3255163c6c4dc95438295dc52cbc6670760ab43d86a006e585d4a8634809"
+  },
+  {
+    "package": "enigma-info",
+    "filename": "enigma-info_6.9-008_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1384,
+    "sha256": "4bf6815657e4e2555a7b4989a50f3c8d45e2b0177ac4745ba46357a9aa35d5e8"
+  },
+  {
+    "package": "enigma2",
+    "filename": "enigma2_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4083216,
+    "sha256": "2cace9f0493086c0b9f01749fb8b0fc2a23d85ab05e808bc1d1331745ddda62e"
+  },
+  {
+    "package": "enigma2-fonts",
+    "filename": "enigma2-fonts_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 747792,
+    "sha256": "b8c80307447f5d4b70d8cca5c54e804d95cec2f8c7fecd91c721263a017ee02f"
+  },
+  {
+    "package": "enigma2-locale-ar",
+    "filename": "enigma2-locale-ar_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 149204,
+    "sha256": "9562aa9cb6e6575b3bd5746a365084af1d66cb3950a86ffdf82b12e401513a75"
+  },
+  {
+    "package": "enigma2-locale-bg",
+    "filename": "enigma2-locale-bg_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 20258,
+    "sha256": "5370f8e1a0463a12220e559b69d63c9dc26723011761828de827c95c726e9283"
+  },
+  {
+    "package": "enigma2-locale-ca",
+    "filename": "enigma2-locale-ca_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 10756,
+    "sha256": "ed358b1fef9a1ec840d487055e8417116ead172c81750d88901da7aab1a154c8"
+  },
+  {
+    "package": "enigma2-locale-cs",
+    "filename": "enigma2-locale-cs_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 52782,
+    "sha256": "b26b8c865effb0fcae6a84df40f43c5c3702675c53191fe557920f85a7b6d8da"
+  },
+  {
+    "package": "enigma2-locale-da",
+    "filename": "enigma2-locale-da_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 27156,
+    "sha256": "ab8ea71f78eb07edff8df1f7ff7ac5856076f04d3ee06a53986f307009256710"
+  },
+  {
+    "package": "enigma2-locale-de",
+    "filename": "enigma2-locale-de_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 170156,
+    "sha256": "64188f3ba16c0f90f8d3322141d564c0d1457c5382aeffebf8573f13d2ce5a9a"
+  },
+  {
+    "package": "enigma2-locale-el",
+    "filename": "enigma2-locale-el_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 83892,
+    "sha256": "7a1c6f8def19b283bfaee53195d497cd53c7eb551cd9c996070354702f71681e"
+  },
+  {
+    "package": "enigma2-locale-en",
+    "filename": "enigma2-locale-en_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 46526,
+    "sha256": "6b7dae848d718d0d82b6190438b9ad83a83d8df4440402744cb0702bde2bc310"
+  },
+  {
+    "package": "enigma2-locale-en-au",
+    "filename": "enigma2-locale-en-au_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 57016,
+    "sha256": "213b0cbc26f97dbaa3c73537be6837b6187cbf3170200978082899efbc661651"
+  },
+  {
+    "package": "enigma2-locale-en-gb",
+    "filename": "enigma2-locale-en-gb_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 58292,
+    "sha256": "89074bbbcbbc5485457886e8942b95c552e696af875d684c7b759d65ab4e9c4e"
+  },
+  {
+    "package": "enigma2-locale-es",
+    "filename": "enigma2-locale-es_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 176344,
+    "sha256": "01b1aa9677a7e3e25e9e8df7cffba6595c4aad4ca3bcee952f9bb6200fd004c4"
+  },
+  {
+    "package": "enigma2-locale-et",
+    "filename": "enigma2-locale-et_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 115448,
+    "sha256": "1fc73b2d566ac411817705f3ebea58012132844afcb7e7679c63b1b39606fd0d"
+  },
+  {
+    "package": "enigma2-locale-fa",
+    "filename": "enigma2-locale-fa_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19098,
+    "sha256": "c4ea44bdc0190c916e3c906a38051472018b085aa8782e301412f06ff74b7a1f"
+  },
+  {
+    "package": "enigma2-locale-fi",
+    "filename": "enigma2-locale-fi_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 182006,
+    "sha256": "784f965f6216ea12b19bfeaad640ac2389c091c6861d1474909cefd7c065d0a8"
+  },
+  {
+    "package": "enigma2-locale-fr",
+    "filename": "enigma2-locale-fr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 163220,
+    "sha256": "b918e9994f432906215cc60182fccaef59f04aa5376ff48d3944163b35c1d173"
+  },
+  {
+    "package": "enigma2-locale-fy",
+    "filename": "enigma2-locale-fy_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 18580,
+    "sha256": "f69e5aa1d55ec1ebade2fa4d8dff2621ee1085a86330b683e76cfbb96d83ab9f"
+  },
+  {
+    "package": "enigma2-locale-he",
+    "filename": "enigma2-locale-he_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 16222,
+    "sha256": "448acf162be7a2d139f61db364060ca020f74675b785fa7be839f9b4b63ac979"
+  },
+  {
+    "package": "enigma2-locale-hr",
+    "filename": "enigma2-locale-hr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 11882,
+    "sha256": "b2a24e404e122555b47d8582e905f2d74666fd1e2742485f9d91800f984c4eb0"
+  },
+  {
+    "package": "enigma2-locale-hu",
+    "filename": "enigma2-locale-hu_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 25926,
+    "sha256": "2136dd0d7f6f9f3558f1c1c3c905aaf8e43c3bdf7028250facbe5a0f4c53d7df"
+  },
+  {
+    "package": "enigma2-locale-is",
+    "filename": "enigma2-locale-is_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 24858,
+    "sha256": "7a09d8cc74bc760aec55c4c92a7c5ba6833d593e2ee2a4e05261e24b36a38f8c"
+  },
+  {
+    "package": "enigma2-locale-it",
+    "filename": "enigma2-locale-it_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 158008,
+    "sha256": "1706e901b94637d071c9e9a6b6de82f6b54293b9e3ca8f01d19a265f4c703ab7"
+  },
+  {
+    "package": "enigma2-locale-ku",
+    "filename": "enigma2-locale-ku_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 30644,
+    "sha256": "495afd3ddb0fc3ac805580501dda6b20715ed7780f6e68e2ba663e13598575dc"
+  },
+  {
+    "package": "enigma2-locale-lt",
+    "filename": "enigma2-locale-lt_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 25494,
+    "sha256": "62466fb7719c5117ae896051362af63af4ee648abcde0e5b366208363a118f9f"
+  },
+  {
+    "package": "enigma2-locale-lv",
+    "filename": "enigma2-locale-lv_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19482,
+    "sha256": "88c70e44a2870fbdcbfd4822f2428a932d35781de10e4826807858e8736c115b"
+  },
+  {
+    "package": "enigma2-locale-meta",
+    "filename": "enigma2-locale-meta_1.0-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 662,
+    "sha256": "99ef03e4423407937bd0722d2bec8817e7c29f9fc239f056978d0788b090f15a"
+  },
+  {
+    "package": "enigma2-locale-nb",
+    "filename": "enigma2-locale-nb_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3500,
+    "sha256": "1c3facd675f620ac62c727b91bc3835f6d756120c00be6de16d4117934891697"
+  },
+  {
+    "package": "enigma2-locale-nl",
+    "filename": "enigma2-locale-nl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 176928,
+    "sha256": "5da2d5d260e83ffd855c131a4381c10168cfcd90571be0524a0a21188321d86a"
+  },
+  {
+    "package": "enigma2-locale-pl",
+    "filename": "enigma2-locale-pl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 39592,
+    "sha256": "0970d06c4942e4788adb636d94f4644c0568392a859e4d511bb96a453a96b9cb"
+  },
+  {
+    "package": "enigma2-locale-pt",
+    "filename": "enigma2-locale-pt_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 27418,
+    "sha256": "c40a8151b05daaa23a9a0ce598caccd50c0880dc5d89ad8c9306559969949ee3"
+  },
+  {
+    "package": "enigma2-locale-pt-br",
+    "filename": "enigma2-locale-pt-br_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 40986,
+    "sha256": "5581bf49bd43561ddf5a150aaf6b0f18d355c79e604e6653c5ee04a9357d5604"
+  },
+  {
+    "package": "enigma2-locale-ro",
+    "filename": "enigma2-locale-ro_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 84354,
+    "sha256": "ad840d8e7a081e5b310fed1486237a6aecdc997b8b7296f5f2fce4e2c7a721d9"
+  },
+  {
+    "package": "enigma2-locale-ru",
+    "filename": "enigma2-locale-ru_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 154144,
+    "sha256": "7a805dcf380e71fe5e5aada03a9e5623eecdb9ddbf725f7a83787d8049179d94"
+  },
+  {
+    "package": "enigma2-locale-sk",
+    "filename": "enigma2-locale-sk_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 145122,
+    "sha256": "bd6de88ae7b155edbfd24c47ab79096e5a36eaa69cf2cb8502c70d554626f007"
+  },
+  {
+    "package": "enigma2-locale-sl",
+    "filename": "enigma2-locale-sl_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 26966,
+    "sha256": "cdf7c35da414a7f70e800e05019874d1a5dcbd30225bc7266d107ab7383a08e3"
+  },
+  {
+    "package": "enigma2-locale-sr",
+    "filename": "enigma2-locale-sr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 24686,
+    "sha256": "4f3aa03fa598d9c9b381081e183e1f5adac40b05defd9c0581c45dbbe52720d2"
+  },
+  {
+    "package": "enigma2-locale-sv",
+    "filename": "enigma2-locale-sv_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 67252,
+    "sha256": "94061ff6629e7fe2088c4be50307d4c234e10188e00af0228e3f56f7f0efdc18"
+  },
+  {
+    "package": "enigma2-locale-th",
+    "filename": "enigma2-locale-th_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 18126,
+    "sha256": "8d59773b617a1bd3beb0387e793a5af217fe0fa06926358c1a3a896e3252b111"
+  },
+  {
+    "package": "enigma2-locale-tr",
+    "filename": "enigma2-locale-tr_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 146264,
+    "sha256": "8ad7004407a9ac0f14b5e9b6f75dd6b7e88e58ba65ebb9d1002c6af7a4c365e9"
+  },
+  {
+    "package": "enigma2-locale-uk",
+    "filename": "enigma2-locale-uk_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 17162,
+    "sha256": "9bf21660883c949e7da1e4a0df28255ed62431893a863fe33aecd1a84bb64257"
+  },
+  {
+    "package": "enigma2-locale-zh-cn",
+    "filename": "enigma2-locale-zh-cn_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 133264,
+    "sha256": "2d6bbe27bc2eb21b8eee14828ef683b2822533da26576c091af6424e5f8af9b5"
+  },
+  {
+    "package": "enigma2-plugin-drivers-exfat",
+    "filename": "enigma2-plugin-drivers-exfat_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 552,
+    "sha256": "8ecb11428fc48c4a888bc3647208d53147899b832074e07b4a73b7be885aad31"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-ath9k-htc",
+    "filename": "enigma2-plugin-drivers-network-usb-ath9k-htc_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 598,
+    "sha256": "78cc83676d394c8b4cc116332a71e9c3f90a3807e5e3dbfe87c142ddd67b0b5b"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-carl9170",
+    "filename": "enigma2-plugin-drivers-network-usb-carl9170_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 580,
+    "sha256": "b3437e1d2934757e6c003f300940142a33f81d1531a2f7cc94961553be96ef52"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-r8188eu",
+    "filename": "enigma2-plugin-drivers-network-usb-r8188eu_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 612,
+    "sha256": "c9d1ef92d335c33fd5ca0743a92f3376c030dbf8f2b0c5833f611f95529f8ccf"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-r8712u",
+    "filename": "enigma2-plugin-drivers-network-usb-r8712u_1.0-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 584,
+    "sha256": "057709ac18a6c76524005dd66c89412067e2ef938f1b1cd25e76b20716530f86"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rt2500",
+    "filename": "enigma2-plugin-drivers-network-usb-rt2500_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 574,
+    "sha256": "3a5a4e8b1a7af7e1b54c0b455227f400a344acd97f52d9b0460a8a7f5ef144f8"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rt2800",
+    "filename": "enigma2-plugin-drivers-network-usb-rt2800_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 592,
+    "sha256": "3fed955616eb6324b08a9365c73a338d04797dfcaa4d6a3bbf7e4c8c986b0df4"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rt73",
+    "filename": "enigma2-plugin-drivers-network-usb-rt73_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 592,
+    "sha256": "f36d3944612055dc82075d484eae090599246716d91f335614f78ee6ba16d111"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rtl8187",
+    "filename": "enigma2-plugin-drivers-network-usb-rtl8187_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 572,
+    "sha256": "0009e63d998fd6ac1bcf49f5083c2dd95409d34fa6c0024ba794303c162db031"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rtl8192cu",
+    "filename": "enigma2-plugin-drivers-network-usb-rtl8192cu_1.0-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 618,
+    "sha256": "425aaa751674eacb5767313321364c99f2f23b032b15027c814df949297433ab"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-rtl8812au",
+    "filename": "enigma2-plugin-drivers-network-usb-rtl8812au_1.0-r1_all.ipk",
+    "arch": "all",
+    "size": 580,
+    "sha256": "a5d66720c61666e912c6cbdf2f5eb20c10685606f0d50e7e0dd4c4751e240924"
+  },
+  {
+    "package": "enigma2-plugin-drivers-network-usb-zd1211rw",
+    "filename": "enigma2-plugin-drivers-network-usb-zd1211rw_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 592,
+    "sha256": "b59cd330b664385162cb6b68d90d7a03475893f473b2ac13be032f7544a7a55a"
+  },
+  {
+    "package": "enigma2-plugin-drivers-ntfs-3g",
+    "filename": "enigma2-plugin-drivers-ntfs-3g_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 554,
+    "sha256": "e1bc26f783b8306f988ae1a3cf4d90de969f55b502311aa8699c8d0fef05b628"
+  },
+  {
+    "package": "enigma2-plugin-drivers-usbserial",
+    "filename": "enigma2-plugin-drivers-usbserial_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 578,
+    "sha256": "a2c49f4fb504b2e37512ee54230b86e040ed297a48430c7b6e58dae2b396ed20"
+  },
+  {
+    "package": "enigma2-plugin-extensions-addremote",
+    "filename": "enigma2-plugin-extensions-addremote_0.3.3-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 29080,
+    "sha256": "6aafd16696931c29adab0d01862e012231eab14eecbda0341667e1c706b10622"
+  },
+  {
+    "package": "enigma2-plugin-extensions-autotimer",
+    "filename": "enigma2-plugin-extensions-autotimer_V1.0-git1140+077bc9d0+077bc9d4db-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 388516,
+    "sha256": "24e73d64d33895c27287bd023ccaac1d92994e805b349d81e37d9edea4e15232"
+  },
+  {
+    "package": "enigma2-plugin-extensions-btdevicesmanager",
+    "filename": "enigma2-plugin-extensions-btdevicesmanager_V1.1-git130+ca7cbcb0+ca7cbcbb3f-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 36724,
+    "sha256": "d0ffaf60a4d895cc979657aa49cb12c29a08e8ba647eb9fa780ea2693b206ae3"
+  },
+  {
+    "package": "enigma2-plugin-extensions-epgimport",
+    "filename": "enigma2-plugin-extensions-epgimport_1.1+git317+7b28eb10+7b28eb1552-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 132570,
+    "sha256": "0b8d906738c246eb8a5f7ad15f723d7e30ed112ec0584303dd1255618094718d"
+  },
+  {
+    "package": "enigma2-plugin-extensions-epgsearch",
+    "filename": "enigma2-plugin-extensions-epgsearch_V1.0-git361+33a69bd0+33a69bdc47-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 70532,
+    "sha256": "685912bc5b45a7134878a502172e6f3784af841238b4b2dc7db5284844a81445"
+  },
+  {
+    "package": "enigma2-plugin-extensions-imdb",
+    "filename": "enigma2-plugin-extensions-imdb_V1.3-git369+f0df8e70+f0df8e7f8e-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 76174,
+    "sha256": "201f8fb7b7adc093ae782fa299d29ba86fa8b0358394be10070dde13c324250b"
+  },
+  {
+    "package": "enigma2-plugin-extensions-mediaplayer",
+    "filename": "enigma2-plugin-extensions-mediaplayer_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 34428,
+    "sha256": "8863a8505a321bc1b2d83f3704a321522ed046d66ca7053f237a383e749e8534"
+  },
+  {
+    "package": "enigma2-plugin-extensions-mediascanner",
+    "filename": "enigma2-plugin-extensions-mediascanner_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 5014,
+    "sha256": "f789269397b64f97ee3620baa25c1cb1d5f95ec58b6defc871bbfb322d671596"
+  },
+  {
+    "package": "enigma2-plugin-extensions-openwebif",
+    "filename": "enigma2-plugin-extensions-openwebif_2.4.1-git394+511bb060+511bb0659c-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1378578,
+    "sha256": "0f9d6adcfb6ae5d34b95893ece04bafb4d2b58967bc279fbc2d837fc63ced791"
+  },
+  {
+    "package": "enigma2-plugin-extensions-openwebif-themes",
+    "filename": "enigma2-plugin-extensions-openwebif-themes_2.4.1-git394+511bb060+511bb0659c-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 798992,
+    "sha256": "aa15eb646dfbbfa437aae5501607eef831d1d54ea61ce1ddb76dd6de672fa28d"
+  },
+  {
+    "package": "enigma2-plugin-extensions-pictureplayer",
+    "filename": "enigma2-plugin-extensions-pictureplayer_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 38030,
+    "sha256": "156b8d452f839031528399335256df031224fc1ff8dccaed93ab0437cf01ec05"
+  },
+  {
+    "package": "enigma2-plugin-font-wqy-microhei",
+    "filename": "enigma2-plugin-font-wqy-microhei_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2009700,
+    "sha256": "4eafebc7e14d6df8841060bded833755ecfbf80b277df3fd3dfbb7b5ad198b66"
+  },
+  {
+    "package": "enigma2-plugin-settings-defaultsat",
+    "filename": "enigma2-plugin-settings-defaultsat_6.9+git137+6b809e40+6b809e4e4d-r0_all.ipk",
+    "arch": "all",
+    "size": 47888,
+    "sha256": "da563480008b8ee94cad52bb49e196da6a4f09f0d2e6b06ab201fb8725d9026d"
+  },
+  {
+    "package": "enigma2-plugin-skins-openvix-simple-ten-eighty",
+    "filename": "enigma2-plugin-skins-openvix-simple-ten-eighty_6.9+git4286+dd902630+dd9026348e-r8_all.ipk",
+    "arch": "all",
+    "size": 1073174,
+    "sha256": "66497316474d023f20c8ad39c1edbf124e658e18b289c0e2466cfc1bd83af08a"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-autobouquetsmaker",
+    "filename": "enigma2-plugin-systemplugins-autobouquetsmaker_3.5-git1217+006a6190+006a619c45-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 380490,
+    "sha256": "8f8c2abe4c519dcd1c149184dfda17434b202cc69a6440da284c10d59aade807"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-blindscan",
+    "filename": "enigma2-plugin-systemplugins-blindscan_V1.0-git438+d7c648d0+d7c648db4b-r0.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 130896,
+    "sha256": "0942a611aa27f21ebb9c1df400e59259f9e72daf06673f84f821602b39aa4ee1"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-hotplug",
+    "filename": "enigma2-plugin-systemplugins-hotplug_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 10692,
+    "sha256": "e8d9a729f234b9d8ef5aceeb73cbed3241ebc3e1dcbc0e7ed0ae70c01de2dfcb"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-mphelp",
+    "filename": "enigma2-plugin-systemplugins-mphelp_V1.0-git95+632eb4c0+632eb4cfa7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 34248,
+    "sha256": "24cede5b68d0f9baef77efa1d5b265c98909531ff2dd79870cf65bc727761a46"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-multitranscodingsetup",
+    "filename": "enigma2-plugin-systemplugins-multitranscodingsetup_V1.0-git103+89a45240+89a452459b-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23392,
+    "sha256": "ade9055de338eb07d5d5e5da27533a2d57389c797d8be77c043dc4a79fe8c752"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-networkbrowser",
+    "filename": "enigma2-plugin-systemplugins-networkbrowser_V1.0-git330+d900e490+d900e494d7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 151374,
+    "sha256": "8467c20a52f67200614f3a8bbdd460a55371fb6c3b2381ba0463a2083f5875fe"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-opentvzapper",
+    "filename": "enigma2-plugin-systemplugins-opentvzapper_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 21516,
+    "sha256": "e7c21dfac516308aa91a4025096da5e8cf41d0c878139ca10750ee8c17476fcc"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-positionersetup",
+    "filename": "enigma2-plugin-systemplugins-positionersetup_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 47702,
+    "sha256": "47fe83bf701bcf80de16755363199375dd5999d2bdbea9b01a23e2827a450f78"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-satfinder",
+    "filename": "enigma2-plugin-systemplugins-satfinder_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 24708,
+    "sha256": "c7a49cf3e1fb63fde870d8ad16a4b735f61b4b13abaccf53e13b855b35d17d9e"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-serviceapp",
+    "filename": "enigma2-plugin-systemplugins-serviceapp_0.5+git262+f7dfb8b0+f7dfb8b51d-r7_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 156284,
+    "sha256": "515647ec78f402eb86da4f3578e30d40e6cb9c9b05e02403212e584885ac24a2"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-skinconfig",
+    "filename": "enigma2-plugin-systemplugins-skinconfig_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 8414,
+    "sha256": "c73f07a906f190fa9df769139d6f8664ea199a0463e9c875a2b185c0764dd52b"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-toolkit",
+    "filename": "enigma2-plugin-systemplugins-toolkit_V1.0-git24+c891f390+c891f398db-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5644,
+    "sha256": "bef8c79f765d419be2ad24c32802c5e401072562c91236ff4f43e100160d05e5"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-videoenhancement",
+    "filename": "enigma2-plugin-systemplugins-videoenhancement_6.9+git31693+755a1d30+755a1d378f-r1.xc1.xcve1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2878,
+    "sha256": "aff02b47c7df7eb3e53667e7ab09c671c1df22aa0d11938710f8825fe8bfdf10"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-videotune",
+    "filename": "enigma2-plugin-systemplugins-videotune_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 9306,
+    "sha256": "1b9e58b020a1a1fed72b8a6179571eaad38f7cd8ca9ef46a9718cf96c3acecea"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-vix",
+    "filename": "enigma2-plugin-systemplugins-vix_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 206542,
+    "sha256": "7ba4f7911b729a1b8d05c01007693006c8a5c51fa28560d30ae3d2806ed48e3d"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-wirelesslan",
+    "filename": "enigma2-plugin-systemplugins-wirelesslan_6.9+git31693+755a1d30+755a1d378f-r1.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 23132,
+    "sha256": "084303d2df6e346f0a1001ee173c3aaad27905ec18ebd3943d3f469aa299695a"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-xcvideosetup",
+    "filename": "enigma2-plugin-systemplugins-xcvideosetup_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2048,
+    "sha256": "57d53377ff712d74ca0d9e669454f19992fa978e6458cc9ba704b32ebdd86875"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-xmlupdate",
+    "filename": "enigma2-plugin-systemplugins-xmlupdate_V1.0-git50+2c31ce00+2c31ce004d-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22592,
+    "sha256": "77fe3ec89d5d7eea1d9bfaafdf214fb5690c9e2f2ee61aed688cd713753981b6"
+  },
+  {
+    "package": "enigma2-skindefault",
+    "filename": "enigma2-skindefault_1.0+git317+58b4e9a0+58b4e9a167-r3_all.ipk",
+    "arch": "all",
+    "size": 749418,
+    "sha256": "c1045bcf7993da956d799ac15f8d7089c679acc5bf3ce7294ed6d3afdf7647fc"
+  },
+  {
+    "package": "epgimport-sources",
+    "filename": "epgimport-sources_20260415-git12+4eaaa700+4eaaa70fca-r0_all.ipk",
+    "arch": "all",
+    "size": 4234,
+    "sha256": "f4afdbda0eb4132750a7cc305186d60605e33aeb770a2814043d895859138f6e"
+  },
+  {
+    "package": "ethtool",
+    "filename": "ethtool_7.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 269226,
+    "sha256": "48a02d9744a6c01d955767a73669a7634b8a6dfdef06fed8904b3bad85442d99"
+  },
+  {
+    "package": "eudev",
+    "filename": "eudev_3.2.15-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 322136,
+    "sha256": "02b15c5e1a6f810ec5397e727a4775b30cff587ff3d96b40c2f49158614c6560"
+  },
+  {
+    "package": "eudev-hwdb",
+    "filename": "eudev-hwdb_3.2.15-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1508918,
+    "sha256": "284b7a952d83bca0b986ee1a836559c8c3e76c9a6bf76c0968cd92aeeffeefaf"
+  },
+  {
+    "package": "exfat-dump",
+    "filename": "exfat-dump_1.4.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 28686,
+    "sha256": "76a447904e625c284d2153d4514deac2801f998c50cd832d05314d0e91519633"
+  },
+  {
+    "package": "exfat-fsck",
+    "filename": "exfat-fsck_1.4.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 41826,
+    "sha256": "6aa7db5bd1b2a41fb5cfff9107614656634b7b76fc427114c241329bf10557e0"
+  },
+  {
+    "package": "exfat-label",
+    "filename": "exfat-label_1.4.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23030,
+    "sha256": "a86cc3e59e6a5865729b0ff6e456aa10a71e34772f9322afae7f9f47679cbb0a"
+  },
+  {
+    "package": "exfat-mkfs",
+    "filename": "exfat-mkfs_1.4.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 862,
+    "sha256": "414ec8499b94b51e9d6330aa180a5687b89e34fdfef5174bd4ec86d22a4466c2"
+  },
+  {
+    "package": "exfatprogs",
+    "filename": "exfatprogs_1.4.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 69244,
+    "sha256": "bb318d331771bca77dbdd30b1b7d6548d6f66ecb3d0e1c1b544bd00698fbda50"
+  },
+  {
+    "package": "exteplayer3",
+    "filename": "exteplayer3_185+git176+d18720e0+d18720eaa5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 173368,
+    "sha256": "4a3fd06dd20490f9269a6900e6014272d82ca821f3ede5e0cbf0b1261b365a30"
+  },
+  {
+    "package": "faad2",
+    "filename": "faad2_2.11.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 228754,
+    "sha256": "8fca6d117649fd99923d02b232ddd5765952146b0cac8c20a07647e291e0f06c"
+  },
+  {
+    "package": "fake-hwclock",
+    "filename": "fake-hwclock_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2196,
+    "sha256": "2497f4908d9f00699c75b7433371cd6bcd25ac2de6cccbcc5b28fc8815f636c4"
+  },
+  {
+    "package": "ffmpeg",
+    "filename": "ffmpeg_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 256358,
+    "sha256": "59994b91acfc2b41b2b576192b8ca9ec19f749ec7b3ce3166e29bdaad03e47a4"
+  },
+  {
+    "package": "ffmpeg-ext-libs",
+    "filename": "ffmpeg-ext-libs_6.1.1-r4_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9559580,
+    "sha256": "39f2e709bc30e15e51d8bb2e46b581da9b0106cf99004bf4f07908dd68f4ff2b"
+  },
+  {
+    "package": "firmware-carl9170",
+    "filename": "firmware-carl9170_1.9.5-r0_all.ipk",
+    "arch": "all",
+    "size": 10494,
+    "sha256": "187b1815b4b4bce34beaae738e1794566a82c1d928461fb63f511d3174d29e6f"
+  },
+  {
+    "package": "firmware-htc7010",
+    "filename": "firmware-htc7010_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 35088,
+    "sha256": "4f8988729a5445edbc8a1560fd099d3827ad36b005e9ca70bdfab019ea99fbe3"
+  },
+  {
+    "package": "firmware-htc9271",
+    "filename": "firmware-htc9271_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 30730,
+    "sha256": "97d34199c4fb83235362301232db09a1bec875bf626eb119a4e5aebf8afc7b9c"
+  },
+  {
+    "package": "firmware-rt2870",
+    "filename": "firmware-rt2870_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 3332,
+    "sha256": "c65849ee971b225bf53533303c6617509efaf878742953a085b83b93041b83c3"
+  },
+  {
+    "package": "firmware-rt73",
+    "filename": "firmware-rt73_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 1838,
+    "sha256": "e01b352a863c577afc9456c82b0beb5529e7fb3cbc6d61ff8c6369ac472b9d61"
+  },
+  {
+    "package": "firmware-rtl8188eu",
+    "filename": "firmware-rtl8188eu_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 9280,
+    "sha256": "30871f0de36257a2f217963bf5536da3f1c17aa533ee9bd420e2f0119a1ef8d0"
+  },
+  {
+    "package": "firmware-rtl8192cu",
+    "filename": "firmware-rtl8192cu_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 8982,
+    "sha256": "724a08bc537fa8464386173776cafb12abb017fdbf6504ba6ec9fff5c96fbda7"
+  },
+  {
+    "package": "firmware-rtl8192cufw",
+    "filename": "firmware-rtl8192cufw_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 10014,
+    "sha256": "a5eba0b159f4675c2e0c981ab0805d4ef02e8e8aa6383ef417d59b459262404e"
+  },
+  {
+    "package": "firmware-rtl8712u",
+    "filename": "firmware-rtl8712u_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 66228,
+    "sha256": "1cefa158f59500d8b5e97e82d20d2a7a1425a15ac02ed1fcc8704a13d09cb2c2"
+  },
+  {
+    "package": "firmware-zd1211",
+    "filename": "firmware-zd1211_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 11254,
+    "sha256": "ea594dc2190ee71fdc3034541f70613b879caf384949b0285555376111f20dc4"
+  },
+  {
+    "package": "font-roboto-enigma",
+    "filename": "font-roboto-enigma_1.0+git317+58b4e9a0+58b4e9a167-r3_all.ipk",
+    "arch": "all",
+    "size": 191180,
+    "sha256": "249ed8579d76a9349cb206ed4896a7a0e56b9960b10fa6ebc9b1eca499000ea8"
+  },
+  {
+    "package": "font-valis-enigma",
+    "filename": "font-valis-enigma_2009.11.12-r0_all.ipk",
+    "arch": "all",
+    "size": 37378,
+    "sha256": "4a20148b68baf4e7750e040b877c3ac8352eab7a1bbd597f9c88511c4d9707ed"
+  },
+  {
+    "package": "fstrim-cron-vix",
+    "filename": "fstrim-cron-vix_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 1518,
+    "sha256": "64dd2850bd8ef45620dce7baaf9b187ce2cb399fdbfd034cb2e3d652b05b0eda"
+  },
+  {
+    "package": "fuse-exfat",
+    "filename": "fuse-exfat_1.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23874,
+    "sha256": "767f85b861002511c25c1b5fa8ddf80a4ba8181fe0a8c491b16af7e2e444c4c7"
+  },
+  {
+    "package": "fuse-utils",
+    "filename": "fuse-utils_2.9.9-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19960,
+    "sha256": "f541db77a033487c7c0c13c3194d90bf17eb06d65ad6e717ef9b41242c56711b"
+  },
+  {
+    "package": "glib-networking",
+    "filename": "glib-networking_2.90.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 52564,
+    "sha256": "4cc077be16b0870ed29a8eedaee4441a343f5d20caa7856b4fa69d3d3756b738"
+  },
+  {
+    "package": "glibc-gconv",
+    "filename": "glibc-gconv_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10402,
+    "sha256": "56030a8ea3c67d34daba950b5557f861dc87b3216fd33253f12cdefcff32567e"
+  },
+  {
+    "package": "glibc-gconv-cp1250",
+    "filename": "glibc-gconv-cp1250_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5990,
+    "sha256": "f0aca8dd157d2bf810337ab165bab8808b467cf7594465d45bae53addfe3f2d1"
+  },
+  {
+    "package": "glibc-gconv-ibm437",
+    "filename": "glibc-gconv-ibm437_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6012,
+    "sha256": "92fe524881ecd6b2bff364f6c91e86606d9548f127cf2feb958284e10339aba1"
+  },
+  {
+    "package": "glibc-gconv-ibm850",
+    "filename": "glibc-gconv-ibm850_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5996,
+    "sha256": "17c867b01d5f5a6e11155955075a88584e58e04b11680abef97fd4873c59880d"
+  },
+  {
+    "package": "glibc-gconv-ibm851",
+    "filename": "glibc-gconv-ibm851_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6042,
+    "sha256": "778296229c1e9e826c6e1c37c76cfae07f0a3df99a8a2a03e280407977eac9dd"
+  },
+  {
+    "package": "glibc-gconv-ibm852",
+    "filename": "glibc-gconv-ibm852_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6068,
+    "sha256": "8612e2c07202cba2850bff3ff20cbc5138eff2afaa5f2cb28342c7c2121a4123"
+  },
+  {
+    "package": "glibc-gconv-ibm855",
+    "filename": "glibc-gconv-ibm855_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6026,
+    "sha256": "32f84fc3e64cc271268936b60040a95979b797247db5ca360f14e6970cfbe57e"
+  },
+  {
+    "package": "glibc-gconv-ibm857",
+    "filename": "glibc-gconv-ibm857_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5994,
+    "sha256": "e96baea6bceb941095477d7e98ac95f3a17dfb38c8c768712aff9eccbade617a"
+  },
+  {
+    "package": "glibc-gconv-ibm860",
+    "filename": "glibc-gconv-ibm860_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6084,
+    "sha256": "77fa1862b55bb32204e4b7f078902514b4113a6cecca1605688e8828605390b4"
+  },
+  {
+    "package": "glibc-gconv-ibm861",
+    "filename": "glibc-gconv-ibm861_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6010,
+    "sha256": "d32d18a1f6dcf374a5acfe0139ccf624cb84e00e62075be86ac32b4683523132"
+  },
+  {
+    "package": "glibc-gconv-ibm862",
+    "filename": "glibc-gconv-ibm862_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6052,
+    "sha256": "43ed75e10bdaf137caf4825d6e824ef6a002367a1d67b745dd941e0e4b5c704f"
+  },
+  {
+    "package": "glibc-gconv-ibm863",
+    "filename": "glibc-gconv-ibm863_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6008,
+    "sha256": "8b017d24084d4928bd28ef569bd84cdd9f8aa31ec215cdea16018f891c9d3f0a"
+  },
+  {
+    "package": "glibc-gconv-ibm865",
+    "filename": "glibc-gconv-ibm865_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6014,
+    "sha256": "a48c204af2733cfb777c8fe86413d36190e5dc5a0250c5d2e1e70ade1cdf5b13"
+  },
+  {
+    "package": "glibc-gconv-ibm866",
+    "filename": "glibc-gconv-ibm866_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5962,
+    "sha256": "cb08052d0f9642f8d115ef7bb316a005fdb14f578c72e5da44828f1fc5e94a35"
+  },
+  {
+    "package": "glibc-gconv-ibm869",
+    "filename": "glibc-gconv-ibm869_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5994,
+    "sha256": "ea6a6c5f058d8208ea0bd06f3338864beadc26c66f36f7abd062740704e17310"
+  },
+  {
+    "package": "glibc-gconv-iso8859-15",
+    "filename": "glibc-gconv-iso8859-15_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5840,
+    "sha256": "3000220033e86b8ee589d0c009c5b2a01985d2a102c6593c4e82cc6cf5c1d058"
+  },
+  {
+    "package": "glibc-gconv-utf-16",
+    "filename": "glibc-gconv-utf-16_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6168,
+    "sha256": "ebb35a8790dc985a37bc1fc8aad24b325bec78fdf2727a1d34bb0fd4d59fa8b1"
+  },
+  {
+    "package": "glibc-locale-de",
+    "filename": "glibc-locale-de_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 800,
+    "sha256": "7e89dc39d5fef63147135423561187701008f32c6c108b07f1f9eb1ac0278a78"
+  },
+  {
+    "package": "glibc-locale-fr",
+    "filename": "glibc-locale-fr_2.44+git-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 798,
+    "sha256": "e5159fc0ce7791980c76352ab2bfbb4055841391cfbf75ec06ad84ac3b1ddde6"
+  },
+  {
+    "package": "gptfdisk",
+    "filename": "gptfdisk_1.0.10-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 186204,
+    "sha256": "359fe9a44e3adb0ae53e93c7f968f101170e56cdb57d4c7d4f425aff0b33dc66"
+  },
+  {
+    "package": "gstplayer2",
+    "filename": "gstplayer2_0.2+git61+469d0070+469d0078aa-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22826,
+    "sha256": "ba1bf89c7be66597e5fae2ec3fb8ca5ace260864bdc50ecc81298c9191a84fd1"
+  },
+  {
+    "package": "gstreamer1.0",
+    "filename": "gstreamer1.0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1129102,
+    "sha256": "5d6070dcf315729d90bb7356f3e7bb0f992c64ceb3f8d8c456829adb9edd70ad"
+  },
+  {
+    "package": "gstreamer1.0-libav",
+    "filename": "gstreamer1.0-libav_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 103394,
+    "sha256": "ea7e4df3c6f5c408a4c2d0efeedec2a80f0d3039200d2dec35dc5ce5ff3561fe"
+  },
+  {
+    "package": "gstreamer1.0-plugin-dvbmediasink",
+    "filename": "gstreamer1.0-plugin-dvbmediasink_1.0+git269+146a09a0+146a09a503-r1.6.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 105558,
+    "sha256": "285d792f0714f61bbe1c6d551b9b046cdd24c5ff0e397da55931ed959c5798d1"
+  },
+  {
+    "package": "gstreamer1.0-plugin-subsink",
+    "filename": "gstreamer1.0-plugin-subsink_1.0+git14+df8f46c0+df8f46cfa5-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 7504,
+    "sha256": "11fe15730f7096c514c7fafb033dd4e32c9fc064fd75e06659a3e60cb98858b5"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-autoconvert",
+    "filename": "gstreamer1.0-plugins-bad-autoconvert_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23394,
+    "sha256": "d28aff154c53c9dd31a812e10173233bb66f3cea9291dd2d4961b841d627334c"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-dash",
+    "filename": "gstreamer1.0-plugins-bad-dash_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 86638,
+    "sha256": "a0228cd9db23f5bbbc68d42d38f04e647b26e06cdc2f163278c3892d8a79b069"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-faad",
+    "filename": "gstreamer1.0-plugins-bad-faad_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10010,
+    "sha256": "1bdefb65d5b6deecf5ccddf1ad6feef86eb5b5e6ba49e4033c44aec415981c1f"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-hls",
+    "filename": "gstreamer1.0-plugins-bad-hls_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 44084,
+    "sha256": "03251ccc74792e439b69947c2a69b7e96ad8cd619072198f95876f8f7a7c7a10"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-mpegpsdemux",
+    "filename": "gstreamer1.0-plugins-bad-mpegpsdemux_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 32210,
+    "sha256": "27c3ec50feed08051ca32b718a442cb266792bc65dd4a4a2f8bdddca132da666"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-mpegtsdemux",
+    "filename": "gstreamer1.0-plugins-bad-mpegtsdemux_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 76124,
+    "sha256": "d45278a00141c8878355b1faff9be4638adf38ac9ae8632d32ab44f06c5745d3"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-mpegtsmux",
+    "filename": "gstreamer1.0-plugins-bad-mpegtsmux_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 48934,
+    "sha256": "26c9b645ede7fb3d1c2dac290386277d03ec7de7e70a5bf0af513cf665af4140"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-opusparse",
+    "filename": "gstreamer1.0-plugins-bad-opusparse_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7018,
+    "sha256": "a936ffbe0a50fc47bdf7fffdee29fa975d8a0f72ba42434dce6377830f780434"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-rtmp",
+    "filename": "gstreamer1.0-plugins-bad-rtmp_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 13128,
+    "sha256": "13704b4ef1303707c5c8c96ce660ef8b719f60223fe4303a9eac9a4e8ec36139"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-smoothstreaming",
+    "filename": "gstreamer1.0-plugins-bad-smoothstreaming_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19482,
+    "sha256": "f54c24cbb7510bdc63928bbe2b6e815c8d9b0a49add0a77fe6fbd90ca796a07f"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-subenc",
+    "filename": "gstreamer1.0-plugins-bad-subenc_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7226,
+    "sha256": "78f2e833c981ba1cf81d45d7ec8f586a1016d18e53868a8a672f9fd6a747a1c7"
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad-videoparsersbad",
+    "filename": "gstreamer1.0-plugins-bad-videoparsersbad_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 122530,
+    "sha256": "e9f30bfa5ec21198f88c41da88830db204a87f17ed4643fb82c223c0d00b3d53"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-alsa",
+    "filename": "gstreamer1.0-plugins-base-alsa_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39162,
+    "sha256": "accf6aa49f5c82b9d0c29a881f1f52ccbeb91f047ce961ace096a9ed7c73848d"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-app",
+    "filename": "gstreamer1.0-plugins-base-app_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2750,
+    "sha256": "487639ab00ed090986d93f476e5aa3a770ddaafc99e0c13f8d91fe79133a057a"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-audioconvert",
+    "filename": "gstreamer1.0-plugins-base-audioconvert_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 13758,
+    "sha256": "2c5042ba439674b14fce7f7fe372f324037189f3b373cfeeac83f36ae59653d3"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-audiorate",
+    "filename": "gstreamer1.0-plugins-base-audiorate_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9882,
+    "sha256": "7cd9a3b25313f60e74442479a6b3a60c3aa67168ad89b08f19ae09db70a70295"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-audioresample",
+    "filename": "gstreamer1.0-plugins-base-audioresample_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12962,
+    "sha256": "091da52ef5733b49666e591b877afdee7e3aefd3f77ea35c80ff5e4e050aef01"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-ivorbisdec",
+    "filename": "gstreamer1.0-plugins-base-ivorbisdec_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9904,
+    "sha256": "74e11f8fa82e436e4b2764545997cdba690fa6b8825ea9f4cc930edfb833029d"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-ogg",
+    "filename": "gstreamer1.0-plugins-base-ogg_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 88184,
+    "sha256": "41a58dcc6db99674f610c84c6de3151d4034fb43e7620218de6470de01ce3f9c"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-opus",
+    "filename": "gstreamer1.0-plugins-base-opus_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 25032,
+    "sha256": "8a70c27e5c1e35cf8f4fe38a4f0c7cbf21d37d4ad92f3843b56122f90fd3681f"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-playback",
+    "filename": "gstreamer1.0-plugins-base-playback_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 233282,
+    "sha256": "b6b88663b639e0b3e724238fc44eb79a48900a9085ccfffd05b22b6f99e78c32"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-rawparse",
+    "filename": "gstreamer1.0-plugins-base-rawparse_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21560,
+    "sha256": "26ad958f211e8c948e412485654c631c5a9416439e7a26fd92a4d16015e1b535"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-subparse",
+    "filename": "gstreamer1.0-plugins-base-subparse_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 38160,
+    "sha256": "30475b722fd036e3305c94cf9b8dcd0b6ba501063800d3ff77a4bd52d2ad793e"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-typefindfunctions",
+    "filename": "gstreamer1.0-plugins-base-typefindfunctions_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 50294,
+    "sha256": "cd9f3b4e3314d0d7c2d7e529806136f3f3e0832e66fab4be63879dd1bc36f5a8"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-videoconvertscale",
+    "filename": "gstreamer1.0-plugins-base-videoconvertscale_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20474,
+    "sha256": "01297d10c500a8362541761be149a22c762a34f4b5bb4dd528de9bf8daae4415"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-videorate",
+    "filename": "gstreamer1.0-plugins-base-videorate_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22230,
+    "sha256": "95aaf0b43faf97174d9c9879168f8d09a12b8e44d610429236667bfc111bb044"
+  },
+  {
+    "package": "gstreamer1.0-plugins-base-vorbis",
+    "filename": "gstreamer1.0-plugins-base-vorbis_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22594,
+    "sha256": "50b3f48da7ad6cbb1d76b8207fd91179cca636a844c365fd24e588cd2fe35892"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-amrnb",
+    "filename": "gstreamer1.0-plugins-good-amrnb_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7824,
+    "sha256": "5c62e4e68643ef52110773ba33546fa12ff420e968926f36e7c8c9b05315e1e9"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-amrwbdec",
+    "filename": "gstreamer1.0-plugins-good-amrwbdec_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5424,
+    "sha256": "d8aed5ab03f820e3369fb412047a9d536545a595c2fbc194e229b967e60eb848"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-apetag",
+    "filename": "gstreamer1.0-plugins-good-apetag_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7318,
+    "sha256": "bee9e88ae26edf375dba65b2adb9d7ab3758cebbe52cc1a1e8656dcbc33e9aa2"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-audioparsers",
+    "filename": "gstreamer1.0-plugins-good-audioparsers_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 58258,
+    "sha256": "8c7c1d7a7fd9a1d7739411fc83f2689017c48ea7882b644db41276663138e46b"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-autodetect",
+    "filename": "gstreamer1.0-plugins-good-autodetect_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10334,
+    "sha256": "26a4d399233eb24ef4b696b9c8fcfdedb0ece580ceba906547b0ac2055491e41"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-avi",
+    "filename": "gstreamer1.0-plugins-good-avi_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 66432,
+    "sha256": "54872d7a7ce58f0ffc292da4e03fe2e327d6d2a55cb4d7af316e04af1e958161"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-flac",
+    "filename": "gstreamer1.0-plugins-good-flac_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 27430,
+    "sha256": "eaab6b3aa9b4e59b1f559136343ee89f1cacfc63e30cd0da8fe19c87b9924ca4"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-flv",
+    "filename": "gstreamer1.0-plugins-good-flv_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 61984,
+    "sha256": "5727aba2de9a297a672d01c5af1b4fca7933aca062975d4fd707493c36500d32"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-icydemux",
+    "filename": "gstreamer1.0-plugins-good-icydemux_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8588,
+    "sha256": "5f23e29f93b68ca556bbddd66cb1fb1d08639fc6b3f364d228bc43c0f92428d5"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-id3demux",
+    "filename": "gstreamer1.0-plugins-good-id3demux_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6866,
+    "sha256": "3a388543bb6511612266549011d09105ffc7193d6e81d57d81a280f51ebd0e52"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-isomp4",
+    "filename": "gstreamer1.0-plugins-good-isomp4_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 256214,
+    "sha256": "96ecdcdfeee5df6088a51b681bb8a8d30cd1e0bd264b91c0f659dfe035db6962"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-matroska",
+    "filename": "gstreamer1.0-plugins-good-matroska_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 134212,
+    "sha256": "959d548d0639aab2a11120d2274a2e6ab7da7410ef6c9ff9dd7b5b9aa923fd2a"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-rtp",
+    "filename": "gstreamer1.0-plugins-good-rtp_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 242540,
+    "sha256": "ebab13d2c1a6aa6945a89c0082d15dfdb65a753dcdf3b0eba27eaf616741161d"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-rtpmanager",
+    "filename": "gstreamer1.0-plugins-good-rtpmanager_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 197888,
+    "sha256": "5ce109e4023132c1112d96cd1011b5c52ba84771602b3bc2ff0962716567895c"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-rtsp",
+    "filename": "gstreamer1.0-plugins-good-rtsp_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 78342,
+    "sha256": "cdb7d9650630be70619c15a46db4a8fad748ee25061bf6557c3e348c2a3e3d6f"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-soup",
+    "filename": "gstreamer1.0-plugins-good-soup_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 38274,
+    "sha256": "f6366ea187f12a486a7b8db948fa2159e605fbf34dc9ab56ea2970364893fdc7"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-udp",
+    "filename": "gstreamer1.0-plugins-good-udp_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 35272,
+    "sha256": "31350f779c33e559751538e8911f8e1579eda5f8bc8fee7b92cbf8aa9e1337c4"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-wavpack",
+    "filename": "gstreamer1.0-plugins-good-wavpack_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 18036,
+    "sha256": "fc8c9517e236fe425d804360036e1d4a3a0fcb41742aadd1d45759a1394a0d72"
+  },
+  {
+    "package": "gstreamer1.0-plugins-good-wavparse",
+    "filename": "gstreamer1.0-plugins-good-wavparse_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 26046,
+    "sha256": "a1606046bb842745548bff4b1450c577f7473d5be7a9726fb3be81606c08c962"
+  },
+  {
+    "package": "gstreamer1.0-plugins-ugly-asf",
+    "filename": "gstreamer1.0-plugins-ugly-asf_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 55608,
+    "sha256": "bf03a8c0c9fed542fb50a171cf05885f2409f9d250d1040ca0522dd50a7ddc89"
+  },
+  {
+    "package": "gstreamer1.0-plugins-ugly-cdio",
+    "filename": "gstreamer1.0-plugins-ugly-cdio_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8326,
+    "sha256": "5a97a7880835cb474b3a73dbad1bb02d389be8d799983f6a8fd733bfd4a93015"
+  },
+  {
+    "package": "gstreamer1.0-plugins-ugly-dvdsub",
+    "filename": "gstreamer1.0-plugins-ugly-dvdsub_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 14384,
+    "sha256": "1b3a4a2e02fc4215efe7ccf0d8316570227116cee4df5c4365ea88d32a8aa484"
+  },
+  {
+    "package": "hdparm",
+    "filename": "hdparm_9.65-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 55298,
+    "sha256": "806205b1e548f568c52a3473507bb61d3b04dc3c384a940ebdfa2d8e77d11078"
+  },
+  {
+    "package": "init-ifupdown",
+    "filename": "init-ifupdown_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2442,
+    "sha256": "4f4d20ead845fa1cac1f514ed1b62224202fa40430003d5d2947506d74c3bcf5"
+  },
+  {
+    "package": "initscripts",
+    "filename": "initscripts_1.0-r0.11_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12476,
+    "sha256": "38a0144db57ab9e4392255a983e35f54a44b8affd06dc76849ad0fb15f98e64e"
+  },
+  {
+    "package": "initscripts-functions",
+    "filename": "initscripts-functions_1.0-r0.11_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1908,
+    "sha256": "66d7556d6215f5e1e40d8006612ad9213cca137dd3c964aec707dd81b7226565"
+  },
+  {
+    "package": "iproute2",
+    "filename": "iproute2_7.3.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 44428,
+    "sha256": "c9b4cfaac7a936975e22293c2f8cc49e0d38454132e463dd07965d5135784db6"
+  },
+  {
+    "package": "iproute2-ip",
+    "filename": "iproute2-ip_7.3.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 297108,
+    "sha256": "08ffc0e169a3cc831508208a74c926744c5a8edf7ce6e822c758ed76e497cf73"
+  },
+  {
+    "package": "ir-keytable",
+    "filename": "ir-keytable_1.32.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 37358,
+    "sha256": "bfb96d32fa9bcef319da1001d523c293c7de911fbd139aab8de0d84be4a7069c"
+  },
+  {
+    "package": "iw",
+    "filename": "iw_6.17-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 108910,
+    "sha256": "f911ddb225382f72900ccba38f8bef2ce77894612ba928cabd4c666debdefe91"
+  },
+  {
+    "package": "kernel-5.15.196",
+    "filename": "kernel-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 58072,
+    "sha256": "5fd3ceee574975fc4f903399bf6be96645530c81fdb589df885643fb11040255"
+  },
+  {
+    "package": "kernel-image-5.15.196",
+    "filename": "kernel-image-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 602,
+    "sha256": "068df828c9967a82bc86ec411d7eca9a87243798f2f9a905704bfea7ab9f2e49"
+  },
+  {
+    "package": "kernel-image-image-5.15.196",
+    "filename": "kernel-image-image-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 15883502,
+    "sha256": "97e2bac05963a01cae610779b0a2d67b5a6369ac838f8e6de8cd729b00ab604e"
+  },
+  {
+    "package": "kernel-module-8812au-5.15.196",
+    "filename": "kernel-module-8812au-5.15.196_5.6.4.2+git76+e3189e40+e3189e40eb-r2.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 937240,
+    "sha256": "2a3aa740e7fe8f421b2a471ba8519331b9cbf332548197a4e27f17933a639e2f"
+  },
+  {
+    "package": "kernel-module-8821au-5.15.196",
+    "filename": "kernel-module-8821au-5.15.196_1.0+git265+c64d0520+c64d052e93-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 975006,
+    "sha256": "7bf7bee0672b854e34f1c4910ca4c1ac6726b55bbf14349fa164aa17fde3ed38"
+  },
+  {
+    "package": "kernel-module-88x2cs-5.15.196",
+    "filename": "kernel-module-88x2cs-5.15.196_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1002154,
+    "sha256": "a4c02a33a22c522dc9ed292e53afd1270c7366e676f970d7568a26dcc508bbca"
+  },
+  {
+    "package": "kernel-module-aml-hardware-dmx-5.15.196",
+    "filename": "kernel-module-aml-hardware-dmx-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 85380,
+    "sha256": "0dab827aed20f996b0d1a252081fbdc860fa4c6cbf5ad01926309e126776ad73"
+  },
+  {
+    "package": "kernel-module-amsmc-5.15.196",
+    "filename": "kernel-module-amsmc-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19174,
+    "sha256": "245fb927e4eee9df358bff1830853f71e77faa7988e86c372df2053b38861a06"
+  },
+  {
+    "package": "kernel-module-amvdec-debug-port-5.15.196",
+    "filename": "kernel-module-amvdec-debug-port-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 9986,
+    "sha256": "97fd3e4920cebd5d8fada760c5eb29cea0bf21c3f8541022a4a75118985ad777"
+  },
+  {
+    "package": "kernel-module-amvdec-h265-5.15.196",
+    "filename": "kernel-module-amvdec-h265-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 114930,
+    "sha256": "7513cc1283e60101fb195477bddc8539e9f4725b7bf0e9a133e26f3600524946"
+  },
+  {
+    "package": "kernel-module-amvdec-mh264-5.15.196",
+    "filename": "kernel-module-amvdec-mh264-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 126948,
+    "sha256": "05804f3945a71f2456d4915797b21e029f66d34be4ec5711347b8665f7564f04"
+  },
+  {
+    "package": "kernel-module-amvdec-mmjpeg-5.15.196",
+    "filename": "kernel-module-amvdec-mmjpeg-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 17514,
+    "sha256": "367b13298519313ba9fad9cb1a8b8236b4efe90f6703c02c0343860cab6d895e"
+  },
+  {
+    "package": "kernel-module-amvdec-mmpeg12-5.15.196",
+    "filename": "kernel-module-amvdec-mmpeg12-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 39122,
+    "sha256": "d3833e685d902ab710ab123b6462ea4833650b12351558297c83b3c615156c28"
+  },
+  {
+    "package": "kernel-module-amvdec-mmpeg4-5.15.196",
+    "filename": "kernel-module-amvdec-mmpeg4-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 28364,
+    "sha256": "172f9121484426b571e23d33361152aa7f0b871561d82aa9fc56426809d67869"
+  },
+  {
+    "package": "kernel-module-amvdec-vp9-5.15.196",
+    "filename": "kernel-module-amvdec-vp9-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 81142,
+    "sha256": "9c94e6576efc91516be57575ee03d2e82639324ecc5af72c0358412af551fa36"
+  },
+  {
+    "package": "kernel-module-ath-5.15.196",
+    "filename": "kernel-module-ath-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 16130,
+    "sha256": "141e9151a31931171a9cb91f6e2a27ceafa1c4f0418b5e5cb7bddd7ea09c4113"
+  },
+  {
+    "package": "kernel-module-ath9k-common-5.15.196",
+    "filename": "kernel-module-ath9k-common-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 6862,
+    "sha256": "d87de8e8b289ff3e08f0ae35b347821c24b3fed033bb91d406b05dbe4b75cb7e"
+  },
+  {
+    "package": "kernel-module-ath9k-htc-5.15.196",
+    "filename": "kernel-module-ath9k-htc-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 45490,
+    "sha256": "37a2e65ec11053c715f479721dd6f4f27440ead07dea3eb1cf862a9c800d4502"
+  },
+  {
+    "package": "kernel-module-ath9k-hw-5.15.196",
+    "filename": "kernel-module-ath9k-hw-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 148898,
+    "sha256": "b3a0435c699da9cef53cad8c9f1b8088660a6d9e3c0aed010bc1b4de7821f823"
+  },
+  {
+    "package": "kernel-module-belkin-sa-5.15.196",
+    "filename": "kernel-module-belkin-sa-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 6268,
+    "sha256": "9a83125ae0446294d23fe1b14004b0f6b00189cc00cc032e6e7db7d8fd2ae944"
+  },
+  {
+    "package": "kernel-module-bluetooth-5.15.196",
+    "filename": "kernel-module-bluetooth-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 335034,
+    "sha256": "a0c5be5b404f77cb4d35ca83c2f5a4698a5d86d4a17f1629fa64ad2ae98188d9"
+  },
+  {
+    "package": "kernel-module-btbcm-5.15.196",
+    "filename": "kernel-module-btbcm-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 7334,
+    "sha256": "8b71942317e01367d3b6b7531eb62c142c65283f6be636fc9b00073c913f0b18"
+  },
+  {
+    "package": "kernel-module-btintel-5.15.196",
+    "filename": "kernel-module-btintel-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19474,
+    "sha256": "edfbb9c48d6dbed648079e6f154991311f945b30c15cb41a9c20440bd0d2779e"
+  },
+  {
+    "package": "kernel-module-btqca-5.15.196",
+    "filename": "kernel-module-btqca-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 9974,
+    "sha256": "19058bce276db61d1232043682dbe3dd5b3c7d3276ccd773baec52620d7c4fe8"
+  },
+  {
+    "package": "kernel-module-carl9170-5.15.196",
+    "filename": "kernel-module-carl9170-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 55676,
+    "sha256": "4bbe361300eb9823ea196090ce21db48a19d8d842c97e40aebb106486fe3fca4"
+  },
+  {
+    "package": "kernel-module-cfg80211-5.15.196",
+    "filename": "kernel-module-cfg80211-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 325842,
+    "sha256": "667480248720f400488b951f52206da348d51212a6844be7ba5335778d4b88aa"
+  },
+  {
+    "package": "kernel-module-crc-ccitt-5.15.196",
+    "filename": "kernel-module-crc-ccitt-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3422,
+    "sha256": "823571c38c5d2b2d2b85a36df9cb38125e0e5600730c4d3335dba6494355c08b"
+  },
+  {
+    "package": "kernel-module-crc-itu-t-5.15.196",
+    "filename": "kernel-module-crc-itu-t-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2700,
+    "sha256": "367f0e71a5f1a5f9079df830d16ffe52ab62f3ef9f64ac4ec182847366ab5062"
+  },
+  {
+    "package": "kernel-module-decoder-common-5.15.196",
+    "filename": "kernel-module-decoder-common-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 152384,
+    "sha256": "c304abeaa71b58c5d6420e2e657a53d0f14ba6add691720e5cb7257a45d17def"
+  },
+  {
+    "package": "kernel-module-dm-bufio-5.15.196",
+    "filename": "kernel-module-dm-bufio-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 17724,
+    "sha256": "401a9d1b36b9b1f0c0b62f2a2912b927367641b3bc348c3531d2f3e5c1b9c6e6"
+  },
+  {
+    "package": "kernel-module-dm-mod-5.15.196",
+    "filename": "kernel-module-dm-mod-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 78586,
+    "sha256": "d591209583e8c35962b3b3e481cfc935213c3dfe6829b52657f5d0666363591d"
+  },
+  {
+    "package": "kernel-module-dm-snapshot-5.15.196",
+    "filename": "kernel-module-dm-snapshot-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 28192,
+    "sha256": "45fa63259b4e881249d1c6334e77a20f968d7e75cb8a61e1fecc9849b73384f1"
+  },
+  {
+    "package": "kernel-module-eeprom-93cx6-5.15.196",
+    "filename": "kernel-module-eeprom-93cx6-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3698,
+    "sha256": "d2ee319e46fa3e2933438c83732bc556d90f88ad8137a11692db43e72365e105"
+  },
+  {
+    "package": "kernel-module-encoder-5.15.196",
+    "filename": "kernel-module-encoder-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 36902,
+    "sha256": "f56f8210f7961a6b891c849921c060f1d0de00e6020566c31e8b66216a954a3b"
+  },
+  {
+    "package": "kernel-module-encoder-common-5.15.196",
+    "filename": "kernel-module-encoder-common-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4862,
+    "sha256": "ef79b4441cc3e218746dba5a11db735c2afa90a6d04f77f00162609a8117ddfd"
+  },
+  {
+    "package": "kernel-module-ezusb-5.15.196",
+    "filename": "kernel-module-ezusb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3276,
+    "sha256": "633924e7bed06ca967980bd7e376a7b33cad93a663976a4e88cc0e124ccc78b9"
+  },
+  {
+    "package": "kernel-module-firmware-5.15.196",
+    "filename": "kernel-module-firmware-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 16048,
+    "sha256": "82bec553ec8248cecdfa5dcc2337e5938e6058fa5dd743e2dcf5e02cf653f2cd"
+  },
+  {
+    "package": "kernel-module-ftdi-sio-5.15.196",
+    "filename": "kernel-module-ftdi-sio-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 28774,
+    "sha256": "359647b640b36290136143a48e209fd6c8772d5e4874f2a72b20eb19eab17945"
+  },
+  {
+    "package": "kernel-module-hci-uart-5.15.196",
+    "filename": "kernel-module-hci-uart-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 73774,
+    "sha256": "90f26e67cfdd8559a38178179c05e6ceae8f3e879e9cd541413b3d68137ae47b"
+  },
+  {
+    "package": "kernel-module-hci-vhci-5.15.196",
+    "filename": "kernel-module-hci-vhci-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 6414,
+    "sha256": "7aa6313d40af3e17a35a445d5c79bf4df9f87e7ba74ca71e0a44164dcbc8a5c1"
+  },
+  {
+    "package": "kernel-module-hid-gtmedia-rcu-5.15.196",
+    "filename": "kernel-module-hid-gtmedia-rcu-5.15.196_1.0-r0.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4280,
+    "sha256": "5859545bcfb2d0de72796bd5b68e75c2970a101924597ad73bffcfc775f7d5a8"
+  },
+  {
+    "package": "kernel-module-hidp-5.15.196",
+    "filename": "kernel-module-hidp-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19490,
+    "sha256": "a9fcfe9594a48512be8d37ffc61b6b1d1093402eb4ee9e1f93931a4a113038ec"
+  },
+  {
+    "package": "kernel-module-ir-nec-decoder-5.15.196",
+    "filename": "kernel-module-ir-nec-decoder-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3952,
+    "sha256": "c550eb6403cf4b2d45d6758fc65f7b7a602b6e8ea5050ce7147cef7ae634dabb"
+  },
+  {
+    "package": "kernel-module-keyspan-5.15.196",
+    "filename": "kernel-module-keyspan-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 21140,
+    "sha256": "ec3cb490989e170b8294c63c389876f6a6e9963bf112eecbcce1aaf44f656acf"
+  },
+  {
+    "package": "kernel-module-libarc4-5.15.196",
+    "filename": "kernel-module-libarc4-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2272,
+    "sha256": "8613470526185ccfe6169e435ebf580bc34cacdbd5a84c17e755bd469a81b296"
+  },
+  {
+    "package": "kernel-module-mac80211-5.15.196",
+    "filename": "kernel-module-mac80211-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 411036,
+    "sha256": "2ed6a433bdeb02bf0c81ddfc11a6d75a3335d079c4d1494c4db1a49801b08bee"
+  },
+  {
+    "package": "kernel-module-mali-kbase-5.15.196",
+    "filename": "kernel-module-mali-kbase-5.15.196_git1+ed052f40+ed052f44c7-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 342700,
+    "sha256": "4e4aa11df42ffa311b5d46d4f7cb760e253d6d46c6a71ff80526775d27afae10"
+  },
+  {
+    "package": "kernel-module-media-clock-5.15.196",
+    "filename": "kernel-module-media-clock-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 30306,
+    "sha256": "9382f0d01becd20ebdbc6ee49ea35ad473a7e52c26a46166c1496d24c5e5d14b"
+  },
+  {
+    "package": "kernel-module-media-sync-5.15.196",
+    "filename": "kernel-module-media-sync-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 45914,
+    "sha256": "d0433391f8eafba0def45d19ccadf08e8306e6a6e121641de188f237cd2c081a"
+  },
+  {
+    "package": "kernel-module-meson-ir-5.15.196",
+    "filename": "kernel-module-meson-ir-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 5686,
+    "sha256": "4418ef3bfa8f4659395a1c8063fc2876691d8e1cafa73318edfcaf54519179fd"
+  },
+  {
+    "package": "kernel-module-pl2303-5.15.196",
+    "filename": "kernel-module-pl2303-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 12636,
+    "sha256": "331fa7d51f737412424722bd0b3498504f3318fe44f8c64093863608ef319876"
+  },
+  {
+    "package": "kernel-module-pts-server-5.15.196",
+    "filename": "kernel-module-pts-server-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19924,
+    "sha256": "9c516b4ac510f3f57f2aae2971658dba807c074674053981dd31d8a58249aa72"
+  },
+  {
+    "package": "kernel-module-rfcomm-5.15.196",
+    "filename": "kernel-module-rfcomm-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 48956,
+    "sha256": "f4f68dc14e087dd7bd1d1e785ec33dfce5bf6a270013b65ebad23dff0e62df8d"
+  },
+  {
+    "package": "kernel-module-rt2500usb-5.15.196",
+    "filename": "kernel-module-rt2500usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 13564,
+    "sha256": "e40633afc311838217f89be02c240ab08c0a137e724af994d02851c163b1c616"
+  },
+  {
+    "package": "kernel-module-rt2800lib-5.15.196",
+    "filename": "kernel-module-rt2800lib-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 54542,
+    "sha256": "636dfca4e8b197b7dbd44572d0698fc2ada17fc02f4e3aa3398af8aae108b7ed"
+  },
+  {
+    "package": "kernel-module-rt2800usb-5.15.196",
+    "filename": "kernel-module-rt2800usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 14266,
+    "sha256": "fdaf85fa71b8596c7673654a7f3418a6593ac551e123e6cd5718dc99ddfaaa5e"
+  },
+  {
+    "package": "kernel-module-rt2x00lib-5.15.196",
+    "filename": "kernel-module-rt2x00lib-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 33062,
+    "sha256": "5575d617d94aa2f7541331a761455eb48b8cc609f314b1cb73ff092fa381abba"
+  },
+  {
+    "package": "kernel-module-rt2x00usb-5.15.196",
+    "filename": "kernel-module-rt2x00usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 10550,
+    "sha256": "500eb4911ed2810582c26e28a9521a2547dbed0672ce9bfa16f5f5f4e41c8e1b"
+  },
+  {
+    "package": "kernel-module-rt73usb-5.15.196",
+    "filename": "kernel-module-rt73usb-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 16504,
+    "sha256": "3c7815419aaee67c4d468813607cdc39fd0af0cd2c58f94aaf8816105c192609"
+  },
+  {
+    "package": "kernel-module-rtl8187-5.15.196",
+    "filename": "kernel-module-rtl8187-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 23070,
+    "sha256": "daeebcabd3feff34ffa0c680a24b69e59c890bcfbf722934ce0ed920efae93ee"
+  },
+  {
+    "package": "kernel-module-rtl8xxxu-5.15.196",
+    "filename": "kernel-module-rtl8xxxu-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 59608,
+    "sha256": "50339e464bff872fe07f38e33eee673735354c612dbb9a712f50c5247153ab31"
+  },
+  {
+    "package": "kernel-module-serdev-5.15.196",
+    "filename": "kernel-module-serdev-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 8740,
+    "sha256": "7eff53929e2151109afd5cce866e34d7c6dfaa7b3a1adff1bbbba3154e8a5263"
+  },
+  {
+    "package": "kernel-module-stream-input-5.15.196",
+    "filename": "kernel-module-stream-input-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 80980,
+    "sha256": "377755e8db4ef83a4f37195e7292bb44d3679da8a88ca713bbe1121b0dcd7bf8"
+  },
+  {
+    "package": "kernel-module-usbnet-5.15.196",
+    "filename": "kernel-module-usbnet-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 26656,
+    "sha256": "e526de308135daebf1dce7c258510deed0158dfb03b18d6e17d42a4e9d20fc81"
+  },
+  {
+    "package": "kernel-module-video-framerate-adapter-5.15.196",
+    "filename": "kernel-module-video-framerate-adapter-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4076,
+    "sha256": "b516aed7b4389ad14613e2b98529c8a0c8448928171dff8e60c589b2618fcd89"
+  },
+  {
+    "package": "kernel-module-vpu-5.15.196",
+    "filename": "kernel-module-vpu-5.15.196_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 30576,
+    "sha256": "f29daae02493693c1e066e947294100d2ff038c60a4977024aa49b4c21714049"
+  },
+  {
+    "package": "kernel-module-xc-antenna-power-5.15.196",
+    "filename": "kernel-module-xc-antenna-power-5.15.196_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4502,
+    "sha256": "c2af6937c5052106f58704acb9c9d3cfbe33ac3b242243ad7b36b018abad683b"
+  },
+  {
+    "package": "kernel-module-xc-frontends-5.15.196",
+    "filename": "kernel-module-xc-frontends-5.15.196_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 48146,
+    "sha256": "46725c5163334792f54d69c678a8d4c6ed07fc84f2179d185ec264b1f69277b4"
+  },
+  {
+    "package": "kernel-module-xc-ir-wake-5.15.196",
+    "filename": "kernel-module-xc-ir-wake-5.15.196_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3500,
+    "sha256": "dfddee0a3a54de72bf9ee0f6f734a466b993125b2f1dbb5f90f499642c2a91e9"
+  },
+  {
+    "package": "kernel-module-xc-mosaic-5.15.196",
+    "filename": "kernel-module-xc-mosaic-5.15.196_git1+593bf3a0+593bf3a4cc-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 21210,
+    "sha256": "2306213d2df233ec3a2e907c04efd0389f8ac9b62a5efe54974fc1e805705ebf"
+  },
+  {
+    "package": "kernel-module-xc-player-video-5.15.196",
+    "filename": "kernel-module-xc-player-video-5.15.196_git1+7435b720+7435b72380-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 7076,
+    "sha256": "a14ac71372a858ddc0f844bf143a5ab4d3cd9cade193ed570e585b5b82f3039a"
+  },
+  {
+    "package": "kernel-module-xc-vtuner-5.15.196",
+    "filename": "kernel-module-xc-vtuner-5.15.196_git1+fb0f5830+fb0f583c71-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 9940,
+    "sha256": "b9b8595f6ed82017560e9b6f01e4ee35b37e8affdfac3c719427d8fdbb4dc1b1"
+  },
+  {
+    "package": "kernel-module-xfs-5.15.196",
+    "filename": "kernel-module-xfs-5.15.196_5.15.196+git27+16b721e0+16b721e1f3-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 607246,
+    "sha256": "e388d82c5cc0aa35ba84551224c2b86bc83fbc414439588bbbc4f9dc31f18cfb"
+  },
+  {
+    "package": "kmod",
+    "filename": "kmod_34.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 68530,
+    "sha256": "47e231cb87ac62f5628ddd5e910078f01c0fce0a5a89cf340ea12654a32892a7"
+  },
+  {
+    "package": "ldconfig",
+    "filename": "ldconfig_2.44+git0+34106fee69-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 366354,
+    "sha256": "47c2a35ce070ff536a28f08f4c0c1863379383d7972f8c45d8588efcce3b8d21"
+  },
+  {
+    "package": "libaacs0",
+    "filename": "libaacs0_0.11.1+git958+37b8a480+37b8a4807a-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 61434,
+    "sha256": "e47b9fd7a24c8982cae4f5f9a887e8d23e656cac37a46b8084baf2f0db9103b8"
+  },
+  {
+    "package": "libacl1",
+    "filename": "libacl1_2.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 18844,
+    "sha256": "87e528f23950778e5e4d92e61e9120896852259bf4d4cd9a9fa0f0a84518f64b"
+  },
+  {
+    "package": "libarchive",
+    "filename": "libarchive_3.8.10-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 344118,
+    "sha256": "8abed8e9633371b9598111a8f88d6dc54483336f1989f5624f205d501166fcbd"
+  },
+  {
+    "package": "libasm1",
+    "filename": "libasm1_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 13736,
+    "sha256": "f3803328c0381d351fff5b52f273fd47fd790b964f9442f88843854a168fac68"
+  },
+  {
+    "package": "libasound-module-conf-pulse",
+    "filename": "libasound-module-conf-pulse_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2882,
+    "sha256": "5bc77b2a7f832005d3adbbfffcb3f5b34470024b02f00f727acb99ed26cf9b28"
+  },
+  {
+    "package": "libasound-module-ctl-arcam-av",
+    "filename": "libasound-module-ctl-arcam-av_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10726,
+    "sha256": "7c8539cb4fe8f1ec5bbcb7b14d60a0d76e701afd68e8b54386e98ff58511b6c5"
+  },
+  {
+    "package": "libasound-module-ctl-oss",
+    "filename": "libasound-module-ctl-oss_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6344,
+    "sha256": "f17d52ace6ddf5b9e4bc8a193875d18e4e0c91e7b9f6bda9edeb57c4f004d849"
+  },
+  {
+    "package": "libasound-module-ctl-pulse",
+    "filename": "libasound-module-ctl-pulse_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8918,
+    "sha256": "a8ff067cac15591ebd0267fa618da2b92c4882c49717bd53f37a7258dfec7b34"
+  },
+  {
+    "package": "libasound-module-pcm-oss",
+    "filename": "libasound-module-pcm-oss_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6224,
+    "sha256": "c5a54dae81e456249fbbdea5a9c060493c28f72e79fed8998bf878aecc1f06ec"
+  },
+  {
+    "package": "libasound-module-pcm-pulse",
+    "filename": "libasound-module-pcm-pulse_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10694,
+    "sha256": "71f94644cd358bda63c61d2472bb392d2c02b96f44f790f748f9acefa3b1a15d"
+  },
+  {
+    "package": "libasound-module-pcm-speex",
+    "filename": "libasound-module-pcm-speex_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5642,
+    "sha256": "e371eb0079774f0b06b49bcbbdede45a07589b6f5af15172f1c606a44174d137"
+  },
+  {
+    "package": "libasound-module-pcm-upmix",
+    "filename": "libasound-module-pcm-upmix_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6312,
+    "sha256": "d33a0720c8533a68df437df5ab7a3cc0088dca903f604dccecd0caa0aab6fd95"
+  },
+  {
+    "package": "libasound-module-pcm-usb-stream",
+    "filename": "libasound-module-pcm-usb-stream_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6244,
+    "sha256": "b32130aa09ff387e73465d7e11049e2f7c908e08e49ac073841635b19d672cef"
+  },
+  {
+    "package": "libasound-module-pcm-vdownmix",
+    "filename": "libasound-module-pcm-vdownmix_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5316,
+    "sha256": "d5e86678b78786e52f354cf22e6a2af89ceef3ab47b3414eecc8ae8c2e3e0856"
+  },
+  {
+    "package": "libasound-module-rate-samplerate",
+    "filename": "libasound-module-rate-samplerate_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4502,
+    "sha256": "ec95f06d0d7a47d77de8f7c289cfdc605dffd81779650727e7fa30d04963635b"
+  },
+  {
+    "package": "libasound-module-rate-speexrate",
+    "filename": "libasound-module-rate-speexrate_1.2.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4050,
+    "sha256": "e5aa99d687eba2ec00aad3b4df7fcb2c16cae2829a65e36eaf994e6a2b97d967"
+  },
+  {
+    "package": "libasound2",
+    "filename": "libasound2_1.2.16.1-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 417360,
+    "sha256": "a782f45fed5b309922723c49e092c2a5feb22279caf44b073057cf92279bca88"
+  },
+  {
+    "package": "libavahi-client3",
+    "filename": "libavahi-client3_0.9~rc5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 25228,
+    "sha256": "4244fb6d5129ea3d633751c51306d3043c9faf3e3604b3a86545281339d052c8"
+  },
+  {
+    "package": "libavahi-common3",
+    "filename": "libavahi-common3_0.9~rc5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21852,
+    "sha256": "6d0c39d9596846a2d64abd55789ab5e07cc940a266861c979ad552f26bd09556"
+  },
+  {
+    "package": "libavahi-core7",
+    "filename": "libavahi-core7_0.9~rc5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 90254,
+    "sha256": "0b789252aa4a8ef861ecf07914082f622ab9abbc884fe4499b45c25e0f9e3299"
+  },
+  {
+    "package": "libavcodec63",
+    "filename": "libavcodec63_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7451922,
+    "sha256": "d7966af5a40ebc997ad1c1e048754848339a9c3a75fb5a873d8f3e3a1d7941cc"
+  },
+  {
+    "package": "libavdevice63",
+    "filename": "libavdevice63_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 44156,
+    "sha256": "38970998752af86f2c6cecbc4f7ae512ab47c7f5f82fd5f4146b0b88f0529cfc"
+  },
+  {
+    "package": "libavfilter12",
+    "filename": "libavfilter12_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2326492,
+    "sha256": "9b814196ebbb5ca25cedced0cb06d2b985e27954442cf7d976446d3ba1448c07"
+  },
+  {
+    "package": "libavformat63",
+    "filename": "libavformat63_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1330282,
+    "sha256": "d27e5790233dc83a35fac2b45af94bdba114bbcef7f88031bacc385df433034f"
+  },
+  {
+    "package": "libavif16",
+    "filename": "libavif16_1.4.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 246750,
+    "sha256": "01a46ef48db2527585a90743c61fb17b3665455967dd704f65fcf39c566a42d3"
+  },
+  {
+    "package": "libavutil61",
+    "filename": "libavutil61_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 425358,
+    "sha256": "67aa7ffbe35c5feb7cf70d73218b1538e07fac2aa952c718fe9f0fc72e01a0f4"
+  },
+  {
+    "package": "libblkid1",
+    "filename": "libblkid1_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 169816,
+    "sha256": "9b562d522aea0a3b844f5b7b1143a0f75522be10d4c85dee1947134687c5518c"
+  },
+  {
+    "package": "libbluray",
+    "filename": "libbluray_v1.4.0+git3077+7121a000+7121a00c53-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 138696,
+    "sha256": "df9219e0d1db9f3a762a0ee2a1d38ae9926d083a41b4f87c7d4f28b8b7ae70d0"
+  },
+  {
+    "package": "libbz2-1",
+    "filename": "libbz2-1_1.0.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 29572,
+    "sha256": "5eeaff174516904e2d13b753f9694bbb35bffa420cb47a3690818bcebae36c46"
+  },
+  {
+    "package": "libc6",
+    "filename": "libc6_2.44+git0+34106fee69-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1336310,
+    "sha256": "f3bb6334416ee1870c502082d4d8c434b8126fc6dc6d810f0e5d1be6a8b7d335"
+  },
+  {
+    "package": "libcairo-gobject2",
+    "filename": "libcairo-gobject2_1.17.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9944,
+    "sha256": "06ab280801a532fa908ca01e375ef757e3c063fd0a6538e859aca74e36c7d856"
+  },
+  {
+    "package": "libcairo2",
+    "filename": "libcairo2_1.17.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 493416,
+    "sha256": "96c89a62f8bbb5bcb35578f25bf1067b9163813ae431d7f798ed5c65afd0bc58"
+  },
+  {
+    "package": "libcap",
+    "filename": "libcap_2.78-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 27850,
+    "sha256": "db78cf3ab8b324e08468bb26b5e141be000a2b4fdd21fe69cae3e75787404390"
+  },
+  {
+    "package": "libcdio21",
+    "filename": "libcdio21_2.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 65924,
+    "sha256": "7eec69b43cc6d1297d52829fb801fafe411aa612d0270af47d4e04c6bb0fdf60"
+  },
+  {
+    "package": "libcom-err2",
+    "filename": "libcom-err2_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5846,
+    "sha256": "5190e114b539c3d3f41ffb52bc0429c0805d0ded92e17731ad14dfde0651c646"
+  },
+  {
+    "package": "libcrypt2",
+    "filename": "libcrypt2_4.5.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 95166,
+    "sha256": "949a0a95ef8c242667ffab4bf7f3545b1fbcc8fce4321235230b6989e6d1f001"
+  },
+  {
+    "package": "libcrypto-compat-0.9.7",
+    "filename": "libcrypto-compat-0.9.7_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 728,
+    "sha256": "8eab5eb2f6b37d660286672243b1fa303b25aba63353c94006e94f3d56403a9b"
+  },
+  {
+    "package": "libcrypto-compat-1.0.0",
+    "filename": "libcrypto-compat-1.0.0_1.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 722,
+    "sha256": "c59fe218039b62ea940c2c9eb8fb624001d1778f4bd657a77da341fc896f523c"
+  },
+  {
+    "package": "libcrypto1.0.2",
+    "filename": "libcrypto1.0.2_1.0.2u-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 750026,
+    "sha256": "bccec3cf1757dc46c117aa168dcffb85ee4238dd36d1133dcb15b1c56dafca9a"
+  },
+  {
+    "package": "libcrypto4",
+    "filename": "libcrypto4_4.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2469150,
+    "sha256": "e82650215c526867288a0f3b518c13268928d9c9aac600012c1464a2fe689363"
+  },
+  {
+    "package": "libcurl4",
+    "filename": "libcurl4_8.23.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 367232,
+    "sha256": "d018f546d25f6126fe9e88e2a7bc84d63ee21c0b6797664683202dd23a29c383"
+  },
+  {
+    "package": "libdaemon0",
+    "filename": "libdaemon0_0.14-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11856,
+    "sha256": "71b2cbf9418d3c716b3a8a9c6530308dac77bd98bef7847a3b5c965b84223436"
+  },
+  {
+    "package": "libdbus-1-3",
+    "filename": "libdbus-1-3_1.16.2-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 143168,
+    "sha256": "32d2e8c79ce3e873708332cd46011c0a5a9ce6b1ebc0fa5fc2201171310f2a46"
+  },
+  {
+    "package": "libdca",
+    "filename": "libdca_0.0.7+git111+95c4bd80+95c4bd8bae-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 113568,
+    "sha256": "d3fcfa82fcdfb0bcc984f6349e1a8887ccfec7a416e0867094d1962984573471"
+  },
+  {
+    "package": "libdebuginfod1",
+    "filename": "libdebuginfod1_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 17712,
+    "sha256": "09f6155506cc6f12442356e2180ece20c446a01cf0455f98c42e30db09e15488"
+  },
+  {
+    "package": "libdreamdvd0",
+    "filename": "libdreamdvd0_1.1+git233+975333a0+975333a755-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 68052,
+    "sha256": "d41cb6b8d3b0f648f498548859a858fc8d16b25988e740e0257009ee42ab70d3"
+  },
+  {
+    "package": "libdrm2",
+    "filename": "libdrm2_2.4.134-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39360,
+    "sha256": "92d03172fefeb1659b850f87fdf29b90cfab590643fbcef5b12832b19c392129"
+  },
+  {
+    "package": "libdvbsi++1",
+    "filename": "libdvbsi++1_0.3.9+git130+f3c40ea0+f3c40ea6da-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 90344,
+    "sha256": "4291c5dc98ec56132b4a037ecf334edfe84e1f6808f1186ec1a4cbd8955ec913"
+  },
+  {
+    "package": "libdvdcss2",
+    "filename": "libdvdcss2_1.6.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23042,
+    "sha256": "e0d6ba4a72187bbf0f8473e44baf70154334b421094198ab00abca20bcc1463d"
+  },
+  {
+    "package": "libdvdnav4",
+    "filename": "libdvdnav4_7.0.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39074,
+    "sha256": "2bb51a97ce58454b7c296f2038fd4c90d1ed47de274503cfa56958ebf7de88a7"
+  },
+  {
+    "package": "libdvdread8",
+    "filename": "libdvdread8_7.1.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60986,
+    "sha256": "58e4e14ae1b3dcd0f7b01070e3b96a62ad5653104dec1a9343a8285a7c939332"
+  },
+  {
+    "package": "libdw1",
+    "filename": "libdw1_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 243360,
+    "sha256": "634abb06dd801bde1d7ae52d150b0927f428c338e7e757896a1ae4875554f0df"
+  },
+  {
+    "package": "libe2p2",
+    "filename": "libe2p2_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 16046,
+    "sha256": "37c2f9f7431a90585d0146c32d56e45d7e8e5d9f7063269d56b71b02a84ddeb0"
+  },
+  {
+    "package": "libelf1",
+    "filename": "libelf1_0.197-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 43550,
+    "sha256": "ec93dd6746f50c02bc3d94e80f8962f7107547c64adefc25e5adf640e7ae38f3"
+  },
+  {
+    "package": "libexpat1",
+    "filename": "libexpat1_2.9.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 66570,
+    "sha256": "9e188dae0f6ffb1447b5cb0245fe35b3727aa210212228aa8a18099d27e4dcfa"
+  },
+  {
+    "package": "libext2fs2",
+    "filename": "libext2fs2_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 207594,
+    "sha256": "20ab1aeae9895a52d462bd7625e982a6042bddf6f9b02381964ce6e008956349"
+  },
+  {
+    "package": "libfdisk1",
+    "filename": "libfdisk1_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 207716,
+    "sha256": "45804031bb582eb69a31a6252b3c147a3386313aed6b62b4de8408608c5b86de"
+  },
+  {
+    "package": "libffi8",
+    "filename": "libffi8_3.8.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23378,
+    "sha256": "6ed32fcb45ffe83443d95f4e6c6a437a47c3ccaee57ee66d106b6616de05c485"
+  },
+  {
+    "package": "libflac14",
+    "filename": "libflac14_1.5.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 263962,
+    "sha256": "dddd4c007e8920b781c03e0d6430aa87e1b9715ebeed17d747c8033257feefa4"
+  },
+  {
+    "package": "libfontconfig1",
+    "filename": "libfontconfig1_2.18.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 176870,
+    "sha256": "cdad29134fd711dc06d601d1a144dafb454336a82a1d533c5fff612c39edacc4"
+  },
+  {
+    "package": "libfreetype6",
+    "filename": "libfreetype6_2.15.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 359030,
+    "sha256": "0c3186b98dd7a4116f7be5ba9ba8439a409e4f8b03ab73cc4cee03df75a7584a"
+  },
+  {
+    "package": "libfribidi0",
+    "filename": "libfribidi0_1.0.17-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23790,
+    "sha256": "3a7de75f1f60a89c16d39b26e33130f2779cce8c0a0c30c485dde0c58d773a08"
+  },
+  {
+    "package": "libfuse2",
+    "filename": "libfuse2_2.9.9-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 75442,
+    "sha256": "de2b2e39604cdb67c89433ac4520b7ed1b723189e2e5ddf1639dc13d22c047e8"
+  },
+  {
+    "package": "libgcc1",
+    "filename": "libgcc1_16.2.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 71236,
+    "sha256": "03e11928763112b743c2e56d1b4b9927fc2da4b0b4735bfda316a7e8c208da9e"
+  },
+  {
+    "package": "libgcrypt",
+    "filename": "libgcrypt_1.12.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 724716,
+    "sha256": "a6c429f048149a26e7b27e94352bfe6598289a10cc0990f4e0f3377ddde74d3e"
+  },
+  {
+    "package": "libgif7",
+    "filename": "libgif7_6.1.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21462,
+    "sha256": "5247053c118d1009b375e9a2c50eed711c62fd9855ac1aa395ac418fd75eec69"
+  },
+  {
+    "package": "libgirepository-1.0-1",
+    "filename": "libgirepository-1.0-1_1.86.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 136342,
+    "sha256": "b734241f60d2c01af83c7e3f8b64cde666fc0cc17f25c18bea7a4da4c56cd862"
+  },
+  {
+    "package": "libgmp10",
+    "filename": "libgmp10_6.3.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 234720,
+    "sha256": "d7e828cb9baed3f7899cf7842fc3229e0526dd945bf68de250d87bf16f9fa5a3"
+  },
+  {
+    "package": "libgnutls30",
+    "filename": "libgnutls30_3.8.13-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 812538,
+    "sha256": "b02b9f01f87a20d50074cdbd8860d49fd2f959ce14928b7ae67b55a241f2543a"
+  },
+  {
+    "package": "libgomp1",
+    "filename": "libgomp1_16.2.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 127982,
+    "sha256": "912cb4c6d42e054f0461afb7e14c8b2dd4201748ea934492d8a959af582bd6b1"
+  },
+  {
+    "package": "libgpg-error",
+    "filename": "libgpg-error_1.61-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 88478,
+    "sha256": "8bbaa7ae6884a2699372f1d9dfa7861c8aab6839de806a7bb5645d2351db3f63"
+  },
+  {
+    "package": "libgstadaptivedemux-1.0-0",
+    "filename": "libgstadaptivedemux-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39676,
+    "sha256": "c6ab8afc9b7e71ef43cd7cccf335c3658626796922bb1dde2dcc8675d912d67f"
+  },
+  {
+    "package": "libgstallocators-1.0-0",
+    "filename": "libgstallocators-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11272,
+    "sha256": "4c6eda0e50f5f0be0971142b66d91c1af8f82babb6b3ae15ee0d0ffe54d44c21"
+  },
+  {
+    "package": "libgstapp-1.0-0",
+    "filename": "libgstapp-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 33970,
+    "sha256": "e946467dfef33f712b3f4098ad07aee4a22671c7cb097d961ea782738ec95afe"
+  },
+  {
+    "package": "libgstaudio-1.0-0",
+    "filename": "libgstaudio-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 184862,
+    "sha256": "33e7e6876832c8759c8acc31aae7c6552e9e890c5572b4b03aaebdba31001cd3"
+  },
+  {
+    "package": "libgstcodecparsers-1.0-0",
+    "filename": "libgstcodecparsers-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 254850,
+    "sha256": "35516dda9b37a4e92d0a9c280d383ea3151178c4ff837af86ae685787221ebf6"
+  },
+  {
+    "package": "libgstisoff-1.0-0",
+    "filename": "libgstisoff-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8054,
+    "sha256": "417eac87e092ffcd5fe9062dcea1d1ec8569ef261353a4be944b30cbbf7ae204"
+  },
+  {
+    "package": "libgstmpegts-1.0-0",
+    "filename": "libgstmpegts-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 71658,
+    "sha256": "5bf697fdfbc8386a07845ab49ba273119dbd2685ab90919e4e68cb1c5da9f713"
+  },
+  {
+    "package": "libgstpbutils-1.0-0",
+    "filename": "libgstpbutils-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 98834,
+    "sha256": "4d04a359e8d39160ad5ecf6daf0fe672b14b01d2cab0ea96a13b3186c8115ce0"
+  },
+  {
+    "package": "libgstriff-1.0-0",
+    "filename": "libgstriff-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 24564,
+    "sha256": "7eafa96893d8ddfe794e72eb0393878462238d01e7f5f57774eb15a9acea1d95"
+  },
+  {
+    "package": "libgstrtp-1.0-0",
+    "filename": "libgstrtp-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 66366,
+    "sha256": "f4a27ffa2850de68562f69bc5cc19848096cc1df663e7c8e519aefe232fe08c2"
+  },
+  {
+    "package": "libgstrtsp-1.0-0",
+    "filename": "libgstrtsp-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60698,
+    "sha256": "163f34705eaf1d765a6ec7397e620c9fa5891f7f01cd50eb543038bfdc95bffc"
+  },
+  {
+    "package": "libgstsdp-1.0-0",
+    "filename": "libgstsdp-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39494,
+    "sha256": "2bc15115eebbe83ba91294761eae7732776b4ab0462f4ddb3e2b707dad26ecae"
+  },
+  {
+    "package": "libgsttag-1.0-0",
+    "filename": "libgsttag-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 113256,
+    "sha256": "37089bcafaad71f5df8eccc704febc13e9c7c322124b7c1b699d4fe82dbf8135"
+  },
+  {
+    "package": "libgsturidownloader-1.0-0",
+    "filename": "libgsturidownloader-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11308,
+    "sha256": "4760601cd4365cb7853c74f640e8c7c0f29e385b791176d6d7b552bcd47f6cbc"
+  },
+  {
+    "package": "libgstvideo-1.0-0",
+    "filename": "libgstvideo-1.0-0_1.28.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 293052,
+    "sha256": "b4ea1b19d4db826bfea2ddfbb63ce6d32a16599ff710830827d7727bcbbd58e4"
+  },
+  {
+    "package": "libidn2-0",
+    "filename": "libidn2-0_2.3.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 109354,
+    "sha256": "ae0bde485e60b87ad511bd6d19c72100e128adda20ba0b42f44bbd7569825b38"
+  },
+  {
+    "package": "libjson-c5",
+    "filename": "libjson-c5_0.19-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 32824,
+    "sha256": "d557a34b5e813fde2212a2fa45e9fe7ebf6f2f58f23ffb11f3a345d10e0eb0fc"
+  },
+  {
+    "package": "libkmod2",
+    "filename": "libkmod2_34.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 38136,
+    "sha256": "f8640c84383925b23888326143a11f9c1e1f59870c77db4411406b943939a682"
+  },
+  {
+    "package": "liblcms2-2",
+    "filename": "liblcms2-2_2.19.1-r0.4_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 170408,
+    "sha256": "95b35e33c36a9eae9386d0a57d2e30ae650c53dd239c0ac05e29dc2e6305915e"
+  },
+  {
+    "package": "liblzma5",
+    "filename": "liblzma5_5.8.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 95444,
+    "sha256": "72da8d48cc9ce02aed67a873732a1711d337db509ffa96a5f24b5fe006bb8e1a"
+  },
+  {
+    "package": "liblzo2-2",
+    "filename": "liblzo2-2_2.10-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 41632,
+    "sha256": "6147d68aad65150f86fa07ead63a3203e92f234a85553b029b41d6fb2e0e09b7"
+  },
+  {
+    "package": "libmicrohttpd12",
+    "filename": "libmicrohttpd12_1.0.10-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 85824,
+    "sha256": "21aeeb27d856d682fe01867b773d59ecf8d880d8182fd9d12dce777ab72d9b2c"
+  },
+  {
+    "package": "libmnl0",
+    "filename": "libmnl0_1.0.5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9136,
+    "sha256": "8677e0bbdb85921513c769a3c616eda1dda66ac52de5bbc6ee51236a90ac241c"
+  },
+  {
+    "package": "libmount1",
+    "filename": "libmount1_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 209018,
+    "sha256": "de554acda108d77a212709e641d238a08e1daedd86b7af6561d318d52bba1ec7"
+  },
+  {
+    "package": "libncursesw5",
+    "filename": "libncursesw5_6.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 78552,
+    "sha256": "ff3f0466ffb6654676deb1a6fbc50557d5642eb1cd32e65d2c442206fc05dcad"
+  },
+  {
+    "package": "libne10-10",
+    "filename": "libne10-10_1.2.1+git0+18c4c982a5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 95454,
+    "sha256": "a568d99c2d6208eed5b97c8cbf283bb6f1884b8e89ff434864de1a6da0ebc840"
+  },
+  {
+    "package": "libnsl3",
+    "filename": "libnsl3_2.0.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11718,
+    "sha256": "bb4111836bc1bd91035464123440970054a50fc618761ed97c5fc9cacc0e75b0"
+  },
+  {
+    "package": "libnss-llmnr",
+    "filename": "libnss-llmnr_git4+34725070+347250714c-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 15094,
+    "sha256": "41439e13f1da98ee4af02ecd25cb994cfec757c63183ac2f59933cb5cd42041f"
+  },
+  {
+    "package": "libntfs-3g91",
+    "filename": "libntfs-3g91_2026.9.28-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 144820,
+    "sha256": "ef5152291c4a0ec6149ae9c9951342361a20ace5d40f18ddd42a3344657a9689"
+  },
+  {
+    "package": "libogg0",
+    "filename": "libogg0_1.3.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22072,
+    "sha256": "62b4677ccc0857b9d237e5bbba6c9e1b4baba46b300fd2429d651573823b251b"
+  },
+  {
+    "package": "libopus0",
+    "filename": "libopus0_1.6.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 222114,
+    "sha256": "6c0e3ebf37264da7d3a0e9ca6ed4a130b7a8d7750b3c2cc3159fa77901981fbd"
+  },
+  {
+    "package": "liborc-0.4-0",
+    "filename": "liborc-0.4-0_0.4.44-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 328284,
+    "sha256": "a1db080af3ce7c169a8ea06ec476d1716e80fdc97456b142f9e9f3b695260fba"
+  },
+  {
+    "package": "libpam",
+    "filename": "libpam_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 33434,
+    "sha256": "6e2d75acbd7b5a890b95e0cc27a78075b7e63f7d3351c6b7c164418cb47bed40"
+  },
+  {
+    "package": "libpam-runtime",
+    "filename": "libpam-runtime_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39492,
+    "sha256": "da98ad6c734a26d574be8617f1d51b0b1045239b27222ce06a30a9ee3d50a1ee"
+  },
+  {
+    "package": "libpcap1",
+    "filename": "libpcap1_1.11.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 123624,
+    "sha256": "9d067f31a504853d76e407ce2bf12c7c1b06b6d0b502d707e1f98ee4338b09d1"
+  },
+  {
+    "package": "libpcre2",
+    "filename": "libpcre2_10.49-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 142604,
+    "sha256": "3eba3861acddfbcdf78b452cb6ec1ba0d0515e61e083f228371cb19aaa5bd474"
+  },
+  {
+    "package": "libpng16-16",
+    "filename": "libpng16-16_1.6.59-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 147566,
+    "sha256": "4465e885dd1794c03f3d0b52cfea4f134a06cc5a638b36b557824773a0874f5c"
+  },
+  {
+    "package": "libpopt0",
+    "filename": "libpopt0_1.19-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23910,
+    "sha256": "37727053f4a7957a41cef9c2997cc85601a69ba949c2e445d59c2c8e48eabada"
+  },
+  {
+    "package": "libproc2-1",
+    "filename": "libproc2-1_4.0.7-r0.4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 60980,
+    "sha256": "556fd08da990444f5a950d832eaa58de1d631ece3fe4ab0a2d7373b225acbd97"
+  },
+  {
+    "package": "libpsl5",
+    "filename": "libpsl5_0.23.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60926,
+    "sha256": "1417ed0795c3d3696173368e6b3d6a9f6dd39b5d4e4ff1ac5a36645e3437dd3a"
+  },
+  {
+    "package": "libpulse0",
+    "filename": "libpulse0_17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 104350,
+    "sha256": "fdcfcc06412f92698c99c479e05419c2971a55f7586c13123173677e7d63f972"
+  },
+  {
+    "package": "libpulsecommon",
+    "filename": "libpulsecommon_17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 183394,
+    "sha256": "eb91d6b02935cc28750e35df81b981ee43aeee64839ab4bfd2841606cb269b40"
+  },
+  {
+    "package": "libpython3.14-1.0",
+    "filename": "libpython3.14-1.0_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1645852,
+    "sha256": "c2c7f9da29e5aa1fa12ad4097a8a90271e0ed1c48bdfe9fa495aa95667088019"
+  },
+  {
+    "package": "libreadline8",
+    "filename": "libreadline8_8.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 148744,
+    "sha256": "b2fda699160308bf7cbfa0ea1af11fcc1e46110b70400f3dbaa77931b5fc403e"
+  },
+  {
+    "package": "libsamplerate0",
+    "filename": "libsamplerate0_0.2.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1341590,
+    "sha256": "6cf454bd4879ea78ee82ea4fc7c5f063a24649f2e2a0aaac4b1f1b6b514d9904"
+  },
+  {
+    "package": "libsbc1",
+    "filename": "libsbc1_2.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 18264,
+    "sha256": "55a3318b4eb77e7197d9ee7ca733a21f4db32d9b486ea9a5d61b581994a01250"
+  },
+  {
+    "package": "libsigc-3.0-0",
+    "filename": "libsigc-3.0-0_3.6.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 14064,
+    "sha256": "1fe66b2d67d07ad9f2718edf67cb949b542936c4fa2ff57a25df94ede19bad4e"
+  },
+  {
+    "package": "libsmartcols1",
+    "filename": "libsmartcols1_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 138926,
+    "sha256": "08e517ff9d78a048aec90fd477581abd1c93f00f280d72ef09ab2fc861df605f"
+  },
+  {
+    "package": "libsndfile1",
+    "filename": "libsndfile1_1.2.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 185038,
+    "sha256": "d59e315dfebf5398d649c1f23b6292c088a2a636dbcee3f7d22d23f772fa8eaf"
+  },
+  {
+    "package": "libsolv1",
+    "filename": "libsolv1_0.7.40-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 250950,
+    "sha256": "b799a98cb4cc0d8ed61d4e790406409b6aa83904e5cd32f7f3fefd2e0d8edfa0"
+  },
+  {
+    "package": "libsoup-2.4",
+    "filename": "libsoup-2.4_2.74.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 263346,
+    "sha256": "14a2c16b675438f26fb3d6bb26347b0e1ee7792831405ffebcfbdd8037c9b6a1"
+  },
+  {
+    "package": "libspeexdsp1",
+    "filename": "libspeexdsp1_1.2.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 37568,
+    "sha256": "166adf9a8e9601af5128243b08b90b4bcd8fb10dff518db51639ee80d67fbd18"
+  },
+  {
+    "package": "libsrt1.5",
+    "filename": "libsrt1.5_1.5.7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 276634,
+    "sha256": "3c769edc9444bfe97c50da91f91e09300099dcab938526666d1a5089dcb25767"
+  },
+  {
+    "package": "libss2",
+    "filename": "libss2_1.47.4-r0.0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11152,
+    "sha256": "2002a5325714b7df8dedf8449d312423c6d10ad76c034134b18b9d3bc32a477c"
+  },
+  {
+    "package": "libssl1.0.2",
+    "filename": "libssl1.0.2_1.0.2u-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 158540,
+    "sha256": "eed09d64637d572ffde4a9893ec1a0e51cf058f1f719ff6189f958c365f03960"
+  },
+  {
+    "package": "libssl4",
+    "filename": "libssl4_4.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 459112,
+    "sha256": "c0dd1f09f58d7352c636e56ccc64be5281481c0741c244d7e4915a5d29fa7ce3"
+  },
+  {
+    "package": "libstdc++6",
+    "filename": "libstdc++6_16.2.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 656620,
+    "sha256": "ceeb17758b3be6a3af83e1efae3385fa9ed5fb1467622dabbc718e5abad11707"
+  },
+  {
+    "package": "libswresample7",
+    "filename": "libswresample7_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 61328,
+    "sha256": "05339e5194a8bb99333ce5b105a5acc2575a6dc8265198f415bc68c250cd8dba"
+  },
+  {
+    "package": "libswscale10",
+    "filename": "libswscale10_9.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 678754,
+    "sha256": "35ebfc674229f1b2124818989c434d9862d7f229b00222983f207abbcee6395a"
+  },
+  {
+    "package": "libtasn1-6",
+    "filename": "libtasn1-6_4.21.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 36428,
+    "sha256": "4a4d989b8dab81a4e8fad5e570ee40bbcd6aad1ca84c8dd5ea1aead97d1d4cf8"
+  },
+  {
+    "package": "libtiff6",
+    "filename": "libtiff6_4.7.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 180694,
+    "sha256": "79720f3131f34035f840594b4d92bcae647294926e5a4aa7e2f4ea8e00e1455f"
+  },
+  {
+    "package": "libtinfo5",
+    "filename": "libtinfo5_6.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 67326,
+    "sha256": "ba6496d3c434d982ecd348d5061ebb758098b881b5a4fcb90beb12f9b0a71ba0"
+  },
+  {
+    "package": "libtirpc3",
+    "filename": "libtirpc3_1.3.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 70526,
+    "sha256": "4366cfd8edc878c75f38cb7121f55095009375ef3b0d3b65a428a1f859f20359"
+  },
+  {
+    "package": "libtuxtxt0",
+    "filename": "libtuxtxt0_2.0+git93+62793290+6279329f89-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 47012,
+    "sha256": "b80baaf95737a49d21b853ae6044df001cf732c6754be746c2ae13f87251f5ba"
+  },
+  {
+    "package": "libtuxtxt32bpp0",
+    "filename": "libtuxtxt32bpp0_2.0+git93+62793290+6279329f89-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 97348,
+    "sha256": "af0225f002a6e431a95f1b974d64430fcc37eff42224d03d0984610e82e0fd71"
+  },
+  {
+    "package": "libudev1",
+    "filename": "libudev1_3.2.15-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 72132,
+    "sha256": "9758bfcb74dd36510af3bef8951527a9fce75de5f5e46a701086f315c40927ed"
+  },
+  {
+    "package": "libudfread3",
+    "filename": "libudfread3_1.2.0+git126+139a2190+139a219452-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 14762,
+    "sha256": "a6f79afb3b90963c08fef5683955425ddbced649cac02935b318f1dd89272f88"
+  },
+  {
+    "package": "libulockmgr1",
+    "filename": "libulockmgr1_2.9.9-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4962,
+    "sha256": "5a8af3ae91f701c778dd2ead05212f17b51d64f7da77ebde0c651506251ed50e"
+  },
+  {
+    "package": "libunistring5",
+    "filename": "libunistring5_1.5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 710338,
+    "sha256": "845117ccf26e38acceff66a89d49cc75b132e86f00fdc98608e6ee3be3d12dc8"
+  },
+  {
+    "package": "libusb-1.0-0",
+    "filename": "libusb-1.0-0_1.0.30-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 54368,
+    "sha256": "b08803aebcd42428793c6fe37e6bb20631b95459c1e857c2ce90abdc74fbca71"
+  },
+  {
+    "package": "libuuid1",
+    "filename": "libuuid1_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 15948,
+    "sha256": "fb48fe1e35179958fd17006997780affb585821d41687766919344a7e6b7a762"
+  },
+  {
+    "package": "libvorbis",
+    "filename": "libvorbis_1.3.7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 268278,
+    "sha256": "91f4e8ae5efb84499ad495c59eb8e0bd721dc76369987325972e0f5d508966da"
+  },
+  {
+    "package": "libvorbisidec1",
+    "filename": "libvorbisidec1_20180319-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 96692,
+    "sha256": "378203af0fb6bfb36b78c8da5f13455db18bf5f465a35c452e17fdfc61b6d057"
+  },
+  {
+    "package": "libwavpack1",
+    "filename": "libwavpack1_5.6.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 72616,
+    "sha256": "53f650e578c69cd8ee47329e5a4376354b18bbdc5002c57937e7a5a73ae0d00f"
+  },
+  {
+    "package": "libwebp",
+    "filename": "libwebp_1.6.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 191834,
+    "sha256": "723d42f23256698d7b39145d094b825d394a5a8bdc5cce69b5c1e8f3cbeaf55e"
+  },
+  {
+    "package": "libx264-165",
+    "filename": "libx264-165_r3039+git0+0480cb05fa-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 503194,
+    "sha256": "e78d3b658d4c36d3efea6761c6ab2c1667cad5be866522adc317932fefe9e2a0"
+  },
+  {
+    "package": "libxcb-render0",
+    "filename": "libxcb-render0_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 15610,
+    "sha256": "f4684305c7ce33b20f59f7bcf44e62a31ddf52f16133f7b9b7f01460f78233fa"
+  },
+  {
+    "package": "libxcb-shape0",
+    "filename": "libxcb-shape0_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4634,
+    "sha256": "a9ecd7c68b31e25b0b6aaeab3f52e5e17f447d416ed419ad8e44b663ab895fb3"
+  },
+  {
+    "package": "libxcb-shm0",
+    "filename": "libxcb-shm0_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4166,
+    "sha256": "fd0ba1dd7f111dfff4dad7fd95c24b35856295ff159da674266aca41150a7be0"
+  },
+  {
+    "package": "libxcb-xfixes0",
+    "filename": "libxcb-xfixes0_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8860,
+    "sha256": "2b90a1354dd010be62f87e7f06a1b42d922b92f2d2e2a0bf14e59fa78befd676"
+  },
+  {
+    "package": "libxcb1",
+    "filename": "libxcb1_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 50476,
+    "sha256": "6cc804084e2d5368ac8e51758e4a321336494e2927030bf13935062858051d09"
+  },
+  {
+    "package": "libxcrypt-compat",
+    "filename": "libxcrypt-compat_4.5.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 95838,
+    "sha256": "7af828a190b041c0aa0a1c71abb60c07c51ae9148a8c587065c108ba6a2ff45c"
+  },
+  {
+    "package": "libxml2",
+    "filename": "libxml2_2.15.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 489274,
+    "sha256": "ede872234df702a03f116d3df7f8b91c61cef962d7f15a061b5e601f62da8119"
+  },
+  {
+    "package": "libxv1",
+    "filename": "libxv1_1.0.13-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8350,
+    "sha256": "4d03850297e7bab5f1e2279d931f59e180940c755935cc9e6e447660b95121b7"
+  },
+  {
+    "package": "libz1",
+    "filename": "libz1_1.3.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 69220,
+    "sha256": "0db170dd4e240a957871b89c47fb1dc70c6bbb0f51eb8c9c7cbc2ea4624482b0"
+  },
+  {
+    "package": "libzstd1",
+    "filename": "libzstd1_1.5.7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 233458,
+    "sha256": "fbdf27f9208ab206570c37062b5eebed4570bfda43b321e5ff038ef2ef69fd9a"
+  },
+  {
+    "package": "llmnrd",
+    "filename": "llmnrd_git140+c1e74290+c1e74297da-r2_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11524,
+    "sha256": "70abeeb948cb527d03d9f2a1aaf570ba558695d11b42ffd6eed00ad2f9e250b2"
+  },
+  {
+    "package": "mc",
+    "filename": "mc_4.8.33-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 978890,
+    "sha256": "8578bf44c6871fc76db8f7646101f8e90731b54040213f3dd65ad9b215237907"
+  },
+  {
+    "package": "mc-helpers",
+    "filename": "mc-helpers_4.8.33-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 35712,
+    "sha256": "13b51614f6e069a00d372b0fd29b2adf2de9198b9e2716b241db37ed2e1d4caa"
+  },
+  {
+    "package": "mc-locale-de",
+    "filename": "mc-locale-de_4.8.33-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 39370,
+    "sha256": "a393077c6e85eb538f1e95987963518b6bd99e4952ba5134a401377620c964bb"
+  },
+  {
+    "package": "mc-locale-fr",
+    "filename": "mc-locale-fr_4.8.33-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 40790,
+    "sha256": "cc9df7c6605eca437617e5df9f7124eada440cf38f68534e9c2e2b558779afc8"
+  },
+  {
+    "package": "mc-shell",
+    "filename": "mc-shell_4.8.33-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6006,
+    "sha256": "b746f066cfff853ac03ef0f1352ff469d6efac6f11969bac8beade1c50f754f5"
+  },
+  {
+    "package": "minilocale",
+    "filename": "minilocale_2.44-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 818128,
+    "sha256": "875daab81cbb80e81fa89390305df57c239453b906651a7fc0b9d0c1c847032d"
+  },
+  {
+    "package": "modutils-initscripts",
+    "filename": "modutils-initscripts_1.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1564,
+    "sha256": "4c9624462d1f675cd1125b1dda2d12feb3cf687c8c72f8b22ee569dcefb6cc23"
+  },
+  {
+    "package": "modutils-loadscript",
+    "filename": "modutils-loadscript_2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1078,
+    "sha256": "2cd3937d1785d8e2676a385f805d95a47366988b628d25a31adb53fae172a925"
+  },
+  {
+    "package": "mtd-utils",
+    "filename": "mtd-utils_2.0.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 63660,
+    "sha256": "6ecc92b06dd72dbd2a6138677b24bafbfa80286b3a78489ee06b8efec79acc4b"
+  },
+  {
+    "package": "mtd-utils-ubifs",
+    "filename": "mtd-utils-ubifs_2.0.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 113948,
+    "sha256": "c773df9709438f9a1850d6528e3b0ff33fc1e28df55a3a92279737e0c46ac810"
+  },
+  {
+    "package": "mtools",
+    "filename": "mtools_4.0.49-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 99992,
+    "sha256": "e472528c23be4dc55a8cae3d15b4d632820c0cd859135a93e24c6095f673ed69"
+  },
+  {
+    "package": "nano",
+    "filename": "nano_9.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 199550,
+    "sha256": "82496d691d321ba1cbab0dce8c6a5a26f3038104a332b7ff895e3024f27a9338"
+  },
+  {
+    "package": "nano-locale-de",
+    "filename": "nano-locale-de_9.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 25950,
+    "sha256": "6af60c672e3fda3f029bb4ca8e484e0fd9e8b8f1175fcef183efcdb7791e0cdd"
+  },
+  {
+    "package": "nano-locale-fr",
+    "filename": "nano-locale-fr_9.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 25794,
+    "sha256": "b616aaa64b235927f79ac5ae6ca4ae2d135193722b6f8649348516192f928cde"
+  },
+  {
+    "package": "ncurses-terminfo-base",
+    "filename": "ncurses-terminfo-base_6.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9826,
+    "sha256": "093cd6ff94e043f99a45d588e0a4d9d71ecc0660c0263b9c16949eabb0c63b4b"
+  },
+  {
+    "package": "nettle",
+    "filename": "nettle_4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 368622,
+    "sha256": "4450af04bd29296ad00c1b5909850217488a0763f918334ed7d21bd68f8a5fc3"
+  },
+  {
+    "package": "network-usb-drivers-meta",
+    "filename": "network-usb-drivers-meta_1.0-r4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 528,
+    "sha256": "a744f33802ac1ef80132335493b396440292757b31850e1a0ab35a512347551a"
+  },
+  {
+    "package": "nmap",
+    "filename": "nmap_7.31-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 641406,
+    "sha256": "afd16d0a397fbad6d9372e789d5b2d4ee724d417b3e19f02a75a82dce8adcdeb"
+  },
+  {
+    "package": "ntfs-3g",
+    "filename": "ntfs-3g_2026.9.28-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 61884,
+    "sha256": "27760d7ff422e283752c3fcc6adf07a73b9241d89974fb735a7731f0133944ef"
+  },
+  {
+    "package": "ntfsprogs",
+    "filename": "ntfsprogs_2026.9.28-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 198204,
+    "sha256": "7c9a564c584b5201b6d2b7ea75500eb519bcf40acef92ddfb5b1f07f036d2a7a"
+  },
+  {
+    "package": "ntpd-sync",
+    "filename": "ntpd-sync_6.9-r3_all.ipk",
+    "arch": "all",
+    "size": 2348,
+    "sha256": "ed5f4232c59b39185715a9dec3a0e047e70ee432da951d69c2c0a852ea881e12"
+  },
+  {
+    "package": "odhcp6c",
+    "filename": "odhcp6c_git358+f2521b20+f2521b296b-4_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 33032,
+    "sha256": "790b6472847824cefa802114f84dba140835d45a8a9a87d9339721772bff4a0c"
+  },
+  {
+    "package": "oe-alliance-3rdparty-feed",
+    "filename": "oe-alliance-3rdparty-feed_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 774,
+    "sha256": "5296e2874bc32e029c173be50a3d7aa9d9c8ecb2b21d4632129c84317bf5433a"
+  },
+  {
+    "package": "oe-alliance-botfeed-configs",
+    "filename": "oe-alliance-botfeed-configs_1.0-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 812,
+    "sha256": "37f6f360cc6cf13745f897d78875980dfb65fb37310759eb42835ea0f25159f4"
+  },
+  {
+    "package": "oe-alliance-branding",
+    "filename": "oe-alliance-branding_6.9+git1173+298b3f20+298b3f2ab2-008-xcyber_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 103892,
+    "sha256": "448ee449e78dbbc41d2aff37cd5f642dcd0366ddd47f5fa0a1675b3d37387e7d"
+  },
+  {
+    "package": "oe-alliance-feeds-configs",
+    "filename": "oe-alliance-feeds-configs_1.0-r7.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1180,
+    "sha256": "4d4c7491e00af12e9f661e1c9466b7d33468c5ec97a72680b368de34ff60067a"
+  },
+  {
+    "package": "oe-alliance-picon-feed",
+    "filename": "oe-alliance-picon-feed_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 760,
+    "sha256": "5b4717696b125e00618de32199ea5fb64683b0e291f59a193714d16416041fac"
+  },
+  {
+    "package": "oe-alliance-remote",
+    "filename": "oe-alliance-remote_6.9+git146+5f644b40+5f644b4b34-r3-xcyber_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 216476,
+    "sha256": "2cdd35dc914dfe9761ffb162a4b33a83818cd681d5d080de8133808aec7cd9f2"
+  },
+  {
+    "package": "ofgwrite",
+    "filename": "ofgwrite_5.x+git254+83f36e20+83f36e28d7-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2610878,
+    "sha256": "542f8365dc9ca0cce3a1cb49d099c64ce4dde49ff1b6c80e3ea147686bbed646"
+  },
+  {
+    "package": "opencore-amr",
+    "filename": "opencore-amr_0.1.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 133962,
+    "sha256": "46707b16986da566fe0666a54a36feb0389c4c5632b1963b77635c5aed3c0e84"
+  },
+  {
+    "package": "openjpeg",
+    "filename": "openjpeg_2.5.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 234856,
+    "sha256": "0d002bb0083b03c2610b518563e4cea167ed4c55e2adc72c9fddebd6620bdf3f"
+  },
+  {
+    "package": "openssh-sftp-server",
+    "filename": "openssh-sftp-server_10.6p1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 69606,
+    "sha256": "dd98f0f53da23e737f612c6af2d17c2f7ddabc886df5aa04fb081fd73aed4219"
+  },
+  {
+    "package": "openssl",
+    "filename": "openssl_4.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1060,
+    "sha256": "353732e6687a7138284295f9c67837475461c7a7884351f7507dbe32e040a8d0"
+  },
+  {
+    "package": "openssl-bin",
+    "filename": "openssl-bin_4.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 356568,
+    "sha256": "7b4e2d003e9929defca4fca873c471d77876183f70f8a0709fb5253e97f0cf16"
+  },
+  {
+    "package": "openssl-conf",
+    "filename": "openssl-conf_4.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5750,
+    "sha256": "8966971cb85da86949c304ce986908428331d47b47ca896187aa86fdedc40ca5"
+  },
+  {
+    "package": "openssl10-conf",
+    "filename": "openssl10-conf_1.0.2u-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4534,
+    "sha256": "1300992083e9656b161a22e87f14b0c757117ba7d75cea745d9e04a1898b6530"
+  },
+  {
+    "package": "openvix-bootlogo",
+    "filename": "openvix-bootlogo_6.9-r22_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 524970,
+    "sha256": "137685cdcd4a5694ee4b0ffc09a4004af2656fb510b51e050cec434eafc989d8"
+  },
+  {
+    "package": "openvix-spinner",
+    "filename": "openvix-spinner_6.9-r0_all.ipk",
+    "arch": "all",
+    "size": 69614,
+    "sha256": "12daab7887d08256f7fa154543f2b40ae340f885f1d7d5ad71e2d25af934a4d0"
+  },
+  {
+    "package": "openvix-version-info",
+    "filename": "openvix-version-info_6.9-008-009_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 756,
+    "sha256": "8a9e2bd9bee28578a63afa8994df63381dc53bfc78ad79c3d5058055670d91f9"
+  },
+  {
+    "package": "opkg-arch-config",
+    "filename": "opkg-arch-config_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 774,
+    "sha256": "5d6f7ed4e9d9775ab3cfdcc1cd454f53d3d1c338607dd6025f939c8915a08245"
+  },
+  {
+    "package": "packagegroup-base",
+    "filename": "packagegroup-base_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 696,
+    "sha256": "4b62f1a7a9b88bedc7539c8e301ecfa4fb0629b1d615c1223072f62152f2890e"
+  },
+  {
+    "package": "packagegroup-base-alsa",
+    "filename": "packagegroup-base-alsa_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 610,
+    "sha256": "bfa3ff9131b2bf3baa0102ff20031b059752364095af955906bfa8b9f6317d17"
+  },
+  {
+    "package": "packagegroup-base-bluetooth",
+    "filename": "packagegroup-base-bluetooth_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 620,
+    "sha256": "a700ac67666ed8f84a52cf0c217b589386c7a3fbb5ceb60e242334283caa2075"
+  },
+  {
+    "package": "packagegroup-base-ext2",
+    "filename": "packagegroup-base-ext2_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 592,
+    "sha256": "652d3d15bcd805c0ab56daedc2289a9d8814354be3bad867743c5c228747bfad"
+  },
+  {
+    "package": "packagegroup-base-ipv6",
+    "filename": "packagegroup-base-ipv6_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 564,
+    "sha256": "f60a96b814a191c17e4d844cfb730bc0138d3aece29d66be5f72fedf0512fee3"
+  },
+  {
+    "package": "packagegroup-base-usbhost",
+    "filename": "packagegroup-base-usbhost_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 640,
+    "sha256": "983b2600c093b7d0c9da005955914896a0314c391daae9736fb895fe8ace88a2"
+  },
+  {
+    "package": "packagegroup-base-vfat",
+    "filename": "packagegroup-base-vfat_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 608,
+    "sha256": "fd4c5ea479a10f0f437cc169373cf5e5a3ab481ba69132e7c11e5e202ae789f6"
+  },
+  {
+    "package": "packagegroup-base-wifi",
+    "filename": "packagegroup-base-wifi_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 672,
+    "sha256": "b6bf970bf0907d95afcee37bb6462b85548b26c5ada663c5227a9e28619dcb1c"
+  },
+  {
+    "package": "packagegroup-base-zeroconf",
+    "filename": "packagegroup-base-zeroconf_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 578,
+    "sha256": "1898a7e74679101ff4d76f521c8ba19c379a16355dc44dce9b16d8e613e86a69"
+  },
+  {
+    "package": "packagegroup-core-boot",
+    "filename": "packagegroup-core-boot_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 638,
+    "sha256": "0e0defebeaf46322b4e21c4e548e73526c8314063f6f8b2a6e9f419554f4fef8"
+  },
+  {
+    "package": "packagegroup-distro-base",
+    "filename": "packagegroup-distro-base_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 546,
+    "sha256": "93fdba7531128a214bd4a00cbba6141ab6b33c781601376dfe2874035e043422"
+  },
+  {
+    "package": "packagegroup-machine-base",
+    "filename": "packagegroup-machine-base_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 820,
+    "sha256": "ca6bc8781ff779030c938c0ea1f94c92ed6ad2dbf907e100150f7ebfc09dbda9"
+  },
+  {
+    "package": "packagegroup-oea-distro-openvix",
+    "filename": "packagegroup-oea-distro-openvix_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 856,
+    "sha256": "316980db379b6150d9c9fdbce4b81b7ee89be3849eb79626972f0ab74e67dc4f"
+  },
+  {
+    "package": "packagegroup-oea-enigma2-core",
+    "filename": "packagegroup-oea-enigma2-core_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 866,
+    "sha256": "cdef1c69f1a237155d9d7224b878c155fb04606e4546abd8736a75bb3483b583"
+  },
+  {
+    "package": "packagegroup-oea-enigma2-plugins",
+    "filename": "packagegroup-oea-enigma2-plugins_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 656,
+    "sha256": "d9af86c57497d92cb9074ddb6f06f0ccb235d8767e06cecc152be9ace8aa6a21"
+  },
+  {
+    "package": "packagegroup-oea-gui",
+    "filename": "packagegroup-oea-gui_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 530,
+    "sha256": "135fd33822572008cf9fb625ce5df50d366e6bf8a6f9e0ec35e38e71f4ba083c"
+  },
+  {
+    "package": "packagegroup-oea-linux-core",
+    "filename": "packagegroup-oea-linux-core_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 786,
+    "sha256": "c7d5cbed3dcebb1df1464ef8da29d4dae5e5b7e5d3fc9cc1b2d2cb1d4d24cb95"
+  },
+  {
+    "package": "packagegroup-oea-machine-core",
+    "filename": "packagegroup-oea-machine-core_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 534,
+    "sha256": "40fbd764fb380dc9cdf2228600fe1b179dd19c9c80f92439aed86815e332528b"
+  },
+  {
+    "package": "packagegroup-oea-multimedia",
+    "filename": "packagegroup-oea-multimedia_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 830,
+    "sha256": "b3629bf4e1295910a7441df45cd5d4f5104e39ec0d20aa57281241d8baebf6f9"
+  },
+  {
+    "package": "packagegroup-oea-network-core",
+    "filename": "packagegroup-oea-network-core_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 610,
+    "sha256": "3f83a4c03884cff5655223c5a65194e49a3a5934820fc50dc07324afc305ba26"
+  },
+  {
+    "package": "packagegroup-oea-network-ssh",
+    "filename": "packagegroup-oea-network-ssh_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 588,
+    "sha256": "f16d750c73fde80b5b7fdf0a34874ff83f1ab1b5b3c7772b4f3b5c484bf51b7f"
+  },
+  {
+    "package": "packagegroup-oea-python-core",
+    "filename": "packagegroup-oea-python-core_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 638,
+    "sha256": "d8d313709983399e0e7c9cf9d610dbffa491b3bfa8f0453da701e5373f8d408b"
+  },
+  {
+    "package": "packagegroup-oea-wifi",
+    "filename": "packagegroup-oea-wifi_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 626,
+    "sha256": "0f41516a096d746bcfcc2bed3b3619941d002cae8b018b6b9a4e5906ddf3dfe9"
+  },
+  {
+    "package": "pam-plugin-access",
+    "filename": "pam-plugin-access_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9444,
+    "sha256": "3d56b941f0794e37457f3194c59f97c1b350b7ab23d0c6f22dcb38febc45e073"
+  },
+  {
+    "package": "pam-plugin-deny",
+    "filename": "pam-plugin-deny_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2244,
+    "sha256": "015264578817baa52c9ef8bec698a8d4b26d5dfdb8ef4fb86ee5e7a5cd1d3f5f"
+  },
+  {
+    "package": "pam-plugin-env",
+    "filename": "pam-plugin-env_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8458,
+    "sha256": "ebd39c6fb3ee38aa5fdeb4b666038d2a527cccf03b94e556489250ce6d48ea51"
+  },
+  {
+    "package": "pam-plugin-faildelay",
+    "filename": "pam-plugin-faildelay_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3294,
+    "sha256": "f3a0937af72dc075541cfd479088eb59718109f15fe6193d47a599eb1d06029c"
+  },
+  {
+    "package": "pam-plugin-group",
+    "filename": "pam-plugin-group_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6646,
+    "sha256": "d858ad21cfa9cc9ed5d3b7f8d155cca083b153362f2f5433c0c09fdf521dbb0f"
+  },
+  {
+    "package": "pam-plugin-limits",
+    "filename": "pam-plugin-limits_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10046,
+    "sha256": "9b5acfaa1855326be35fdbb5a4b4f7402a8ed0114009059e474f339818ae4415"
+  },
+  {
+    "package": "pam-plugin-listfile",
+    "filename": "pam-plugin-listfile_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4644,
+    "sha256": "33c0c0f646ebac9d58ebb2b6012c754e2f537fe91bcb281cb026e6d3f12ef185"
+  },
+  {
+    "package": "pam-plugin-loginuid",
+    "filename": "pam-plugin-loginuid_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3466,
+    "sha256": "e2c2afd8095adb157a16fc4a3bbd3067acbbab76b9bcff2f18f51c7248aa80a9"
+  },
+  {
+    "package": "pam-plugin-mail",
+    "filename": "pam-plugin-mail_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5152,
+    "sha256": "1c53980e2f0ab34956cf2dd2310a424e9fabf461cd95cbd0c2a2a9713aed3b8e"
+  },
+  {
+    "package": "pam-plugin-motd",
+    "filename": "pam-plugin-motd_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5510,
+    "sha256": "a22f4bb47e0d0660c6d4a9531efd93de7525c4d32a49c4555d4bb5145e6723ea"
+  },
+  {
+    "package": "pam-plugin-nologin",
+    "filename": "pam-plugin-nologin_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3584,
+    "sha256": "ad188f668903e63389f4f3404814b8fb122df48a8e54f2cdd532510fded45051"
+  },
+  {
+    "package": "pam-plugin-permit",
+    "filename": "pam-plugin-permit_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2716,
+    "sha256": "5bc8899a7df437f01d5ad7c2975ed21ad7bf0993b7548b9af38bfc9fd921dbea"
+  },
+  {
+    "package": "pam-plugin-rootok",
+    "filename": "pam-plugin-rootok_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2788,
+    "sha256": "d468706bf5bb4214e586313e47bcc0cfd94d28d41a0ff5a8fe7622cef93db7f2"
+  },
+  {
+    "package": "pam-plugin-securetty",
+    "filename": "pam-plugin-securetty_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4630,
+    "sha256": "396c9a5b77cd8da37fa4cd31a4e4cfa35dfeb850950e890871cb59f8b5029050"
+  },
+  {
+    "package": "pam-plugin-shells",
+    "filename": "pam-plugin-shells_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3244,
+    "sha256": "2c4dfbf5109ab37efa298d43620e9a9708ced0f5644bcb34d36a9c10965ab3c7"
+  },
+  {
+    "package": "pam-plugin-unix",
+    "filename": "pam-plugin-unix_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21682,
+    "sha256": "e8c55678f7ad73d1e52132738b6ebc98616083937f64e81fb1b8440bb78a6ece"
+  },
+  {
+    "package": "pam-plugin-warn",
+    "filename": "pam-plugin-warn_1.7.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3002,
+    "sha256": "9251cc9b2ddc8ece7f14833a149bc680558430923807bc7f47964c5bc0d96651"
+  },
+  {
+    "package": "parted",
+    "filename": "parted_3.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 246308,
+    "sha256": "7335462e8c744d4eed9a6f5f8e4c831bead4bd93e06607db4c0914692fd9e377"
+  },
+  {
+    "package": "partitions-by-name",
+    "filename": "partitions-by-name_1.8.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1576,
+    "sha256": "8454028f32b17f6285f411a2afd2702d560d2c743451ffeb92fb627f823d976c"
+  },
+  {
+    "package": "pbzip2",
+    "filename": "pbzip2_1.1.13-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 32542,
+    "sha256": "e2f991187ee0cc4a4b77af0088aa022b8dbee5627d567e08706f85713ba79b07"
+  },
+  {
+    "package": "procps",
+    "filename": "procps_4.0.7-r0.4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 148104,
+    "sha256": "f81de2c0be9293dc5ddf0465b7f9409eb9cb17d24543a056b1b4265928a8ff8f"
+  },
+  {
+    "package": "procps-ps",
+    "filename": "procps-ps_4.0.7-r0.4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 47034,
+    "sha256": "54fa40211069dfec0ef680355b54d1ca6ad6a35f004dd2507422a63b033e588e"
+  },
+  {
+    "package": "procps-sysctl",
+    "filename": "procps-sysctl_4.0.7-r0.4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 13638,
+    "sha256": "8d078e0e793baae288c0050b438aae8c4c54e1ee6bf09a1e182adf68ac82b3c8"
+  },
+  {
+    "package": "python3-appdirs",
+    "filename": "python3-appdirs_1.4.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 9506,
+    "sha256": "9a40b3ad15ee463fe45517d62c71be3b85597473eb7aee65e18b79975c162e17"
+  },
+  {
+    "package": "python3-asyncio",
+    "filename": "python3-asyncio_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 284626,
+    "sha256": "408e13eb8f8e9e5fba19b3ce2e542082b3d3eefa4611fffddf3b471e675769d7"
+  },
+  {
+    "package": "python3-attr",
+    "filename": "python3-attr_0.3.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2112,
+    "sha256": "1da1e9db525ba5dac3404c0a63030b2027d0f77d76d083cc85f9f873fbfd792b"
+  },
+  {
+    "package": "python3-attrs",
+    "filename": "python3-attrs_26.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 92916,
+    "sha256": "1a273916909753e9a36650ff5ef33d2ad71ffd6618c9db9193f09dd0f3bfa5ed"
+  },
+  {
+    "package": "python3-audio",
+    "filename": "python3-audio_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 11384,
+    "sha256": "d8819e846a0ff46327457de1bda151d07a6edf55243cd0bcdb6436ce2720513e"
+  },
+  {
+    "package": "python3-automat",
+    "filename": "python3-automat_25.4.16-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 85366,
+    "sha256": "6ac8659c41e5b0e9fc87979acd17bace80a72cf1c3ca9ab94ab0502d02f48212"
+  },
+  {
+    "package": "python3-backports-lzma",
+    "filename": "python3-backports-lzma_0.0.14-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20824,
+    "sha256": "c3bda501a2dbfb79b733fb4a0965c4fdb520bc43218b1d710ca8f7df69b3adbc"
+  },
+  {
+    "package": "python3-bcrypt",
+    "filename": "python3-bcrypt_5.0.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 229376,
+    "sha256": "c59d8e3f3d88f402ef1988df17db27345b488f34cfbf29053a4aa02621d7c3db"
+  },
+  {
+    "package": "python3-certifi",
+    "filename": "python3-certifi_2026.10.19-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 133672,
+    "sha256": "5b0179a9749f0c653da3faa79033d940b4a490f432c94834a8ad828b5ae3a48d"
+  },
+  {
+    "package": "python3-cffi",
+    "filename": "python3-cffi_2.1.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 250224,
+    "sha256": "efcc087b3a76e302acac7fccbf8d14955b01382e88e90735bf6cbb51f155d9f7"
+  },
+  {
+    "package": "python3-chardet",
+    "filename": "python3-chardet_6.0.0.post1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 496588,
+    "sha256": "ab6f7e93d411bfa6abc88a167f4bd301536af8f30be5a980173681c78f0d6c7e"
+  },
+  {
+    "package": "python3-charset-normalizer",
+    "filename": "python3-charset-normalizer_3.5.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 87010,
+    "sha256": "f5c5a478610341b289ff7b7cd1897b397553cd1f24132074f483614ded2dd301"
+  },
+  {
+    "package": "python3-cheetah",
+    "filename": "python3-cheetah_3.4.0.post5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 442746,
+    "sha256": "ec4260ee6e8a49a5c16bb21235039d6a5b6ecebfa4cc5655d6a73457f5e103d6"
+  },
+  {
+    "package": "python3-codecs",
+    "filename": "python3-codecs_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 15166,
+    "sha256": "a2635cd02eabbe93836fc9b1b62f13e47bebdb4c03f1be31210a67e8e3835dda"
+  },
+  {
+    "package": "python3-colorama",
+    "filename": "python3-colorama_0.4.6-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 53202,
+    "sha256": "b10fe528ee8538249237b5d1b02e974bd13e8bde2e1c769afec860508303b368"
+  },
+  {
+    "package": "python3-compat2",
+    "filename": "python3-compat2_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 644,
+    "sha256": "7c5efbb8320a62935fac3394af553c7f492c5ac88e5683abca679fb1506ece49"
+  },
+  {
+    "package": "python3-compile",
+    "filename": "python3-compile_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4614,
+    "sha256": "e9f06d5b86f8b2f1a2e208b8112454294923085768af5c0bf86aff51ea651be3"
+  },
+  {
+    "package": "python3-compression",
+    "filename": "python3-compression_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 84482,
+    "sha256": "44e8116ed8baa574f96bcfff58a884ccdc132a418a4e3fcfb8adcfa1b65931e9"
+  },
+  {
+    "package": "python3-constantly",
+    "filename": "python3-constantly_23.10.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21830,
+    "sha256": "46fbd0dbc8bf30d54c33332142373b92676ffb73d0dcf3e604785f12c505cd4a"
+  },
+  {
+    "package": "python3-core",
+    "filename": "python3-core_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1057090,
+    "sha256": "b6ac156d3aa2e8ecb76bc24d2c3ca719ba9b548ca990519430510ffb57aa3b94"
+  },
+  {
+    "package": "python3-crypt",
+    "filename": "python3-crypt_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 74934,
+    "sha256": "0905ef9de0b0656f1072476cc864df48ff1266f89ac17532caaee20ad9dd26fc"
+  },
+  {
+    "package": "python3-cryptography",
+    "filename": "python3-cryptography_50.0.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1670322,
+    "sha256": "5f365ba00844b9d01ff009bc32d73f6d859d4e3ed756619321ebdf7ad6d080f5"
+  },
+  {
+    "package": "python3-ctypes",
+    "filename": "python3-ctypes_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 122398,
+    "sha256": "5271405fc97bf79b7986bbcce07e4603fa7e28bb5979813174a4b878d8c6c72d"
+  },
+  {
+    "package": "python3-datetime",
+    "filename": "python3-datetime_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 600,
+    "sha256": "6cda8b929152f642810163843c46f4703e896f85c21efed303c3bd4d24343b8e"
+  },
+  {
+    "package": "python3-dbus",
+    "filename": "python3-dbus_1.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 111318,
+    "sha256": "c3952060bf234684d520f1224cd1b9565db419cb92d537ad35006b44a4dc6ed0"
+  },
+  {
+    "package": "python3-debugger",
+    "filename": "python3-debugger_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 62316,
+    "sha256": "097a2cbd77c7d17b0048636b9a1da91833c14f1902a7692ee8b0315db281ba9d"
+  },
+  {
+    "package": "python3-difflib",
+    "filename": "python3-difflib_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21662,
+    "sha256": "34fcc19450552bc75fe6a5102134ea65f1fd5a934be5ce4468548d8fac3ce732"
+  },
+  {
+    "package": "python3-doctest",
+    "filename": "python3-doctest_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 36442,
+    "sha256": "a495d2f06e2d1c6a6a8d312684090b9bea71fc83a88e800c12eb05db58a43342"
+  },
+  {
+    "package": "python3-email",
+    "filename": "python3-email_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 167306,
+    "sha256": "1353c31eea6d022e2d08a706907ff28cb67dd0841ff3f794832809042f8e5f89"
+  },
+  {
+    "package": "python3-fcntl",
+    "filename": "python3-fcntl_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 592,
+    "sha256": "48be9ac8e7415389b497dac477a8d309a33c7720cb45268c05d98cc1475b92e9"
+  },
+  {
+    "package": "python3-future",
+    "filename": "python3-future_1.0.0-r0.2_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 682186,
+    "sha256": "9c1f3ffceb169304fd59383e85f0573c3a9f97817940f1f00748d9afd1885195"
+  },
+  {
+    "package": "python3-html",
+    "filename": "python3-html_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 55434,
+    "sha256": "ce38d13ae91faa7e08faba3b772acf6b6ae5537f6b53c0cc1bbd8b32f6e80782"
+  },
+  {
+    "package": "python3-hyperlink",
+    "filename": "python3-hyperlink_21.0.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 71526,
+    "sha256": "1bd34da886c53a8b3edc65371bce802cfaba08628692401d6f6680ab5c67d6a3"
+  },
+  {
+    "package": "python3-idna",
+    "filename": "python3-idna_3.20-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 83348,
+    "sha256": "3fca13e27e501207fd29c393edaa16e165d43383028e6a70194abf7e6ea829fd"
+  },
+  {
+    "package": "python3-image",
+    "filename": "python3-image_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2740,
+    "sha256": "b09301b15a751f499409bbd1c2c99ebbfed28c62ecd1942c84231fae0c05688c"
+  },
+  {
+    "package": "python3-incremental",
+    "filename": "python3-incremental_24.11.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 16614,
+    "sha256": "db059b8a4093d3c5464261ccdd16670a672d26c8608d9915787c98d9c1237348"
+  },
+  {
+    "package": "python3-iniconfig",
+    "filename": "python3-iniconfig_2.3.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 16386,
+    "sha256": "1944d45cd4ca3615a8504916fddf5fba14beeb316a718340316761365ac5d51f"
+  },
+  {
+    "package": "python3-io",
+    "filename": "python3-io_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 134518,
+    "sha256": "9dfd81e9a0a731861cf5cf9adb4624f3bcc484eb754e7189c233a0f0a0d7d023"
+  },
+  {
+    "package": "python3-ipaddress",
+    "filename": "python3-ipaddress_1.0.23-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 33070,
+    "sha256": "5b4045abb65e67ba98c3b3afa8aecd4942854bb43058875213c67299c099552c"
+  },
+  {
+    "package": "python3-json",
+    "filename": "python3-json_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 34662,
+    "sha256": "7197ea378a948f51b7a2401c2042f7b3512c10d83c60a5111c24fe962e4bef64"
+  },
+  {
+    "package": "python3-logging",
+    "filename": "python3-logging_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 67798,
+    "sha256": "010f1c90d8c28fda1b29186248198ff20bc9fe46f0ecc4015546eb7b5a348ccb"
+  },
+  {
+    "package": "python3-math",
+    "filename": "python3-math_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 31132,
+    "sha256": "72899add16c184db26a2b5cc622df4b2fdda4ac4217a4bac89f022a1b2be5f82"
+  },
+  {
+    "package": "python3-mime",
+    "filename": "python3-mime_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5206,
+    "sha256": "34fba3d25445f56fe17007eaf4f0ba0ba55e3ea6772b22eb27f871b52dc02a39"
+  },
+  {
+    "package": "python3-misc",
+    "filename": "python3-misc_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2266216,
+    "sha256": "f09debed932bd44192bc203c84c0dc711c79ec7cea972a0869008ee37c258691"
+  },
+  {
+    "package": "python3-mmap",
+    "filename": "python3-mmap_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 13176,
+    "sha256": "e5f5858d9509606f1d6c1c4f7a00527c65b2ce6d6f51ea1136d4024a51dcf777"
+  },
+  {
+    "package": "python3-multipart",
+    "filename": "python3-multipart_1.3.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 35770,
+    "sha256": "332137403b879fdbe09d2c4bb04206e818f70c0b5101141e53f18081f98b9a10"
+  },
+  {
+    "package": "python3-netclient",
+    "filename": "python3-netclient_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 102546,
+    "sha256": "80b4d96ebd2d884f4c221de853bd24b829d2fef66af0648968dceee2fa5189a5"
+  },
+  {
+    "package": "python3-netifaces",
+    "filename": "python3-netifaces_0.11.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 8160,
+    "sha256": "45505c5365b58bc81da0fde4408154cf11aa7a3307151df0a6f3b32dd7bae5e9"
+  },
+  {
+    "package": "python3-netserver",
+    "filename": "python3-netserver_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 10730,
+    "sha256": "30c300153ed1334c11513e9186517ae7dec4ede39a2842798dee4faad755bc18"
+  },
+  {
+    "package": "python3-numbers",
+    "filename": "python3-numbers_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 103148,
+    "sha256": "f0c8c98d3ccea5f66aaec2cf5fc5095b6ed8673039d3da6fd8844c40f02df62c"
+  },
+  {
+    "package": "python3-outcome",
+    "filename": "python3-outcome_1.3.0.post0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 15408,
+    "sha256": "048ea77dbd27129ffaac10a15fcaa8f7409f461c1a36d29b4269ced5a9d54e7b"
+  },
+  {
+    "package": "python3-packaging",
+    "filename": "python3-packaging_26.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 304382,
+    "sha256": "1be4903debe9aa74d634946e8b1d6fa9641b026ea5011aed6dc9ea42138f9f98"
+  },
+  {
+    "package": "python3-pbkdf2",
+    "filename": "python3-pbkdf2_1.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6724,
+    "sha256": "a562ce68319fa7f07b359af3ba486ee0c8450c7f195d8cc6c180542ef7dacf53"
+  },
+  {
+    "package": "python3-pexpect",
+    "filename": "python3-pexpect_4.9.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 81550,
+    "sha256": "47cccda0d4d0664c98a2df7ddcf9d130943ff1649c09dc31caf0e27eb5df41a4"
+  },
+  {
+    "package": "python3-pickle",
+    "filename": "python3-pickle_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 44018,
+    "sha256": "16ab774d113fd23b4f7696b5f5925208be8c1a541e5230df5b4f6d2aad7306a4"
+  },
+  {
+    "package": "python3-pillow",
+    "filename": "python3-pillow_12.3.0-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 819794,
+    "sha256": "c777f5bf03170f9c15babb79040cee8d320bc42182a783aba107bbec3a135ded"
+  },
+  {
+    "package": "python3-pkgutil",
+    "filename": "python3-pkgutil_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 602,
+    "sha256": "3381b4dba10321ff8c8c8a53075efbec34788f93f36413aa62c78959e5bed270"
+  },
+  {
+    "package": "python3-pluggy",
+    "filename": "python3-pluggy_1.6.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 49922,
+    "sha256": "212c5c75acfff43ed8af6c76481f51d3ae9b1e434018e0172657903f52e98a52"
+  },
+  {
+    "package": "python3-pprint",
+    "filename": "python3-pprint_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12464,
+    "sha256": "d907c40f41307d58c6bc36ce77bcc6c04d93e27031871d73c2a2a15167ee64bc"
+  },
+  {
+    "package": "python3-process",
+    "filename": "python3-process_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2734,
+    "sha256": "086a12df2c83d837a74d0c9124cdbb637eef2a7c98cfbaeff28075667876c198"
+  },
+  {
+    "package": "python3-profile",
+    "filename": "python3-profile_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 27724,
+    "sha256": "5cd4eb0acb4954692b32b316a13b4bb8c912c43a0c152ed6daee705fdbbf5e48"
+  },
+  {
+    "package": "python3-ptyprocess",
+    "filename": "python3-ptyprocess_0.7.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19660,
+    "sha256": "a47181dbb8f333b465dc053e497a89db34354e6a06bd6c32c5947db313a48557"
+  },
+  {
+    "package": "python3-puremagic",
+    "filename": "python3-puremagic_2.2.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 89798,
+    "sha256": "de4f84f9e652d22a35e093c34d1f161ddbc43675ea74a380fcbf7404eb202c6d"
+  },
+  {
+    "package": "python3-pyasn1",
+    "filename": "python3-pyasn1_0.6.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 140006,
+    "sha256": "ab8243317449efeebb0e4c9872a7485cecfef18c5931c3bafc1cbb4d4d07b8c5"
+  },
+  {
+    "package": "python3-pyasn1-modules",
+    "filename": "python3-pyasn1-modules_0.4.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 233876,
+    "sha256": "aa2ddf2751537d873961be84be1d7410101cc7a3330b171e601d9ca9f4b8fe8c"
+  },
+  {
+    "package": "python3-pycairo",
+    "filename": "python3-pycairo_1.29.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 111552,
+    "sha256": "72a7bcc80f2e79af2aaff297300d5872bb11abd53ef92322e763a2f4470bc605"
+  },
+  {
+    "package": "python3-pycparser",
+    "filename": "python3-pycparser_3.11-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 90702,
+    "sha256": "452206a001d526d11df9a1f8ce6e8ecb436020c46ecdc21797e0674282a21f81"
+  },
+  {
+    "package": "python3-pydoc",
+    "filename": "python3-pydoc_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 153132,
+    "sha256": "31096b11f6f56c490ea99d18243a082c266a5862e9b126d9f189b77a94d2df6b"
+  },
+  {
+    "package": "python3-pygments",
+    "filename": "python3-pygments_2.21.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2594888,
+    "sha256": "9e014a3823db8db5ccce72cd751fb4b47da0a6c7fb81f866cd8e660428a5869f"
+  },
+  {
+    "package": "python3-pygobject",
+    "filename": "python3-pygobject_3.58.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 280222,
+    "sha256": "1dc09c27e7e23fd4b6ffeed62320bd078ca6f3d687bcfc379a330cd2ff30e3d1"
+  },
+  {
+    "package": "python3-pyopenssl",
+    "filename": "python3-pyopenssl_26.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 88134,
+    "sha256": "a0df4c813a0e0f8ad0306bff76b29fc0b285718b2bc03bf5065c3244f4432067"
+  },
+  {
+    "package": "python3-pyserial",
+    "filename": "python3-pyserial_3.5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 85338,
+    "sha256": "feb1edf0d2788294655d251b07887dafc1b47e4ee909ac91710be2a5020ed659"
+  },
+  {
+    "package": "python3-pysocks",
+    "filename": "python3-pysocks_1.7.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20404,
+    "sha256": "5dd756cad36f209ae7047a0595b0dce2fcc2122387aba6cdd336b24bb923b274"
+  },
+  {
+    "package": "python3-pytest",
+    "filename": "python3-pytest_9.1.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1006780,
+    "sha256": "f2ccbac34abd6425c592aa915792d9a66523d52efdd61a2c7b4a09b2743eb27b"
+  },
+  {
+    "package": "python3-pyusb",
+    "filename": "python3-pyusb_1.3.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 79340,
+    "sha256": "efbef93fce984626f1d5d1234761bfd273e985141104159f39e9f6312a44c8f5"
+  },
+  {
+    "package": "python3-requests",
+    "filename": "python3-requests_2.33.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 89352,
+    "sha256": "3192d41ead8ad6682a9275dddde96834230898e7cf066c7cd6653afcdb4f687a"
+  },
+  {
+    "package": "python3-resource",
+    "filename": "python3-resource_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 6808,
+    "sha256": "cda297154b9a2779cbabe89eb70fa8e5c6a6e229ab497e63889e144a52c86d8a"
+  },
+  {
+    "package": "python3-service-identity",
+    "filename": "python3-service-identity_26.1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 22274,
+    "sha256": "ce953d482461a77c6d6bd76a174b65b59a73c74bd2399cc3f7646c2998d9e818"
+  },
+  {
+    "package": "python3-shell",
+    "filename": "python3-shell_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7380,
+    "sha256": "9eada1158d67178800fc767647caca56a630666ab1f71ce4f2cc732cbcbe0002"
+  },
+  {
+    "package": "python3-six",
+    "filename": "python3-six_1.17.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19880,
+    "sha256": "b69f8d2bd72befa8401e17fc8cbc0f88ba20c29a791a86774667718534f666e2"
+  },
+  {
+    "package": "python3-sniffio",
+    "filename": "python3-sniffio_1.3.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4258,
+    "sha256": "34665dcd082456f57ef135c7ecb28b95ec5578b9b1f2c8018c75c5e6a0235fab"
+  },
+  {
+    "package": "python3-sortedcontainers",
+    "filename": "python3-sortedcontainers_2.4.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 42788,
+    "sha256": "e3848a2f3dced84b30b9f9c7c2776340ecdf613f3f93ccef46151bfaf85a8131"
+  },
+  {
+    "package": "python3-stringold",
+    "filename": "python3-stringold_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 7182,
+    "sha256": "04b66d9dd108428a61bbadf67858b6a068bade825c8a355ea67673c0f897be7f"
+  },
+  {
+    "package": "python3-terminal",
+    "filename": "python3-terminal_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1954,
+    "sha256": "1e006ae86d1b10c3f62eb66e75dbcfb31bc591a40afdf930ace4e0b0d8d5f9e6"
+  },
+  {
+    "package": "python3-threading",
+    "filename": "python3-threading_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 12262,
+    "sha256": "3f11723dae59793f1022e0bb754c02865a55b3f98d89e326d670b3ed7f8f8caa"
+  },
+  {
+    "package": "python3-tomllib",
+    "filename": "python3-tomllib_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 18478,
+    "sha256": "54b3fbe6c8658e20153fddec48cce99df2604974b85a1ebda7a0f3cdbcec733d"
+  },
+  {
+    "package": "python3-treq",
+    "filename": "python3-treq_25.5.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 138024,
+    "sha256": "076cc8eb228bdda9c62bf71111fb5076e85ca4122621d55e8711586759b9c893"
+  },
+  {
+    "package": "python3-trio",
+    "filename": "python3-trio_0.34.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 406990,
+    "sha256": "30413dea5bc502653c264ade21797c41afa3d6bb472a5ca613aecb1622b5ce6f"
+  },
+  {
+    "package": "python3-twisted",
+    "filename": "python3-twisted_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 726,
+    "sha256": "bcdfedec31a21e9e4799ee67f87ead2f057a02a184295eb4bf7da86837f8d065"
+  },
+  {
+    "package": "python3-twisted-conch",
+    "filename": "python3-twisted-conch_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 357546,
+    "sha256": "deb4f8503f259f292541b907f9618d34bb0226e0afaa1517fcf56fbe420a04c8"
+  },
+  {
+    "package": "python3-twisted-core",
+    "filename": "python3-twisted-core_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1104142,
+    "sha256": "605b27d8aa237f4079b77eacd27ddb585077ced32cf95a5176d5bb91586506be"
+  },
+  {
+    "package": "python3-twisted-mail",
+    "filename": "python3-twisted-mail_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 261396,
+    "sha256": "ed76120e347d431e0da931571fb0e680304ecf6800a2d6beea5c3a3c39463dbe"
+  },
+  {
+    "package": "python3-twisted-names",
+    "filename": "python3-twisted-names_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 111624,
+    "sha256": "9a9911b1d3c9b94444c3c73475ee9e21a978041073657af8a8a8fd87b0bda138"
+  },
+  {
+    "package": "python3-twisted-pair",
+    "filename": "python3-twisted-pair_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 21502,
+    "sha256": "997b6f9bef48c3379477933aa8fcfdb6cb664408ecf1ec67be1d0e2c2f5fb104"
+  },
+  {
+    "package": "python3-twisted-protocols",
+    "filename": "python3-twisted-protocols_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 222366,
+    "sha256": "8b853cc6c6d7fad68ad898914398dcf7d5dcdf68251dce4b1565bee51fc9d679"
+  },
+  {
+    "package": "python3-twisted-runner",
+    "filename": "python3-twisted-runner_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 19556,
+    "sha256": "ff817fd73e4f38be623f89258ce707646ebf3efc841d166cac9a2c69950748c9"
+  },
+  {
+    "package": "python3-twisted-web",
+    "filename": "python3-twisted-web_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 333888,
+    "sha256": "504877ae13925d314e6a7c12b5fb5ba698c99f94f926fcfca295aac5624d59ac"
+  },
+  {
+    "package": "python3-twisted-words",
+    "filename": "python3-twisted-words_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 212910,
+    "sha256": "0f04a4b9d4f1c90ec5808143e975b71726b74b06b3f0917293f89f61c3bc5e3a"
+  },
+  {
+    "package": "python3-twisted-zsh",
+    "filename": "python3-twisted-zsh_26.4.0-r8_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1598,
+    "sha256": "252a8c755942905239053425e65ddf85fb49b9983c1275a07c8bb08f246c3366"
+  },
+  {
+    "package": "python3-typing-extensions",
+    "filename": "python3-typing-extensions_4.16.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 74728,
+    "sha256": "e2e9fd049554d0e100a658aef53e266e1517fded0f775edf67c2ac5b63142c4e"
+  },
+  {
+    "package": "python3-unittest",
+    "filename": "python3-unittest_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 113908,
+    "sha256": "71a5341ff1ff478849accff7f5a17a7120b70633d886a63ca2b8ca8dadce038c"
+  },
+  {
+    "package": "python3-unixadmin",
+    "filename": "python3-unixadmin_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5266,
+    "sha256": "1c1a69210682e83d2ae48d1d5979a4b9da3a60fe5af67d9fd68314e33e90a2af"
+  },
+  {
+    "package": "python3-urllib3",
+    "filename": "python3-urllib3_2.8.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 208544,
+    "sha256": "04dd8eca09a744a381b00c731cc330b2406890f2d35ca8819aad946dfdb41880"
+  },
+  {
+    "package": "python3-wifi",
+    "filename": "python3-wifi_0.8.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 23500,
+    "sha256": "d86866d98aa42cb11adfbe767895f1504dc46d23037ceea042ad6f1249a57cda"
+  },
+  {
+    "package": "python3-xml",
+    "filename": "python3-xml_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 169686,
+    "sha256": "27e1ad1978204438df1b8d1e2259012cc828629f4e7e04f9504d1e88dbd13e25"
+  },
+  {
+    "package": "python3-zopeinterface",
+    "filename": "python3-zopeinterface_8.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 134688,
+    "sha256": "f93fdf965f9b0d95af34ea66b2d4e592e15bcdb1a034fe6f9e73c5a85d0f1215"
+  },
+  {
+    "package": "rc-keymaps",
+    "filename": "rc-keymaps_1.32.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 36796,
+    "sha256": "b5544afccaa6e7d0190722c56c376a7852c4ce50d3a132308f94eb7f6e0a7cd1"
+  },
+  {
+    "package": "rc-local",
+    "filename": "rc-local_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1494,
+    "sha256": "33423adc295223117e72f7d6f91d6fb83a147bce304778dbe9814f099eaf7605"
+  },
+  {
+    "package": "rsync",
+    "filename": "rsync_3.5.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 249998,
+    "sha256": "26aecac9d67b2661a5316970d2bd143e8142532f182914bb0b58e6ac32f72114"
+  },
+  {
+    "package": "rtl8821au",
+    "filename": "rtl8821au_1.0+git265+c64d0520+c64d052e93-r1.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 558,
+    "sha256": "9489a6168569942d913fde53f87c43e6d45e343da9433ec7ee361eca6e0a90f8"
+  },
+  {
+    "package": "rtl88xxau",
+    "filename": "rtl88xxau_5.6.4.2+git76+e3189e40+e3189e40eb-r2.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 568,
+    "sha256": "21421bc7963ca3bce5880c0b462995103ff51a070de4fb00c6002c5da18c610c"
+  },
+  {
+    "package": "rtmpdump",
+    "filename": "rtmpdump_2.6+git0+6f6bb1353f-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 112708,
+    "sha256": "038ac76ac1a2277ad4266af8d26be681e2aa6703ea133b4f152023d679aa2477"
+  },
+  {
+    "package": "run-postinsts",
+    "filename": "run-postinsts_1.0-r0_all.ipk",
+    "arch": "all",
+    "size": 1980,
+    "sha256": "467947c94959841f561125c5bcad51ea9e48ea0e5c7ed7beb95e5257238f81e6"
+  },
+  {
+    "package": "satipclient",
+    "filename": "satipclient_1.0+git112+f54c2d00+f54c2d0808-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 44790,
+    "sha256": "f595b23fd8fad58d3b805e82e1e613ebe9d8f79115cc9ebf43cff59bb4cc7df9"
+  },
+  {
+    "package": "sdparm",
+    "filename": "sdparm_1.12-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 72550,
+    "sha256": "57f241d6feaa3c57475fd29d24184c557ef779e5d345e3f5073ec74c209bbd30"
+  },
+  {
+    "package": "sg3-utils",
+    "filename": "sg3-utils_1.49-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 810954,
+    "sha256": "ee4a69372ae352151ce51e2351bc375e31d84f22a0287fcbc8b9a5f16534a379"
+  },
+  {
+    "package": "shadow",
+    "filename": "shadow_4.20.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 331698,
+    "sha256": "d0fb7373ba7919aec08dfa8e1046e7a18f238ef0a51d5384374c3f9e8ef1aa5f"
+  },
+  {
+    "package": "shadow-base",
+    "filename": "shadow-base_4.20.3-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 47752,
+    "sha256": "10819965c0d43e3c34251aa51748d0b152270666786e0f737881dbc61f5559ca"
+  },
+  {
+    "package": "shadow-securetty",
+    "filename": "shadow-securetty_4.6-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1400,
+    "sha256": "84dbb3c243b47a5b260c2f05f6e5b8a7548f488985b42e1ca74be336245b45c0"
+  },
+  {
+    "package": "shared-mime-info",
+    "filename": "shared-mime-info_2.5.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 561568,
+    "sha256": "39035ebb6dbb44e151c5582f7e37983b1bbc208ba302227ea510b8900263d0ff"
+  },
+  {
+    "package": "shellinabox",
+    "filename": "shellinabox_V2.21.0.r3+git437+a70d4f70+a70d4f7c4b-r1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 127274,
+    "sha256": "ac1e7d318aaa4d22cdf060c4712cd8db171668f9065e843834e0b2f234cf9a80"
+  },
+  {
+    "package": "showiframe",
+    "filename": "showiframe_1.5-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 4102,
+    "sha256": "453c8ecb36f942e5bf9c95cc25035ea760ef6d9a62ca0e6d8e9f3a58ce5575f3"
+  },
+  {
+    "package": "stb-hwclock",
+    "filename": "stb-hwclock_1.2-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1698,
+    "sha256": "63dcbc5c9922dbd92861e2caedee612b6e9f648caf3f7856645d56b279b8d527"
+  },
+  {
+    "package": "sysvinit",
+    "filename": "sysvinit_3.14-r0.2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 61544,
+    "sha256": "b6b9deae68fce0d1b58d6e604fafebc02e30844962d2fa21957f1addfaf8b008"
+  },
+  {
+    "package": "sysvinit-inittab",
+    "filename": "sysvinit-inittab_2.88dsf-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1124,
+    "sha256": "663441588765513e2e07c46e9bd92576778d99d9af2967e6327d1e1e5690e19d"
+  },
+  {
+    "package": "sysvinit-pidof",
+    "filename": "sysvinit-pidof_3.14-r0.2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 9878,
+    "sha256": "ae95cfd08d50b6518c5f51f460686c6916aa875a1e377b2d0800c0fa5a653ba3"
+  },
+  {
+    "package": "ttyrun",
+    "filename": "ttyrun_2.44.1-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4328,
+    "sha256": "8fa20b0b441b4313ea67ba33b675fd23d25732ca663ab4be9ac4449092e66bb1"
+  },
+  {
+    "package": "tuxbox-common",
+    "filename": "tuxbox-common_1.0+git1043+c5a97f20+c5a97f26b2-r0_all.ipk",
+    "arch": "all",
+    "size": 76398,
+    "sha256": "4c74d2575249106f45b0993e05b3e18ab06e07f786e4bbb28b962545d53c4536"
+  },
+  {
+    "package": "tuxbox-links",
+    "filename": "tuxbox-links_1.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 772,
+    "sha256": "d9843b9b13e92991da657a9a9aa2841a94eb17495d8029f01e704c403488b9b7"
+  },
+  {
+    "package": "tzdata",
+    "filename": "tzdata_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 944,
+    "sha256": "fdbbbfe1cfd059a4e5b0760a7425b1f44de38bcbc7cd2c7b5850117b2f93b880"
+  },
+  {
+    "package": "tzdata-africa",
+    "filename": "tzdata-africa_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 3928,
+    "sha256": "fc0b4c39a440dcf31f9eac0f40c7c79d5b346d917a3d7131c5a3a501b5fc3009"
+  },
+  {
+    "package": "tzdata-americas",
+    "filename": "tzdata-americas_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 22046,
+    "sha256": "007b7466fcf7dd5b9fdb8903d8aa1dab8cab36b1dd686f51fa349b0b6cd3364a"
+  },
+  {
+    "package": "tzdata-antarctica",
+    "filename": "tzdata-antarctica_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 2810,
+    "sha256": "b919e2703febba95e1fb053947823e879537daa0ef3a6ec3c7fff4bbfefdbbef"
+  },
+  {
+    "package": "tzdata-arctic",
+    "filename": "tzdata-arctic_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 1122,
+    "sha256": "7b955c0632023e3d419fc3f45603078da98774c26bc822dc2956ab9267bd1441"
+  },
+  {
+    "package": "tzdata-asia",
+    "filename": "tzdata-asia_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 14020,
+    "sha256": "7f049c60d9e0153f53ed63b8977f231151e9b2573b48b6dcd3b9c6ca3f6d9676"
+  },
+  {
+    "package": "tzdata-atlantic",
+    "filename": "tzdata-atlantic_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 3534,
+    "sha256": "556f4e2e402df9e45c6a953a0084f4fb8dcf08788060d583e70b063ef83dfead"
+  },
+  {
+    "package": "tzdata-australia",
+    "filename": "tzdata-australia_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 2680,
+    "sha256": "ecc5773f4bd7179635916ca1701c6c90566bd2a50162c527e8c0ecf33f6daebc"
+  },
+  {
+    "package": "tzdata-core",
+    "filename": "tzdata-core_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 57566,
+    "sha256": "8796c4841e2a71ade3dae1a83147defe21a39338b0382bdc451bd94ba2cf1f90"
+  },
+  {
+    "package": "tzdata-europe",
+    "filename": "tzdata-europe_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 8534,
+    "sha256": "7756d33ab8cd7771ab188d3f2ed2733ccbf66892cc442c46bf2b54441bce8389"
+  },
+  {
+    "package": "tzdata-misc",
+    "filename": "tzdata-misc_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 6870,
+    "sha256": "1b7b3a8f5ca2f77a996cc24cebc4bcf469eee7dc59b7c692fa6e623ae98188c3"
+  },
+  {
+    "package": "tzdata-pacific",
+    "filename": "tzdata-pacific_2026e-r1_all.ipk",
+    "arch": "all",
+    "size": 4654,
+    "sha256": "bd82661773f5478d2838f23636e9561982e3ff227461016554178ff08964ce74"
+  },
+  {
+    "package": "uchardet",
+    "filename": "uchardet_0.0.8-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 85232,
+    "sha256": "68af7f50f5617ed0f7bbdf9d92d20467db683581c7d3a6f32a6d4878ec06dfb7"
+  },
+  {
+    "package": "udev-extraconf",
+    "filename": "udev-extraconf_1.1-r0.40_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 3590,
+    "sha256": "2f8a83bb641c14827d8af14261f380a636f3aae3f8a1d87b2a595929634de2d6"
+  },
+  {
+    "package": "udev-extraconf-automount",
+    "filename": "udev-extraconf-automount_1.1-r0.40_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 5696,
+    "sha256": "d83a98217cdd06040fbf804ae777da6b96f123d13e11ee70e7b70362a78e8d19"
+  },
+  {
+    "package": "udev-extraconf-autonet",
+    "filename": "udev-extraconf-autonet_1.1-r0.40_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1404,
+    "sha256": "4f15ff78cc7c448d64e6f6be81af10fda7b139560b2eb149937f2e3e5831ae8e"
+  },
+  {
+    "package": "update-alternatives-opkg",
+    "filename": "update-alternatives-opkg_0.7.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 2646,
+    "sha256": "b070c3de58d31272b115abfc29202e53104de7d3d0049052b4a88b784b36f7d3"
+  },
+  {
+    "package": "update-rc.d",
+    "filename": "update-rc.d_0.8+git0+b8f9501050-r0_all.ipk",
+    "arch": "all",
+    "size": 3144,
+    "sha256": "f63293164c311d4193690e2a22f6663f3ade8eb8d6f5700bafcd206084e0ec76"
+  },
+  {
+    "package": "usbutils",
+    "filename": "usbutils_019-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 69634,
+    "sha256": "a214a7dc903d74baad6d4e6130657ad307c3b814e5dba4a66d2cb0637d54b3fa"
+  },
+  {
+    "package": "util-linux-blkid",
+    "filename": "util-linux-blkid_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 64968,
+    "sha256": "e054d02237d944230405b6262f4cb214dac4b0919d72b1d088863bdc6609e423"
+  },
+  {
+    "package": "util-linux-flock",
+    "filename": "util-linux-flock_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 20096,
+    "sha256": "200afb1a14788102268369a3f99120464c3e6bb861bf6b37dedd7cee289fd511"
+  },
+  {
+    "package": "util-linux-mount",
+    "filename": "util-linux-mount_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 33702,
+    "sha256": "c80e493266750d68043ea35e60a638c4dcccded63021d68cdbd7c2698a47b179"
+  },
+  {
+    "package": "util-linux-partx",
+    "filename": "util-linux-partx_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 60646,
+    "sha256": "a6e430b6713e930e37834844dc82b9ebe32e6667594f529606005fe61a0615d5"
+  },
+  {
+    "package": "util-linux-sfdisk",
+    "filename": "util-linux-sfdisk_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 71864,
+    "sha256": "1e73e414021d759e1b62241f03b936bd253c00c19f5554c2ff5c1bdfac72d0ea"
+  },
+  {
+    "package": "util-linux-sulogin",
+    "filename": "util-linux-sulogin_2.42.4-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 27956,
+    "sha256": "57700db32c5e1ab9ec285d9679bcbeb201468792b2171947152205bf408e90ef"
+  },
+  {
+    "package": "volatile-media",
+    "filename": "volatile-media_2.0-r0_all.ipk",
+    "arch": "all",
+    "size": 882,
+    "sha256": "a5ecd81a95ce378bda4310711ca23555b54db9cb5a4241f17ef8c7910f2ba37a"
+  },
+  {
+    "package": "vsftpd",
+    "filename": "vsftpd_3.0.5-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 70316,
+    "sha256": "52ae76e4a3d9ce7e0d0f01df98ff0668b2eca96b40b112e67496a6f344a4f113"
+  },
+  {
+    "package": "wget",
+    "filename": "wget_1.25.0-r0.1_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 234954,
+    "sha256": "6d4b696005fa01bf05d60b569ac1cbbc380e0363d717822c9aaa7229c038475a"
+  },
+  {
+    "package": "wireless-regdb-static",
+    "filename": "wireless-regdb-static_2026.09.03-r0_all.ipk",
+    "arch": "all",
+    "size": 4448,
+    "sha256": "ce27ec09668819ffa5a3e050723ebdc012b4bf134a249c57510476f8ef0139b2"
+  },
+  {
+    "package": "wpa-supplicant",
+    "filename": "wpa-supplicant_2.12-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 1300218,
+    "sha256": "0dbf3d7366026293d57962745e2e61fb6feeef298adc80bdc2e7d4b8d2d270aa"
+  },
+  {
+    "package": "wpa-supplicant-cli",
+    "filename": "wpa-supplicant-cli_2.12-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 53754,
+    "sha256": "da0764d183d65bdb1c3dc0d27afa665b243b21f90074f9d6b1ca0665653f3ffb"
+  },
+  {
+    "package": "wpa-supplicant-passphrase",
+    "filename": "wpa-supplicant-passphrase_2.12-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 38012,
+    "sha256": "69412d170eaf396dd40d1b277a2d2cdf91830f78121a0168bcec01871bb1638a"
+  },
+  {
+    "package": "wpa-supplicant-plugins",
+    "filename": "wpa-supplicant-plugins_2.12-r0.3_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 726,
+    "sha256": "1b83cdef80c6b90203a4f529fc481240ac337466c4b28ebd80b61a52a33fa094"
+  },
+  {
+    "package": "xc-boot-files",
+    "filename": "xc-boot-files_1.0-r5_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 25218352,
+    "sha256": "4bec3bdbb08085b52691327a6a0dab3c9fe36fa2af7ee51057e255adaab9b4df"
+  },
+  {
+    "package": "xc-bt-keymap",
+    "filename": "xc-bt-keymap_1.0-r0.1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1310,
+    "sha256": "97c7b5211f324a7d9c7e41fb43c3695e72ae24dec233f8a5ca2d4207c770c47c"
+  },
+  {
+    "package": "xc-dreamaudiod",
+    "filename": "xc-dreamaudiod_1.0-r5_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 32276,
+    "sha256": "48e307abf20c33f882d56f238f5e3a9b636c66d851462cee917a63933c07144b"
+  },
+  {
+    "package": "xc-dvb-frontends",
+    "filename": "xc-dvb-frontends_git7+c0d64bd0+c0d64bd849-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 832,
+    "sha256": "6512b69cad3b826d1ddc069cfa1ea579f77fb60348fdf18f618852078ebcca7a"
+  },
+  {
+    "package": "xc-frontpanel",
+    "filename": "xc-frontpanel_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 19774,
+    "sha256": "2ba34825d126f6661767978d6387c2a5bf2d3ce5352d4cf37701f0f0ab320286"
+  },
+  {
+    "package": "xc-hdd",
+    "filename": "xc-hdd_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1146,
+    "sha256": "36830bab0f1cbb3aa47e7ee4ee638e48b157f8947630b99902402cdaaba2aef1"
+  },
+  {
+    "package": "xc-hdmimode",
+    "filename": "xc-hdmimode_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 5952,
+    "sha256": "293778093fdf478ea48fa5b9f6584fdc6c1cc6033735d12318fa4dff40fdafcf"
+  },
+  {
+    "package": "xc-mali-fbdev",
+    "filename": "xc-mali-fbdev_37.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 8584622,
+    "sha256": "27f26b000c9a56a8090d677e458102e23956c68dcf513926dd885f2e950ba161"
+  },
+  {
+    "package": "xc-media-modules",
+    "filename": "xc-media-modules_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1186,
+    "sha256": "924a5b928babb8291e2a572783116b6269f31520efa1a9a894451804dbd80a8b"
+  },
+  {
+    "package": "xc-media-modules-video-firmware",
+    "filename": "xc-media-modules-video-firmware_git19+ef50c770+ef50c77059-r2_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 105450,
+    "sha256": "7d546ed0931b168ec32681e4e9b8ad3036675cfd6f204427194a0a86101e390d"
+  },
+  {
+    "package": "xc-mosaic",
+    "filename": "xc-mosaic_git1+593bf3a0+593bf3a4cc-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 592,
+    "sha256": "6f6e33eca9fef536b056f336680e1ea078aaefa8fda7fc8b7fd50aa7061d125d"
+  },
+  {
+    "package": "xc-multiboot",
+    "filename": "xc-multiboot_1.0-r3_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2886,
+    "sha256": "9f1aa9a91e5b5cb66e082eae35767c036b44aa0a3e8719c3839dcbc8b906178b"
+  },
+  {
+    "package": "xc-player-video",
+    "filename": "xc-player-video_git1+7435b720+7435b72380-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 596,
+    "sha256": "ae9156124f2273aeee9932431abdca1d0660cbb4c88758659509ffa1dbc0ec8a"
+  },
+  {
+    "package": "xc-rc-keymap",
+    "filename": "xc-rc-keymap_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 3120,
+    "sha256": "77b9da362bc06ad95341868320e445bd071481c84adade80816250d9f468ba16"
+  },
+  {
+    "package": "xc-sat-firmware",
+    "filename": "xc-sat-firmware_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 7670,
+    "sha256": "b129650c941c571680c43fa45acfbba2e9ae21084f9fe1719d1875c97a712372"
+  },
+  {
+    "package": "xc-system",
+    "filename": "xc-system_1.0-r12_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 14050,
+    "sha256": "218435745bc6235401a95c8e088f9ce69fb29a0072a4b648263ee1498f2a3335"
+  },
+  {
+    "package": "xc-transcode",
+    "filename": "xc-transcode_1.0-r4_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 12036,
+    "sha256": "83f965d0f00f78f731a8b5ab657eccb173bf7b562c8b021e65c5a690cac2d97d"
+  },
+  {
+    "package": "xc-venc",
+    "filename": "xc-venc_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 128732,
+    "sha256": "868043ad51b796de86305de48dd684f34ad60e0c49f4f697168aad5217343fed"
+  },
+  {
+    "package": "xc-vtuner",
+    "filename": "xc-vtuner_git1+fb0f5830+fb0f583c71-r1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 588,
+    "sha256": "4a8c3056b4965ae64e4c3024bd8868030c2d54824bb75362624b47deb26f7060"
+  },
+  {
+    "package": "xc-wifi-rtl8822cs",
+    "filename": "xc-wifi-rtl8822cs_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1238,
+    "sha256": "ac9997e0c26cde729e5de34762ebe7d197e18acc2d69486553690f44947d4685"
+  },
+  {
+    "package": "zip",
+    "filename": "zip_3.0-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 156076,
+    "sha256": "c06b8b9b4e357cabc7bbf5b5bb1e4413ec1070f77260cbf2c373bb7139c01c8e"
+  }
+]

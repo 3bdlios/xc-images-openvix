@@ -1,0 +1,14 @@
+#!/bin/sh
+# XC: the multiboot data partition (the one holding this slot) is the receiver
+# disk: mount it at /media/hdd for timeshift and recordings (/media is a tmpfs).
+case "$1" in
+start)
+	root=$(awk '$2 == "/" {print $1}' /proc/mounts | tail -1)
+	grep -q " /media/hdd " /proc/mounts && exit 0
+	mkdir -p /media/hdd
+	mount -o noatime "$root" /media/hdd || exit 1
+	mkdir -p /media/hdd/timeshift /media/hdd/movie
+	;;
+stop) ;;
+*) exit 2 ;;
+esac

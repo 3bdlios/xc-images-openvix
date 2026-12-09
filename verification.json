@@ -1,0 +1,12 @@
+{
+  "device": "XCONN X-CYBER",
+  "distro": "OpenViX 6.9.008",
+  "target_slot": 5,
+  "video_menu_rendered": true,
+  "picture_menu_rendered": true,
+  "hdr_sdr_policy_test": "2 (SDR) then restored to 0 (Auto)",
+  "mock_tests_passed": true,
+  "package_hashes_verified": 755,
+  "kernel_boot_recovery_changed": false,
+  "new_core_enigma2_build": false
+}

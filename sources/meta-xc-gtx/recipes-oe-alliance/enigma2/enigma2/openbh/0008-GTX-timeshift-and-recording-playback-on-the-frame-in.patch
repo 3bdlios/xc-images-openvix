@@ -1,0 +1,281 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 3bdlios <3bdlios@gmail.com>
+Date: Thu, 3 Dec 2026 20:57:19 +0300
+Subject: [PATCH 08/18] GTX: timeshift and recording playback on the frame
+ input decoder
+
+Pause stops the file reader, so the decoder keeps its picture and
+resumes at the first undelivered packet; the memory DVR is fed at the
+PCR rate of the recording and needs no commit event; a relative seek
+right after a flush takes the position from the file.
+---
+ lib/dvb/dvb.cpp            | 106 +++++++++++++++++++++++++++++++++++++
+ lib/dvb/filepush.cpp       |   7 +++
+ lib/dvb/idvb.h             |  14 ++++-
+ lib/service/servicedvb.cpp |  10 ++++
+ 4 files changed, 136 insertions(+), 1 deletion(-)
+
+diff --git a/lib/dvb/dvb.cpp b/lib/dvb/dvb.cpp
+index 608a374..ce6b07a 100644
+--- a/lib/dvb/dvb.cpp
++++ b/lib/dvb/dvb.cpp
+@@ -13,6 +13,9 @@
+ #include <lib/dvb/fcc.h>
+ #include <lib/dvb/specs.h>
+ #include "filepush.h"
++#ifdef GTX_DVB_AV
++#include <time.h>
++#endif
+ 
+ #include <errno.h>
+ #include <sys/types.h>
+@@ -1664,17 +1667,81 @@ public:
+ 			/* you need to set it to 1/16 if you want 16x playback, for example. you need video master sync. */
+ 	void setTimebaseChange(int ratio) { m_timebase_change = ratio; } /* 16bit fixpoint, 0 for disable */
+ 	void setParitySwitchDelay(int msdelay) { m_parity_switch_delay = msdelay; }
++#ifdef GTX_DVB_AV
++	void enablePcrPacing() { m_pace_pcr = true; }
++#endif
+ protected:
+ 	int m_iframe_search, m_iframe_state, m_pid;
+ 	int m_timebase_change;
+ 	int m_packet_size;
+ 	int m_parity_switch_delay;
+ 	int m_parity;
++#ifdef GTX_DVB_AV
++	void paceByPcr(const unsigned char *data, int len);
++	bool m_pace_pcr = false;
++	int m_clock_pid = -1;
++	int64_t m_last_pcr = -1, m_deadline_ns = 0, m_last_seen_ns = 0;
++#endif
+ 	void filterRecordData(const unsigned char *data, int len);
+ };
+ 
++#ifdef GTX_DVB_AV
++// The SM1 memory frontend accepts data at memory speed. Feed a recording at
++// its original multiplex rate so neither the TS tap nor the audio queue overruns.
++void eDVBChannelFilePush::paceByPcr(const unsigned char *data, int len)
++{
++	if (m_packet_size < 188 || m_iframe_search || m_timebase_change)
++	{
++		m_last_pcr = -1;
++		return;
++	}
++	timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	constexpr int64_t second = 1000000000LL;
++	const int64_t now = ts.tv_sec * second + ts.tv_nsec;
++	bool found = false;
++	for (int offset = 0; offset + m_packet_size <= len; offset += m_packet_size)
++	{
++		const auto *p = data + offset + m_packet_size - 188;
++		if (p[0] != 0x47 || (p[1] & 0x80) || !(p[3] & 0x20) ||
++			p[4] < 7 || p[4] > 183 || !(p[5] & 0x10))
++			continue;
++		const int pid = ((p[1] & 0x1f) << 8) | p[2];
++		if (pid != m_clock_pid)
++		{
++			if (m_clock_pid >= 0 && now - m_last_seen_ns < second / 2)
++				continue;
++			m_clock_pid = pid;
++			m_last_pcr = -1;
++		}
++		const int64_t pcr = (int64_t(p[6]) << 25) | (p[7] << 17) |
++			(p[8] << 9) | (p[9] << 1) | (p[10] >> 7);
++		const int64_t delta = (pcr - m_last_pcr) & ((1LL << 33) - 1);
++		if (m_last_pcr < 0 || (p[5] & 0x80) || delta > 90000 ||
++			now - m_deadline_ns > second / 2)
++			m_deadline_ns = now;
++		else
++			m_deadline_ns += delta * second / 90000;
++		m_last_seen_ns = now;
++		m_last_pcr = pcr;
++		found = true;
++	}
++	if (found && m_deadline_ns > now)
++	{
++		const timespec deadline = {static_cast<time_t>(m_deadline_ns / second),
++			static_cast<long>(m_deadline_ns % second)};
++		// The filepush pause/stop signal interrupts this wait on seek or zap.
++		clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &deadline, nullptr);
++	}
++}
++#endif
++
+ void eDVBChannelFilePush::filterRecordData(const unsigned char *_data, int len)
+ {
++#ifdef GTX_DVB_AV
++	if (m_pace_pcr)
++		paceByPcr(_data, len);
++#endif
+ 	if (m_parity_switch_delay)
+ 	{
+ 		int offset;
+@@ -1802,6 +1869,14 @@ void eDVBChannel::cueSheetEvent(int event)
+ 		return;
+ 	switch (event)
+ 	{
++#ifdef GTX_DVB_AV
++	case eCueSheet::evtFilePause:
++		if (m_cue->filePaused)
++			m_pvr_thread->pause();
++		else
++			m_pvr_thread->resume();
++		break;
++#endif
+ 	case eCueSheet::evtSeek:
+ 		eDebug("[eDVBChannel] seek.");
+ 		flushPVR(m_cue->m_decoding_demux);
+@@ -1992,8 +2067,14 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
+ 			}
+ 			if (m_cue->m_decoder->getPTS(0, now))
+ 			{
++#ifdef GTX_DVB_AV
++				// Flushing the frame input invalidates its PTS before the reader
++				// resolves the seek: use the position the file is read from.
++				now = 0;
++#else
+ 				eDebug("[eDVBChannel] decoder getPTS failed, can't seek relative");
+ 				continue;
++#endif
+ 			}
+ 			if (!m_cue->m_decoding_demux)
+ 			{
+@@ -2002,6 +2083,21 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
+ 				size = max;
+ 				continue;
+ 			}
++#ifdef GTX_DVB_AV
++			if (now == 0)
++			{
++				off_t fileOffset = current_offset;
++				m_tstools_lock.lock();
++				int r = m_tstools.getPTS(fileOffset, now, 1);
++				m_tstools_lock.unlock();
++				if (r)
++				{
++					eDebug("[eDVBChannel] decoder PTS not ready and file position unknown, can't seek relative");
++					continue;
++				}
++			}
++			else
++#endif
+ 			if (getCurrentPosition(m_cue->m_decoding_demux, now, 1))
+ 			{
+ 				eDebug("[eDVBChannel] seekTo: getCurrentPosition failed!");
+@@ -2362,7 +2458,14 @@ RESULT eDVBChannel::playSource(ePtr<iTsSource> &source, const char *streaminfo_f
+ 	}
+ 
+ 	m_pvr_thread = new eDVBChannelFilePush(m_source->getPacketSize());
++#ifdef GTX_DVB_AV
++	if (!m_source->isStream())
++		m_pvr_thread->enablePcrPacing();
++	// The memory DVR has no read-ready commit event on a write-only fd.
++	m_pvr_thread->enablePVRCommit(0);
++#else
+ 	m_pvr_thread->enablePVRCommit(1);
++#endif
+ 	m_pvr_thread->setStreamMode(m_source->isStream());
+ 	m_pvr_thread->setScatterGather(this);
+ 
+@@ -2471,6 +2574,9 @@ void eDVBChannel::flushPVR(iDVBDemux *decoding_demux)
+ 
+ 		/* demux will also flush all decoder.. */
+ 		/* resume will re-query the SG */
++#ifdef GTX_DVB_AV
++	if (!m_cue || !m_cue->filePaused)
++#endif
+ 	m_pvr_thread->resume();
+ }
+ 
+diff --git a/lib/dvb/filepush.cpp b/lib/dvb/filepush.cpp
+index bcd682c..a557a7b 100644
+--- a/lib/dvb/filepush.cpp
++++ b/lib/dvb/filepush.cpp
+@@ -200,9 +200,11 @@ void eFilePushThread::thread()
+ 						/* Check m_stop after interrupted syscall. */
+ 						if (m_stop)
+ 						{
++#ifndef GTX_DVB_AV
+ 							w = 0;
+ 							buf_start = 0;
+ 							buf_end = 0;
++#endif
+ 							break;
+ 						}
+ 						if (w < 0 && (errno == EINTR || errno == EAGAIN || errno == EBUSY))
+@@ -219,6 +221,11 @@ void eFilePushThread::thread()
+ 					buf_start += w;
+ 				}
+ 
++#ifdef GTX_DVB_AV
++				/* Resume at the first packet not delivered before a file pause. */
++				if (m_stop == 2)
++					buf_end = buf_start;
++#endif
+ 				eofcount = 0;
+ 				m_current_position += buf_end;
+ 				bytes_read += buf_end;
+diff --git a/lib/dvb/idvb.h b/lib/dvb/idvb.h
+index fc39951..e0cbeae 100644
+--- a/lib/dvb/idvb.h
++++ b/lib/dvb/idvb.h
+@@ -653,7 +653,7 @@ public:
+ 	eRdWrLock m_lock;
+ 
+ 			/* backend */
+-	enum { evtSeek, evtSkipmode, evtSpanChanged };
++	enum { evtSeek, evtSkipmode, evtSpanChanged, evtFilePause };
+ 	RESULT connectEvent(const sigc::slot<void(int)> &event, ePtr<eConnection> &connection);
+ 
+ 	std::list<std::pair<pts_t,pts_t> > m_spans;	/* begin, end */
+@@ -662,6 +662,18 @@ public:
+ 	sigc::signal<void(int)> m_event;
+ 	ePtr<iDVBDemux> m_decoding_demux;
+ 	ePtr<iTSMPEGDecoder> m_decoder;
++#ifdef GTX_DVB_AV
++	/* the frame input decoder pauses by stopping the file reader */
++	bool filePaused = false;
++	void setFilePaused(bool paused)
++	{
++		if (filePaused != paused)
++		{
++			filePaused = paused;
++			m_event(evtFilePause);
++		}
++	}
++#endif
+ };
+ 
+ class iDVBPVRChannel: public iDVBChannel
+diff --git a/lib/service/servicedvb.cpp b/lib/service/servicedvb.cpp
+index 67f3ad4..83d3a4b 100644
+--- a/lib/service/servicedvb.cpp
++++ b/lib/service/servicedvb.cpp
+@@ -1827,6 +1827,11 @@ RESULT eDVBServicePlay::pause()
+ 		m_pause_position = -1;
+ 		m_slowmotion = 0;
+ 		m_is_paused = 1;
++#ifdef GTX_DVB_AV
++		if (m_cue && (m_is_pvr || m_timeshift_active))
++			m_cue->setFilePaused(true);
++		m_decoder->setUserPauseActive(true);
++#endif
+ 		return m_decoder->pause();
+ 	} else
+ 		return -1;
+@@ -1848,6 +1853,11 @@ RESULT eDVBServicePlay::unpause()
+ 	{
+ 		m_slowmotion = 0;
+ 		m_is_paused = 0;
++#ifdef GTX_DVB_AV
++		m_decoder->setUserPauseActive(false);
++		if (m_cue && m_cue->filePaused)
++			m_cue->setFilePaused(false);
++#endif
+ 		return m_decoder->play();
+ 	} else
+ 		return -1;
+-- 
+2.39.5
+

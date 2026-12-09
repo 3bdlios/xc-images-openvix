@@ -1,0 +1,30 @@
+[
+  {
+    "package": "enigma2-plugin-systemplugins-videoenhancement",
+    "filename": "enigma2-plugin-systemplugins-videoenhancement_6.9+git31693+755a1d30+755a1d378f-r1.xc1.xcve1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2878,
+    "sha256": "aff02b47c7df7eb3e53667e7ab09c671c1df22aa0d11938710f8825fe8bfdf10"
+  },
+  {
+    "package": "enigma2-plugin-systemplugins-xcvideosetup",
+    "filename": "enigma2-plugin-systemplugins-xcvideosetup_1.0-r0_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 2048,
+    "sha256": "57d53377ff712d74ca0d9e669454f19992fa978e6458cc9ba704b32ebdd86875"
+  },
+  {
+    "package": "oe-alliance-feeds-configs",
+    "filename": "oe-alliance-feeds-configs_1.0-r7.xc1_xcyber.ipk",
+    "arch": "xcyber",
+    "size": 1180,
+    "sha256": "4d4c7491e00af12e9f661e1c9466b7d33468c5ec97a72680b368de34ff60067a"
+  },
+  {
+    "package": "python3-compile",
+    "filename": "python3-compile_3.14.9-r0_aarch64.ipk",
+    "arch": "aarch64",
+    "size": 4614,
+    "sha256": "e9f06d5b86f8b2f1a2e208b8112454294923085768af5c0bf86aff51ea651be3"
+  }
+]

@@ -1,0 +1,9 @@
+#!/bin/sh
+# XC full power off: blank the front panel digits and light the red standby LED
+# before the halt; the AO firmware then waits for the remote power key.
+case "$1" in
+stop) [ -x /usr/sbin/xc-fpd ] && /usr/sbin/xc-fpd standby ;;
+start) ;;
+*) exit 2 ;;
+esac
+exit 0
