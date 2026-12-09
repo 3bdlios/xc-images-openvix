@@ -15,5 +15,6 @@
     "restored": 0
   },
   "published_feed_hashes_verified": true,
-  "multiboot_archive_rootfs_verified": true
+  "multiboot_archive_rootfs_verified": true,
+  "bitbake_recipe_parse": "passed after masking inherited OpenBH-only local append in OpenViX configuration"
 }
